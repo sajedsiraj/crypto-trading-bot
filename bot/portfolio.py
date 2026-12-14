@@ -23,14 +23,25 @@ class PaperPortfolio:
     trades: list = field(default_factory=list)
     day_date: str = ""
     day_start_equity: float = 0.0
+    daily_history: list = field(default_factory=list)
 
     @property
     def in_position(self) -> bool:
         return self.position_qty > 0
 
     def roll_day(self, date_str: str, current_equity: float):
-        """Reset the daily-drawdown baseline when the UTC date changes."""
+        """Reset the daily-drawdown baseline when the UTC date changes,
+        recording the day that just ended so a P&L calendar can be built."""
         if date_str != self.day_date:
+            if self.day_date and self.day_start_equity:
+                pnl = current_equity - self.day_start_equity
+                self.daily_history.append({
+                    "date": self.day_date,
+                    "start_equity": self.day_start_equity,
+                    "end_equity": current_equity,
+                    "pnl": pnl,
+                    "pnl_pct": pnl / self.day_start_equity * 100,
+                })
             self.day_date = date_str
             self.day_start_equity = current_equity
 
@@ -75,6 +86,7 @@ class PaperPortfolio:
             "trades": [t.__dict__ for t in self.trades],
             "day_date": self.day_date,
             "day_start_equity": self.day_start_equity,
+            "daily_history": self.daily_history,
         }
 
     @classmethod
@@ -85,4 +97,5 @@ class PaperPortfolio:
         p.trades = [Trade(**t) for t in data.get("trades", [])]
         p.day_date = data.get("day_date", "")
         p.day_start_equity = data.get("day_start_equity", 0.0)
+        p.daily_history = data.get("daily_history", [])
         return p
