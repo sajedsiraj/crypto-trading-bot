@@ -1,5 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
-state.json
-llm_usage.json
+# state.json and llm_usage.json ARE tracked on purpose: the GitHub Actions
+# workflow commits them back after each run so the paper portfolio and LLM
+# spend persist between runs (each run gets a fresh checkout).

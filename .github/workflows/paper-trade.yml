@@ -1,0 +1,39 @@
+name: Paper Trading Bot
+
+on:
+  schedule:
+    - cron: '5 * * * *'   # every hour at :05, matching the 1h candle timeframe
+  workflow_dispatch: {}    # lets you trigger a run manually from the Actions tab
+
+concurrency:
+  group: paper-trade
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - run: pip install -r requirements.txt
+
+      - name: Run one paper-trading check
+        run: python main.py paper --iterations 1
+        env:
+          # Optional. If unset, News/Skeptic automatically fall back to
+          # rule-based logic -- the bot still runs fine either way.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Commit updated portfolio state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in state.json llm_usage.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          git diff --quiet --cached || git commit -m "Update paper-trading state [bot]"
+          git push
