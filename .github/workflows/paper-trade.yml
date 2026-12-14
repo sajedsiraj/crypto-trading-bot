@@ -2,7 +2,10 @@ name: Paper Trading Bot
 
 on:
   schedule:
-    - cron: '5 * * * *'   # every hour at :05, matching the 1h candle timeframe
+    # Every hour at :07, matching the 1h candle timeframe. (Re-saved after the
+    # original schedule never fired for several hours -- re-committing the
+    # trigger forces GitHub to re-register it.)
+    - cron: '7 * * * *'
   workflow_dispatch: {}    # lets you trigger a run manually from the Actions tab
 
 permissions:
