@@ -1,0 +1,46 @@
+# Crypto paper-trading bot configuration
+
+exchange: kraken         # any ccxt-supported exchange id (public market data only)
+symbol: BTC/USD
+timeframe: 1h            # candle size: 1m, 5m, 15m, 1h, 4h, 1d, ...
+
+strategy:
+  sma_short: 9
+  sma_long: 21
+  rsi_period: 14
+  rsi_buy_max: 70        # don't buy if RSI already above this (avoid chasing pumps)
+  rsi_sell_min: 30       # don't sell on weakness if RSI already below this (avoid panic-selling dips)
+
+risk:
+  initial_balance_usd: 10000
+  position_size_pct: 0.95   # fraction of available cash to spend per buy
+  stop_loss_pct: 0.03       # sell if price falls this much below entry
+  taker_fee_pct: 0.001      # simulated exchange fee per trade (0.1%)
+  min_risk_reward: 1.2      # Skeptic blocks a buy if reward/risk is below this
+  max_daily_loss_pct: 0.05  # Skeptic blocks new buys once today's drawdown exceeds this
+
+backtest:
+  days: 90
+
+live:
+  poll_seconds: 60          # how often to check for a new candle in paper-live mode
+  state_file: state.json
+
+# The "council": extra bots that review each Charts signal before it is
+# allowed to execute, live-paper mode only (not used in backtests, since we
+# don't have point-in-time historical news/sentiment to replay).
+council:
+  enabled: true
+  news_lookback_hours: 6
+  fear_greed_extreme_low: 20   # <= this = extreme fear (Sentiment bot flags it)
+  fear_greed_extreme_high: 80  # >= this = extreme greed (Sentiment bot flags it)
+  volume_spike_multiple: 2.0   # Scout flags volume this many times the rolling average
+
+# News and Skeptic call the Claude API (see README). This is a hard local
+# spending cap, separate from any limit you set on the Anthropic account
+# itself: once today's estimated spend hits max_daily_cost_usd, both bots
+# stop calling the LLM for the rest of the day and fall back to their
+# rule-based logic automatically.
+llm:
+  max_daily_cost_usd: 0.50
+  usage_file: llm_usage.json
