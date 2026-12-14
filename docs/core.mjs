@@ -70,14 +70,14 @@ export function tradeMetrics(trades = [], feeRate) {
 }
 
 export function runnerHealth(runs, now = Date.now(), available = true) {
-  if (!available) return { kind: 'muted', label: 'Status unavailable', detail: 'Run history could not be reached. Portfolio data is independent.' };
+  if (!available) return { kind: 'muted', label: 'Status unavailable', detail: 'Couldn’t load run history from GitHub.' };
   const last = runs?.[0];
-  if (!last) return { kind: 'muted', label: 'Awaiting first check', detail: 'No trading runs have been recorded yet.' };
+  if (!last) return { kind: 'muted', label: 'No runs yet', detail: 'Waiting for the first scheduled run.' };
   const at = timestamp(last.run_started_at || last.created_at);
-  if (last.status !== 'completed') return { kind: 'blue', label: 'Check in progress', detail: 'The runner is checking the market. The portfolio updates after it completes.' };
-  if (last.conclusion !== 'success') return { kind: 'red', label: 'Check needs attention', detail: `The latest run ${last.conclusion === 'failure' ? 'failed' : 'did not finish successfully'}. Open its log in Activity.` };
-  if (at === null || now - at > 2.5 * 3600000) return { kind: 'amber', label: 'Check overdue', detail: 'The last successful check is older than the hourly schedule. Market prices can still update.' };
-  return { kind: 'green', label: 'Runner healthy', detail: 'The latest check completed successfully. The bot evaluates hourly candles.' };
+  if (last.status !== 'completed') return { kind: 'blue', label: 'Check in progress', detail: 'Balances update when the check finishes.' };
+  if (last.conclusion !== 'success') return { kind: 'red', label: 'Check incomplete', detail: `The latest run ${last.conclusion === 'failure' ? 'failed' : 'didn’t finish'}. See the run log below.` };
+  if (at === null || now - at > 2.5 * 3600000) return { kind: 'amber', label: 'Check overdue', detail: 'No confirmed check in the last 2½ hours. Prices update separately.' };
+  return { kind: 'green', label: 'Bot online', detail: 'The last check finished successfully.' };
 }
 
 export function equityHistory(state, snapshot, metrics) {

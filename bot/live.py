@@ -63,14 +63,14 @@ def run_live_paper(cfg: dict, max_iterations: int | None = None):
         approved = None
         decision = {
             "signal": "hold", "action": "no_new_candle",
-            "reason": "The most recent completed candle has already been checked.",
+            "reason": "Waiting for the next candle to close.",
         }
 
         if latest_closed["timestamp"] != last_seen_ts:
             signal = generate_signal(latest_closed, prev, s["rsi_buy_max"], s["rsi_sell_min"])
             decision = {
                 "signal": signal, "action": "hold",
-                "reason": "No SMA crossover passed the RSI filter on the completed candle.",
+                "reason": "The last candle didn’t meet the SMA and RSI conditions.",
             }
             if signal in ("buy", "sell"):
                 entry_price = latest_closed["close"]
@@ -92,23 +92,23 @@ def run_live_paper(cfg: dict, max_iterations: int | None = None):
                     portfolio.buy(latest_closed["timestamp"], entry_price)
                     decision.update(
                         action="already_positioned" if was_in_position else "bought",
-                        reason="A position is already open; no additional entry was made." if was_in_position
-                        else "The buy signal passed review and a paper entry was recorded.",
+                        reason="The bot buys only when there’s no open position." if was_in_position
+                        else "The moving averages crossed up and RSI was below the buy threshold.",
                     )
                 elif signal == "sell":
                     was_in_position = portfolio.in_position
                     portfolio.sell(latest_closed["timestamp"], entry_price)
                     decision.update(
                         action="sold" if was_in_position else "no_position",
-                        reason="The sell signal closed the paper position." if was_in_position
-                        else "A sell signal was observed, but there was no open position.",
+                        reason="The moving averages crossed down and RSI was above the sell threshold." if was_in_position
+                        else "The bot received a sell signal with nothing to sell.",
                     )
                 else:
-                    decision.update(action="blocked", reason="The council vetoed this candidate buy. See the review for its reasoning.")
+                    decision.update(action="blocked", reason="The trade review blocked this buy. See Strategy for details.")
             last_seen_ts = latest_closed["timestamp"]
 
         if stop_executed:
-            decision["reason"] = "The stop threshold closed the position at this check. " + decision["reason"]
+            decision["reason"] = "The price hit the stop loss. " + decision["reason"]
             if decision["action"] in ("hold", "no_new_candle", "no_position"):
                 decision["action"] = "stop_loss"
 

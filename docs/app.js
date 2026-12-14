@@ -1,4 +1,4 @@
-import { finite, utcDay, timestamp, accountMetrics, tradeMetrics, runnerHealth, equityHistory, csvCell } from './core.mjs?v=2.0';
+import { finite, utcDay, timestamp, accountMetrics, tradeMetrics, runnerHealth, equityHistory, csvCell } from './core.mjs?v=2.1';
 
 const REPO = 'sajedsiraj/crypto-trading-bot';
 const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
@@ -19,14 +19,24 @@ const dateOnly = value => new Date(value + 'T12:00:00Z').toLocaleDateString(unde
 const relative = value => { const at = timestamp(value); if (at === null) return 'Not recorded'; const minutes = Math.max(0, Math.floor((Date.now() - at) / 60000)); return minutes < 1 ? 'Just now' : minutes < 60 ? `${minutes}m ago` : minutes < 1440 ? `${Math.floor(minutes / 60)}h ago` : `${Math.floor(minutes / 1440)}d ago`; };
 const setText = (id, text) => { $(id).textContent = text; };
 const change = (id, n, formatter = usd) => { const el = $(id); el.textContent = formatter(n); el.classList.remove('positive', 'negative', 'neutral'); el.classList.add(tone(n)); };
-const empty = (title, text, name = 'trades') => `<div class="empty-state"><span class="empty-icon">${icon(name)}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`;
+const empty = (title, text, name = 'trades') => `<div class="empty-state"><span class="empty-icon">${icon(name)}</span><h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}</div>`;
 const PLACEHOLDER = '—';
+const crystalToggle = $('crystal-toggle');
+const root = document.documentElement;
+crystalToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'crystal'));
+crystalToggle.addEventListener('click', () => {
+  const enabled = root.dataset.theme !== 'crystal';
+  root.dataset.theme = enabled ? 'crystal' : 'classic';
+  crystalToggle.setAttribute('aria-pressed', String(enabled));
+  try { localStorage.setItem('trade-desk-theme', root.dataset.theme); } catch { /* Keep this tab usable without storage. */ }
+});
+
 const pages = {
-  overview: ['YOUR TRADING WORKSPACE', 'A clearer view of your edge.', 'The market, your portfolio, and every decision. All in one place.'],
-  performance: ['THE BIGGER PICTURE', 'Measure what matters.', 'Your account’s progress, built from recorded results.'],
-  trades: ['YOUR EXECUTION HISTORY', 'Every move, accounted for.', 'Find an order, review a fill, or export your trading history.'],
-  strategy: ['THE LOGIC BEHIND THE TRADES', 'Know your system.', 'Understand the signals, safeguards, and reviews behind each decision.'],
-  activity: ['BEHIND THE SCENES', 'Keep a pulse on the desk.', 'Check the runner, data connections, and the latest market checks.'],
+  overview: ['PAPER TRADING', 'Portfolio overview', 'Prices refresh every 5 minutes. Bot checks are scheduled hourly.'],
+  performance: ['PAPER TRADING', 'Account performance', 'Daily returns use UTC. Chart times are local.'],
+  trades: ['PAPER TRADING', 'Trade history', 'Order times are local. CSV exports use UTC.'],
+  strategy: ['PAPER TRADING', 'Strategy & risk', 'These settings come from the bot’s configuration file.'],
+  activity: ['PAPER TRADING', 'Bot activity', 'The bot is scheduled to run hourly on GitHub Actions.'],
 };
 let route = 'overview', marketPeriod = '1D', equityPeriod = 'ALL', page = 0, busy = false, toastTimer;
 let calendarOffset = 0, selectedDay = null;
@@ -59,27 +69,27 @@ function renderView() {
   if (route === 'activity') renderActivity();
 }
 
-function health() { if (sources.runs.status === 'loading') return {kind: 'muted', label: 'Connecting', detail: 'Loading the latest runner status.'}; return runnerHealth(data.runs, Date.now(), sources.runs.status === 'ok'); }
+function health() { if (sources.runs.status === 'loading') return {kind: 'muted', label: 'Connecting', detail: 'Checking bot status…'}; return runnerHealth(data.runs, Date.now(), sources.runs.status === 'ok'); }
 function updateCommon() {
   metrics = accountMetrics(data.account, data.config, data.quote, data.snapshot);
   stats = tradeMetrics(data.account?.trades, data.config?.taker_fee_pct);
   history = equityHistory(data.account, data.snapshot, metrics);
   const h = health();
   for (const id of ['side-dot', 'nav-health-dot', 'account-dot']) $(id).className = `status-dot ${h.kind}`;
-  setText('side-status', h.label); setText('side-last-check', data.runs[0] ? `Last check ${relative(data.runs[0].created_at).toLowerCase()}` : 'No completed run yet');
+  setText('side-status', h.label); setText('side-last-check', data.runs[0] ? `Last check ${relative(data.runs[0].created_at).toLowerCase()}` : sources.runs.status === 'error' ? 'Run history unavailable' : 'No runs yet');
   setText('nav-trade-count', String(stats.trades.length));
   setText('header-date', new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }));
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone?.split('/').pop()?.replaceAll('_', ' ') || 'Local time';
   setText('footer-clock', `${new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })} ${tz}`);
   const problems = [];
-  if (!busy && !data.account && sources.account.status !== 'loading') problems.push('Portfolio data could not be loaded. Use Refresh to try again.');
-  else if (!busy && !['ok','loading'].includes(sources.account.status)) problems.push('Showing the last saved portfolio. The current account could not be reached.');
-  if (!busy && !data.config && sources.config.status !== 'loading') problems.push('Strategy configuration is unavailable; metrics that need it are left blank.');
-  else if (!busy && !['ok','loading'].includes(sources.config.status)) problems.push('Using the last saved strategy configuration.');
-  if (sources.market.status === 'error') problems.push(data.quote ? 'The price feed is unavailable. Prices show the last received quote.' : 'The price feed is unavailable. The rest of your account still works.');
+  if (!busy && !data.account && sources.account.status !== 'loading') problems.push('Couldn’t load the portfolio. Try refreshing.');
+  else if (!busy && !['ok','loading'].includes(sources.account.status)) problems.push('Couldn’t refresh balances. Showing the last saved portfolio.');
+  if (!busy && !data.config && sources.config.status !== 'loading') problems.push('Some figures are missing because the strategy settings didn’t load.');
+  else if (!busy && !['ok','loading'].includes(sources.config.status)) problems.push('Showing saved strategy settings.');
+  if (sources.market.status === 'error') problems.push(data.quote ? 'Price feed offline. Showing the last quote.' : 'Price feed offline.');
   $('notice').hidden = !problems.length;
   $('notice').textContent = problems.join(' ');
-  setText('sync-label', busy ? 'Refreshing sources…' : sources.account.at ? `Synced ${relative(sources.account.at).toLowerCase()}` : 'Unable to sync');
+  setText('sync-label', busy ? 'Refreshing…' : sources.account.at ? `Synced ${relative(sources.account.at).toLowerCase()}` : 'Unable to sync');
   renderView();
 }
 
@@ -87,10 +97,10 @@ function renderOverview() {
   const m = metrics, state = data.account, cfg = data.config;
   setText('equity', usd(m?.equity));
   change('total-return', m?.totalPct ?? null, pct);
-  setText('equity-note', m?.qty && !m.priceCurrent ? m.price ? `Valued at ${dateTime(m.priceAt)} · USD` : 'Current price unavailable · USD' : 'Cash + current position value · USD');
+  setText('equity-note', m?.qty && !m.priceCurrent ? m.price ? `Valued at ${dateTime(m.priceAt)} · USD` : 'Current price unavailable · USD' : 'Cash + open position · USD');
   change('day-pnl', m?.dayPnl ?? null);
   change('day-return', m?.dayPct ?? null, pct);
-  setText('day-note', m?.dayCurrent ? 'since UTC open' : 'Awaiting today’s bot check');
+  setText('day-note', m?.dayCurrent ? 'since midnight UTC' : 'No check today');
   setText('cash', usd(m?.cash));
   setText('cash-percent', m?.equity > 0 ? `${(m.cash / m.equity * 100).toFixed(1)}%` : PLACEHOLDER);
   setText('position-value', usd(m?.positionValue));
@@ -98,7 +108,7 @@ function renderOverview() {
   setText('position-note', m?.qty > 0 ? 'held' : '');
   setText('position-tag', m ? m.qty > 0 ? 'Long' : 'Flat' : PLACEHOLDER);
   const h = health();
-  setText('account-status', m ? `${h.label} · ${cfg?.symbol || 'Account loaded'}` : 'Waiting for portfolio data');
+  setText('account-status', m ? `${h.label} · ${cfg?.symbol || 'Account loaded'}` : 'Waiting for balances');
   const last = data.runs[0];
   $('check-age').innerHTML = `Last check ${esc(last ? relative(last.created_at).toLowerCase() : 'not recorded')} <span>↗</span>`;
   const allocation = m?.allocation;
@@ -106,36 +116,36 @@ function renderOverview() {
   setText('allocation-value', allocation !== null && allocation !== undefined ? `${allocation.toFixed(1)}%` : PLACEHOLDER);
   setText('mix-cash', usd(m?.cash)); setText('mix-asset', usd(m?.positionValue));
   setText('mix-asset-name', cfg?.symbol?.startsWith('BTC/') ? 'Bitcoin' : cfg?.symbol?.split('/')[0] || 'Asset');
-  setText('allocation-note', !m ? 'Your allocation appears when the account connects.' : !m.qty ? 'Capital is in cash. A position appears after an approved buy.' : `Entry ${usd(state.entry_price)} · stop threshold ${usd(m.stop)}. Checked when the bot runs.`);
+  setText('allocation-note', !m ? 'Balances unavailable' : !m.qty ? 'All funds are in cash.' : `Entry ${usd(state.entry_price)} · Stop loss ${usd(m.stop)}`);
   const maxLoss = finite(cfg?.max_daily_loss_pct) !== null ? cfg.max_daily_loss_pct * 100 : null;
   setText('risk-used', m?.drawdown !== null && m?.drawdown !== undefined ? `${m.drawdown.toFixed(2)}%` : PLACEHOLDER);
   setText('risk-limit', maxLoss !== null ? `/ ${maxLoss}% limit` : '');
   const riskFraction = maxLoss > 0 && finite(m?.drawdown) !== null ? Math.min(100, m.drawdown / maxLoss * 100) : 0;
   $('risk-meter').style.width = `${riskFraction}%`;
   $('risk-meter').style.background = riskFraction >= 100 ? 'var(--red)' : riskFraction >= 75 ? 'var(--amber)' : 'var(--green)';
-  setText('risk-caption', !cfg?.council_enabled && cfg ? 'Council review is disabled, so the daily loss gate does not veto new buys.' : m && !m.dayCurrent ? 'A current UTC-day baseline is needed to measure today’s risk.' : 'New buys stop at the loss limit. Exits remain available.');
+  setText('risk-caption', !cfg?.council_enabled && cfg ? 'Trade review is off. The daily limit won’t block buys.' : m && !m.dayCurrent ? 'Today’s opening balance is missing.' : 'At the limit, the bot can sell but can’t buy.');
 }
 
 function renderDecision() {
   const snap = data.snapshot;
   if (!snap) {
-    setText('decision-outcome', 'Awaiting snapshot');
-    setText('decision-reason', 'The next bot check will record its signal, indicators, and review here.');
-    setText('decision-time', 'Decision data will appear after the next successful run');
+    setText('decision-outcome', sources.snapshot.status === 'loading' ? 'Loading…' : sources.snapshot.status === 'error' ? 'Decision unavailable' : 'No decision yet');
+    setText('decision-reason', sources.snapshot.status === 'error' ? 'Try refreshing to load the last decision.' : '');
+    setText('decision-time', '');
     setText('decision-sma', PLACEHOLDER); setText('decision-rsi', PLACEHOLDER); setText('decision-review', 'Not recorded');
     return;
   }
   const d = snap.decision || {};
-  const labels = { hold: 'Holding steady', bought: 'Buy executed', sold: 'Position closed', blocked: 'Buy blocked', already_positioned: 'Already invested', no_position: 'No position to exit', stop_loss: 'Stop loss executed', no_new_candle: 'Candle already checked' };
+  const labels = { hold: 'Hold', bought: 'Position opened', sold: 'Position closed', blocked: 'Buy blocked', already_positioned: 'Position already open', no_position: 'No open position', stop_loss: 'Stop loss triggered', no_new_candle: 'No new candle' };
   setText('decision-outcome', labels[d.action] || 'Check completed');
   $('decision-outcome').className = d.action === 'blocked' ? 'amber' : ['bought', 'sold'].includes(d.action) ? 'green' : '';
-  setText('decision-reason', d.reason || 'No decision detail was recorded.');
+  setText('decision-reason', d.reason || 'No reason recorded.');
   setText('decision-time', `${dateTime(snap.updated_at)} · ${relative(snap.updated_at).toLowerCase()}`);
   const i = snap.indicators || {};
   setText('decision-sma', finite(i.sma_short) !== null && finite(i.sma_long) !== null ? `${usd(i.sma_short)} / ${usd(i.sma_long)}` : PLACEHOLDER);
   setText('decision-rsi', finite(i.rsi) !== null ? i.rsi.toFixed(1) : PLACEHOLDER);
   setText('rsi-period-label', data.config?.rsi_period ?? '');
-  setText('decision-review', snap.council?.evaluated ? snap.council.approved ? 'Approved' : 'Vetoed' : data.config?.council_enabled === false ? 'Disabled' : 'No candidate trade');
+  setText('decision-review', snap.council?.evaluated ? snap.council.approved ? 'Approved' : 'Blocked' : data.config?.council_enabled === false ? 'Disabled' : 'No review');
 }
 
 function renderMarket() {
@@ -150,7 +160,7 @@ function renderMarket() {
   setText('market-high', usd(quote?.high)); setText('market-low', usd(quote?.low));
   setText('market-volume', finite(quote?.volume) !== null ? `${new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(quote.volume)} ${base}` : PLACEHOLDER);
   if (!data.candles.length) {
-    $('market-chart').innerHTML = sources.market.status === 'loading' ? '<div class="chart-placeholder"><span class="chart-loader"></span>Connecting to the market</div>' : '<div class="chart-placeholder"><strong>Market feed unavailable</strong><p>Refresh to reconnect. Your portfolio and trading history are loaded separately.</p></div>';
+    $('market-chart').innerHTML = sources.market.status === 'loading' ? '<div class="chart-placeholder"><span class="chart-loader"></span>Loading prices…</div>' : '<div class="chart-placeholder"><strong>Market feed unavailable</strong><p>Refresh to try again.</p></div>';
     return;
   }
   const count = { '1D': 25, '1W': 169, '1M': 721 }[marketPeriod];
@@ -159,7 +169,7 @@ function renderMarket() {
 
 function drawChart(id, points, options = {}) {
   const el = $(id);
-  if (points.length < 2) { el.innerHTML = '<div class="chart-placeholder"><span class="empty-icon">' + icon('performance') + '</span><strong>Building your track record</strong><p>At least two recorded values are needed to draw a performance chart. Future checks add real history here.</p></div>'; return; }
+  if (points.length < 2) { el.innerHTML = '<div class="chart-placeholder"><span class="empty-icon">' + icon('performance') + '</span><strong>Not enough data</strong><p>The chart needs at least two data points.</p></div>'; return; }
   const W = Math.max(280, el.clientWidth - 24), H = Math.max(180, el.clientHeight), left = 12, right = 63, top = 18, bottom = options.market ? 44 : 33;
   const plotW = W - left - right, plotH = H - top - bottom;
   const values = points.map(p => p.value), min = Math.min(...values), max = Math.max(...values);
@@ -180,7 +190,7 @@ function drawChart(id, points, options = {}) {
     const barW = Math.max(.4, plotW / points.length * .5);
     volume = points.map(p => `<rect x="${x(p.at) - barW / 2}" y="${bottomY + 19 - (p.volume || 0) / maxV * 16}" width="${barW}" height="${(p.volume || 0) / maxV * 16}" rx=".4" fill="#5b75605c"/>`).join('');
   }
-  const label = options.market ? 'Market price in USD. Hourly candles; the latest candle may still be forming.' : 'Portfolio equity in USD from recorded snapshots.';
+  const label = options.market ? 'Market price in USD. The current hourly candle may still be open.' : 'Portfolio equity in USD from recorded snapshots.';
   el.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}"><defs><linearGradient id="${id}-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".13"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#${id}-fill)"/><path d="${path}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>${volume}<circle cx="${x(end)}" cy="${y(values.at(-1))}" r="3" fill="${color}" stroke="#12171b" stroke-width="2"/>${timeLabels}<g class="chart-cursor" visibility="hidden"><line x1="0" x2="0" y1="${top}" y2="${bottomY}" stroke="#8d999f" stroke-dasharray="3 4"/><circle r="3.5" fill="${color}" stroke="#12171b" stroke-width="2"/></g><rect class="chart-hit" x="${left}" y="${top}" width="${plotW}" height="${plotH}" fill="transparent"/></svg><div class="chart-tooltip" hidden><strong></strong><span></span></div>`;
   const svg = el.querySelector('svg'), cursor = el.querySelector('.chart-cursor'), tip = el.querySelector('.chart-tooltip');
   const hit = el.querySelector('.chart-hit');
@@ -204,15 +214,15 @@ function tableHtml(trades, compact = false) {
   return `<div class="table-wrap"><table><thead><tr><th>Order / market</th><th>Execution price</th><th>Quantity</th><th>Value</th><th>Reason</th>${compact ? '' : '<th>Net exit P&amp;L*</th>'}<th>Time · local</th></tr></thead><tbody>${trades.map(t => `<tr><td><span class="side-pill ${esc(t.side)}">${esc(t.side)}</span><small>${esc(symbol)}</small></td><td>${esc(usd(t.price))}</td><td>${esc(qtyFormat(t.qty))}<small>${esc(asset)}</small></td><td>${esc(usd(t.gross))}</td><td class="reason">${esc(t.reason === 'stop_loss' ? 'Stop loss' : t.reason === 'signal' ? 'Strategy signal' : t.reason || 'Not recorded')}</td>${compact ? '' : `<td class="${tone(t.pnl)}">${esc(usd(t.pnl))}</td>`}<td>${esc(dateTime(t.timestamp))}<small>${esc(relative(t.timestamp))}</small></td></tr>`).join('')}</tbody></table></div>`;
 }
 function renderRecent() {
-  $('recent-trades').innerHTML = stats.trades.length ? tableHtml(stats.trades.slice(-5).reverse(), true) : empty('Your first move is still ahead.', 'Orders appear here when the strategy acts. Staying in cash is a position, too.');
+  $('recent-trades').innerHTML = stats.trades.length ? tableHtml(stats.trades.slice(-5).reverse(), true) : empty('No trades yet');
 }
 const stat = (label, value, detail, color = '') => `<article class="stat-card"><div class="stat-label">${esc(label)}</div><div class="stat-value ${color}">${esc(value)}</div><div class="stat-detail">${esc(detail)}</div></article>`;
 function renderPerformance() {
-  $('performance-stats').innerHTML = stat('Net account return', usd(metrics?.totalPnl), finite(metrics?.totalPct) !== null ? `${pct(metrics.totalPct)} since the starting balance` : 'Starting balance not available', tone(metrics?.totalPnl)) + stat('Completed exits', String(stats.closed), 'Matched buy / sell cycles') + stat('Win rate', stats.winRate === null ? PLACEHOLDER : `${stats.winRate.toFixed(1)}%`, stats.closed ? `${stats.wins} profitable exits · fee estimate` : 'Available after the first completed exit') + stat('Estimated fees', usd(stats.fees), 'Calculated using the current fee rate');
+  $('performance-stats').innerHTML = stat('Total P&L', usd(metrics?.totalPnl), finite(metrics?.totalPct) !== null ? `${pct(metrics.totalPct)} all time` : 'Starting balance not available', tone(metrics?.totalPnl)) + stat('Closed trades', String(stats.closed), 'Matched buys and sells') + stat('Win rate', stats.winRate === null ? PLACEHOLDER : `${stats.winRate.toFixed(1)}%`, stats.closed ? `${stats.wins} profitable after estimated fees` : 'No closed trades yet') + stat('Estimated fees', usd(stats.fees), 'At the current fee rate');
   let points = history;
   if (equityPeriod !== 'ALL') { const cutoff = Date.now() - (equityPeriod === '1W' ? 7 : 30) * 86400000; points = points.filter(p => p.at >= cutoff); }
   drawChart('equity-chart', points);
-  setText('equity-history-note', history.length ? `${history.length} recorded value${history.length === 1 ? "" : "s"} · chart times are local · no values are interpolated for missing days` : 'The next successful checks will start building an equity history.');
+  setText('equity-history-note', history.length ? `${history.length} recorded value${history.length === 1 ? "" : "s"} · missing days excluded` : 'No equity history yet.');
   renderCalendar();
 }
 
@@ -235,7 +245,7 @@ function renderCalendar() {
   $('calendar').innerHTML = `<div class="calendar-grid">${cells}</div>`;
   $('calendar').querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => { selectedDay = button.dataset.day; renderCalendar(); }));
   const chosen = selectedDay && byDate.get(selectedDay);
-  setText('calendar-detail', chosen ? `${dateOnly(chosen.date)}: ${usd(chosen.pnl)} P&L${finite(chosen.pnl_pct) !== null ? ' (' + pct(chosen.pnl_pct) + ')' : ''} · closing equity ${usd(chosen.end_equity)}` : 'Select a recorded day to see its result.');
+  setText('calendar-detail', chosen ? `${dateOnly(chosen.date)}: ${usd(chosen.pnl)} P&L${finite(chosen.pnl_pct) !== null ? ' (' + pct(chosen.pnl_pct) + ')' : ''} · closing equity ${usd(chosen.end_equity)}` : 'Select a day to see P&L and closing equity.');
   const monthly = rows.filter(r => r.date.startsWith(prefix)), total = monthly.reduce((sum, r) => sum + r.pnl, 0), values = monthly.map(r => r.pnl);
   const summary = [['Net P&L', monthly.length ? usd(total) : PLACEHOLDER], ['Recorded days', monthly.length], ['Positive days', monthly.filter(r => r.pnl > 0).length], ['Daily average', monthly.length ? usd(total / monthly.length) : PLACEHOLDER], ['Best day', monthly.length ? usd(Math.max(...values)) : PLACEHOLDER], ['Worst day', monthly.length ? usd(Math.min(...values)) : PLACEHOLDER]];
   $('month-summary').innerHTML = summary.map(([label, value]) => `<div class="summary-row"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('');
@@ -246,11 +256,11 @@ function filteredTrades() {
   return stats.trades.slice().reverse().filter(t => (side === 'all' || t.side === side) && `${t.side} ${t.reason} ${t.timestamp} ${dateTime(t.timestamp)}`.toLowerCase().includes(query));
 }
 function renderTrades() {
-  $('trade-stats').innerHTML = stat('Total executions', String(stats.trades.length), 'All recorded buys and sells') + stat('Buy orders', String(stats.trades.filter(t => t.side === 'buy').length), 'Entries into the market') + stat('Sell orders', String(stats.trades.filter(t => t.side === 'sell').length), 'Signal exits and stop losses') + stat('Estimated net exits', usd(stats.realized), 'Matched fills · current fee rate estimate', tone(stats.realized));
+  $('trade-stats').innerHTML = stat('Total trades', String(stats.trades.length), 'Buys and sells') + stat('Buy orders', String(stats.trades.filter(t => t.side === 'buy').length), 'Positions opened') + stat('Sell orders', String(stats.trades.filter(t => t.side === 'sell').length), 'Includes stop losses') + stat('Realized P&L', usd(stats.realized), 'After estimated fees', tone(stats.realized));
   const filtered = filteredTrades(), totalPages = Math.ceil(filtered.length / 10);
   page = Math.max(0, Math.min(page, totalPages - 1));
   const displayed = filtered.slice(page * 10, page * 10 + 10);
-  $('trade-table').innerHTML = displayed.length ? tableHtml(displayed) + '<div class="panel-foot">* Exit P&amp;L includes estimated entry and exit fees at the current configured rate. Buy fills have no realized P&amp;L. CSV exports the current filter.</div>' : empty(stats.trades.length ? 'No matching orders' : 'Nothing to reconcile yet.', stats.trades.length ? 'Try a different search or order side.' : 'Your first execution will start this ledger. Every entry and exit is recorded automatically.');
+  $('trade-table').innerHTML = displayed.length ? tableHtml(displayed) + '<div class="panel-foot">* P&amp;L on sales includes estimated fees for both orders at the current rate.</div>' : empty(stats.trades.length ? 'No matching orders' : 'No trades yet', stats.trades.length ? 'Try another search or clear the filters.' : '');
   setText('filter-count', `${filtered.length} order${filtered.length === 1 ? '' : 's'}`);
   setText('trade-page-note', filtered.length ? `${page * 10 + 1}–${Math.min(filtered.length, page * 10 + 10)} of ${filtered.length} orders` : 'No orders to show');
   $('trade-prev').disabled = page === 0; $('trade-next').disabled = page + 1 >= totalPages;
@@ -260,34 +270,34 @@ function renderTrades() {
 function settings(id, rows) { $(id).innerHTML = rows.map(([name, value, detail]) => `<div class="setting"><dt>${esc(name)}${detail ? `<small>${esc(detail)}</small>` : ''}</dt><dd>${esc(value ?? PLACEHOLDER)}</dd></div>`).join(''); }
 function renderStrategy() {
   const c = data.config;
-  if (!c) { $('signal-config').innerHTML = empty('Configuration unavailable', 'Refresh to load the strategy configuration.', 'strategy'); $('risk-config').innerHTML = ''; return; }
+  if (!c) { $('signal-config').innerHTML = empty('Settings unavailable', 'Refresh to try again.', 'strategy'); $('risk-config').innerHTML = ''; return; }
   const ratio = n => finite(n) !== null ? `${n}:1` : PLACEHOLDER;
-  $('strategy-tags').innerHTML = [c.symbol, `${c.timeframe} candles`, c.exchange, c.council_enabled ? 'Council enabled' : 'Council disabled'].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join('');
-  settings('signal-config', [['Market', c.symbol, `Exchange: ${c.exchange}`], ['Fast / slow moving average', `${c.sma_short} / ${c.sma_long}`, 'A completed-candle crossover creates a signal'], ['RSI period', c.rsi_period, 'Momentum filter'], ['Buy / sell RSI bounds', `< ${c.rsi_buy_max} / > ${c.rsi_sell_min}`, 'Buy below the upper bound; sell above the lower bound'], ['Candle timeframe', c.timeframe, 'Signals use the most recently closed candle']]);
-  settings('risk-config', [['Capital per entry', percent(c.position_size_pct), 'Share of available cash spent on a buy'], ['Stop loss', percent(c.stop_loss_pct), 'Below entry; checked when the runner executes'], ['Minimum reward / risk', ratio(c.min_risk_reward), 'Entry gate when council review is enabled'], ['Daily loss gate', percent(c.max_daily_loss_pct), 'Blocks new buys when council review is enabled'], ['Simulated fee per order', percent(c.taker_fee_pct), 'Applied by the portfolio simulator']]);
+  $('strategy-tags').innerHTML = [c.symbol, `${c.timeframe} candles`, c.exchange, c.council_enabled ? 'Review on' : 'Review off'].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join('');
+  settings('signal-config', [['Market', c.symbol, `Exchange: ${c.exchange}`], ['Fast / slow moving average', `${c.sma_short} / ${c.sma_long}`, 'Number of candles in each average'], ['RSI period', c.rsi_period, 'Candles used to calculate RSI'], ['RSI limits', `< ${c.rsi_buy_max} / > ${c.rsi_sell_min}`, 'Buy below the first value, sell above the second'], ['Candle length', c.timeframe, 'Uses the last closed candle']]);
+  settings('risk-config', [['Position size', percent(c.position_size_pct), 'Share of cash used per buy'], ['Stop loss', percent(c.stop_loss_pct), 'Drop from the purchase price'], ['Minimum reward / risk', ratio(c.min_risk_reward), 'Required for buys when review is on'], ['Daily loss limit', percent(c.max_daily_loss_pct), 'With review on, buys stop at this loss'], ['Trading fee', percent(c.taker_fee_pct), 'Per simulated order']]);
   const enabled = c.council_enabled, council = data.snapshot?.council;
   setText('council-tag', enabled ? 'Enabled' : 'Disabled'); $('council-tag').className = `pill ${enabled ? 'green' : 'muted'}`;
-  const members = [['Scout', 'Volume context', `Flags volume at ${c.volume_spike_multiple}× its recent average.`], ['News', 'Headline risk', `Reviews the last ${c.news_lookback_hours} hours of headlines.`], ['Sentiment', 'Market mood', `Flags Fear & Greed extremes at ${c.fear_greed_extreme_low} / ${c.fear_greed_extreme_high}.`], ['Skeptic', 'Risk review', 'Checks loss, news, and reward / risk before a qualitative second opinion.'], ['Chief', 'Final verdict', 'Summarizes the review. Exit signals cannot be vetoed.']];
-  $('council-list').innerHTML = members.map(([name, role, fallback]) => { const message = council?.evaluated && council.transcript?.find(m => m.bot === name); return `<div class="council-member"><span class="council-avatar">${name.slice(0, 2).toUpperCase()}</span><div class="council-copy"><div class="council-name"><strong>${name}</strong><span>${esc(role)}</span></div><p>${esc(message ? message.text : !enabled ? 'Council review is currently disabled.' : fallback)}</p></div></div>`; }).join('');
-  setText('council-description', council?.evaluated ? `Actual review from ${dateTime(data.snapshot.updated_at)}` : 'Configured roles · no recorded candidate review yet');
-  setText('council-foot', council?.evaluated ? 'Messages are saved directly from the bot’s review. [rule-based] means the LLM was not used for that message.' : 'The council runs only when there is a candidate buy or sell. These descriptions are roles, not live approvals.');
+  const members = [['Scout', 'Volume', `Checks for spikes of ${c.volume_spike_multiple}× average volume.`], ['News', 'Headlines', `Checks news from the last ${c.news_lookback_hours} hours.`], ['Sentiment', 'Fear & Greed Index', `Flags readings at either extreme (${c.fear_greed_extreme_low} and ${c.fear_greed_extreme_high}).`], ['Skeptic', 'Risk review', 'Checks daily losses, news and the reward-to-risk ratio.'], ['Chief', 'Summary', 'Summarizes the reasons for the decision.']];
+  $('council-list').innerHTML = members.map(([name, role, fallback]) => { const message = council?.evaluated && council.transcript?.find(m => m.bot === name); return `<div class="council-member"><span class="council-avatar">${name.slice(0, 2).toUpperCase()}</span><div class="council-copy"><div class="council-name"><strong>${name}</strong><span>${esc(role)}</span></div><p>${esc(message ? message.text : fallback)}</p></div></div>`; }).join('');
+  setText('council-description', council?.evaluated ? `Review from ${dateTime(data.snapshot.updated_at)}` : 'Checks for buy and sell signals');
+  setText('council-foot', council?.evaluated ? 'Messages marked [rule-based] use only the bot’s rules.' : 'No review available.');
   const llm = data.llm, cap = finite(c.max_daily_cost_usd);
   const today = llm?.date === utcDay();
   const spend = llm ? today ? finite(llm.spent_usd) : 0 : sources.llm.status === 'missing' ? 0 : null;
   setText('llm-spend', usd(spend)); setText('llm-cap', usd(cap));
   $('llm-meter').style.width = `${cap > 0 && spend !== null ? Math.min(100, spend / cap * 100) : 0}%`;
-  setText('llm-note', llm ? `${today ? 'Usage recorded for today.' : `Last usage record: ${llm.date}.`} The local budget pauses model calls; it is not an enforced provider billing limit.` : sources.llm.status === 'missing' ? 'No model usage file has been recorded. The dashboard cannot determine whether an API key is configured.' : 'Usage could not be reached. Model spend is unknown until the feed reconnects.');
+  setText('llm-note', llm ? `${today ? 'Updated today.' : `Last recorded on ${llm.date}.`} The daily budget pauses Claude requests. Provider charges may differ.` : sources.llm.status === 'missing' ? 'No usage recorded.' : 'Couldn’t load usage.');
 }
 
 function renderActivity() {
   const h = health(), latest = data.runs[0];
   setText('runner-health-pill', h.label); $('runner-health-pill').className = `pill ${h.kind}`;
-  $('runner-summary').innerHTML = `<strong>${esc(latest ? relative(latest.created_at) : 'No check recorded')}</strong><p>${esc(h.detail)}</p>`;
-  setText('schedule-status', data.runs.some(r => r.event === 'schedule') ? 'Scheduled runs observed' : sources.runs.status === 'ok' ? 'No scheduled run in recent history' : 'Unable to verify');
-  const names = [['account', 'Portfolio', 'Balances, trades, and daily returns'], ['market', 'Market feed', 'Public Kraken price and hourly candles'], ['runs', 'Trading runner', 'Recent GitHub Actions checks'], ['snapshot', 'Decision snapshots', 'Indicators and council transcript']];
-  const labels = { loading: ['Connecting', 'muted'], ok: ['Connected', 'green'], error: ['Unavailable', 'amber'], cached: ['Saved data', 'amber'], missing: ['Awaiting first record', 'muted'] };
+  $('runner-summary').innerHTML = `<strong>${esc(latest ? relative(latest.created_at) : sources.runs.status === 'error' ? 'Run history unavailable' : 'No check recorded')}</strong><p>${esc(h.detail)}</p>`;
+  setText('schedule-status', data.runs.some(r => r.event === 'schedule') ? relative(data.runs.find(r => r.event === 'schedule').created_at) : sources.runs.status === 'ok' ? 'None in recent runs' : 'Unable to verify');
+  const names = [['account', 'Portfolio', 'Balances, trades, and daily returns'], ['market', 'Market feed', 'Kraken prices and hourly candles'], ['runs', 'Bot runs', 'Recent GitHub Actions checks'], ['snapshot', 'Latest decision', 'Indicators and trade review']];
+  const labels = { loading: ['Connecting', 'muted'], ok: ['Connected', 'green'], error: ['Unavailable', 'amber'], cached: ['Saved data', 'amber'], missing: ['No data yet', 'muted'] };
   $('source-health').innerHTML = names.map(([key, name, desc]) => { const source = sources[key], [label, kind] = labels[source.status] || labels.error; return `<div class="source-row"><div><strong>${name}</strong><small>${desc}</small></div><span class="${kind}"><i class="status-dot"></i>${label}</span></div>`; }).join('');
-  $('run-list').innerHTML = data.runs.length ? data.runs.map((r, index) => { const good = r.conclusion === 'success', pending = r.status !== 'completed', kind = pending ? 'blue' : good ? 'green' : 'red'; const link = typeof r.html_url === 'string' && r.html_url.startsWith(`https://github.com/${REPO}/actions/runs/`) ? r.html_url : `https://github.com/${REPO}/actions`; return `<div class="run-row"><span class="run-icon ${kind}">${icon(pending ? 'clock' : good ? 'check' : 'info')}</span><div class="run-info"><strong>${pending ? 'Check in progress' : good ? 'Market check completed' : 'Check ' + esc(r.conclusion || 'incomplete')}${index === 0 ? ' <span class="small-tag">Latest</span>' : ''}</strong><p>${esc(dateTime(r.created_at))} · ${r.event === 'schedule' ? 'Scheduled' : r.event === 'workflow_dispatch' ? 'Manual trigger' : esc(r.event)} · ${esc(r.display_title || 'Paper Trading Bot')}</p></div><time datetime="${esc(r.created_at)}">${esc(relative(r.created_at))}</time><a class="text-link" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Open run log from ${esc(dateTime(r.created_at))}">Run log ${icon('external')}</a></div>`; }).join('') : empty(sources.runs.status === 'error' ? 'Run history unavailable' : 'No checks recorded', sources.runs.status === 'error' ? 'The portfolio and market feed work independently. Try refreshing shortly.' : 'The first trading run will appear here.', 'activity');
+  $('run-list').innerHTML = data.runs.length ? data.runs.map((r, index) => { const good = r.conclusion === 'success', pending = r.status !== 'completed', kind = pending ? 'blue' : good ? 'green' : 'red'; const link = typeof r.html_url === 'string' && r.html_url.startsWith(`https://github.com/${REPO}/actions/runs/`) ? r.html_url : `https://github.com/${REPO}/actions`; return `<div class="run-row"><span class="run-icon ${kind}">${icon(pending ? 'clock' : good ? 'check' : 'info')}</span><div class="run-info"><strong>${pending ? 'Check in progress' : good ? 'Market check completed' : 'Check ' + esc(r.conclusion || 'incomplete')}${index === 0 ? ' <span class="small-tag">Latest</span>' : ''}</strong><p>${esc(dateTime(r.created_at))} · ${r.event === 'schedule' ? 'Scheduled' : r.event === 'workflow_dispatch' ? 'Manual' : esc(r.event)} · ${esc(r.display_title || 'Paper Trading Bot')}</p></div><time datetime="${esc(r.created_at)}">${esc(relative(r.created_at))}</time><a class="text-link" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Open run log from ${esc(dateTime(r.created_at))}">Run log ${icon('external')}</a></div>`; }).join('') : empty(sources.runs.status === 'error' ? 'Run history unavailable' : 'No checks recorded', sources.runs.status === 'error' ? 'Try refreshing in a minute.' : '', 'activity');
 }
 
 async function fetchJson(url, optional = false) {
@@ -354,7 +364,7 @@ function restoreCache() {
 }
 async function refresh(manual = false) {
   if (busy) return;
-  busy = true; $('refresh').disabled = true; $('refresh').classList.add('is-loading'); setText('sync-label', 'Refreshing sources…');
+  busy = true; $('refresh').disabled = true; $('refresh').classList.add('is-loading'); setText('sync-label', 'Refreshing…');
   await Promise.allSettled([
     loadSource('account', RAW + 'state.json', false, v => finite(v.cash) !== null && finite(v.position_qty) !== null && Array.isArray(v.trades)),
     loadSource('config', RAW + 'config.json', false, v => typeof v.symbol === 'string'),
@@ -369,7 +379,7 @@ async function refresh(manual = false) {
   await loadMarket();
   busy = false; $('refresh').disabled = false; $('refresh').classList.remove('is-loading');
   saveCache(); updateCommon();
-  if (manual) toast(sources.account.status === 'ok' ? 'Portfolio refreshed. Source status is in Activity.' : 'Could not refresh the portfolio. Showing available data.');
+  if (manual) toast(sources.account.status === 'ok' ? 'Portfolio updated.' : 'Couldn’t refresh the portfolio.');
 }
 function toast(text) { setText('toast', text); $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; }, 4500); }
 function exportTrades() {
