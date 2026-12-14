@@ -5,6 +5,9 @@ on:
     - cron: '5 * * * *'   # every hour at :05, matching the 1h candle timeframe
   workflow_dispatch: {}    # lets you trigger a run manually from the Actions tab
 
+permissions:
+  contents: write   # needed to commit the updated state.json/llm_usage.json back
+
 concurrency:
   group: paper-trade
   cancel-in-progress: false
