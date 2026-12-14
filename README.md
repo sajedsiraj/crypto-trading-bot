@@ -9,6 +9,27 @@ Strategy: SMA crossover (fast SMA crosses the slow SMA) filtered by RSI, so
 it won't buy into an already-overbought move or panic-sell an already
 oversold dip. Includes a stop-loss and simple position sizing.
 
+## Running it continuously (GitHub Actions)
+
+`.github/workflows/paper-trade.yml` runs the bot automatically on GitHub's
+own servers, every hour, with nothing to keep open on your end:
+
+1. Checks out this repo
+2. Installs dependencies
+3. Runs `python main.py paper --iterations 1` (one price check + trade
+   decision, same logic as running it locally)
+4. Commits the updated `state.json`/`llm_usage.json` back to the repo, so
+   the next run picks up where this one left off
+
+**To enable real LLM calls for News/Skeptic in these runs** (optional — they
+fall back to rule-based logic automatically without it): add a repository
+secret named `ANTHROPIC_API_KEY` in **Settings → Secrets and variables →
+Actions → New repository secret**. This is separate from any environment
+variable you set up elsewhere — GitHub Actions only reads its own secrets.
+
+You can also trigger a run manually anytime from the repo's **Actions** tab
+→ "Paper Trading Bot" → **Run workflow**, or watch each run's output there.
+
 ## The "trading desk" council (live paper mode)
 
 Every time the strategy wants to act, the signal gets reviewed by a few
