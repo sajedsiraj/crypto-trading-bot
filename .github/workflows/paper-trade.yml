@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in state.json llm_usage.json config.json; do
+          for f in state.json llm_usage.json config.json dashboard_snapshot.json; do
             [ -f "$f" ] && git add "$f"
           done
           git diff --quiet --cached || git commit -m "Update paper-trading state [bot]"
