@@ -4,5 +4,6 @@
   "entry_price": 0.0,
   "trades": [],
   "day_date": "2026-12-14",
-  "day_start_equity": 10000.0
+  "day_start_equity": 10000.0,
+  "daily_history": []
 }

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-14T16:38:35.648105Z",
+  "market": {
+    "exchange": "kraken",
+    "symbol": "BTC/USD",
+    "timeframe": "1h",
+    "price": 46865.8,
+    "closed_candle_at": "2026-12-14 15:00:00"
+  },
+  "portfolio": {
+    "cash": 10000,
+    "position_qty": 0.0,
+    "equity": 10000.0
+  },
+  "indicators": {
+    "sma_short": 46898.0,
+    "sma_long": 47291.54285714285,
+    "rsi": 46.763609850939666
+  },
+  "decision": {
+    "signal": "hold",
+    "action": "hold",
+    "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+  },
+  "council": {
+    "evaluated": false,
+    "approved": null,
+    "transcript": []
+  },
+  "equity_history": [
+    {
+      "at": "2026-12-14T16:38:35.648105Z",
+      "equity": 10000.0
+    }
+  ]
+}
