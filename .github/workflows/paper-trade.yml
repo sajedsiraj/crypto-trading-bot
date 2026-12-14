@@ -31,11 +31,14 @@ jobs:
           # rule-based logic -- the bot still runs fine either way.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
+      - name: Export config.json for the dashboard
+        run: python -m bot.export_config
+
       - name: Commit updated portfolio state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in state.json llm_usage.json; do
+          for f in state.json llm_usage.json config.json; do
             [ -f "$f" ] && git add "$f"
           done
           git diff --quiet --cached || git commit -m "Update paper-trading state [bot]"

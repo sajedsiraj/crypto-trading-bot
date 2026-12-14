@@ -1,0 +1,22 @@
+{
+  "exchange": "kraken",
+  "symbol": "BTC/USD",
+  "timeframe": "1h",
+  "sma_short": 9,
+  "sma_long": 21,
+  "rsi_period": 14,
+  "rsi_buy_max": 70,
+  "rsi_sell_min": 30,
+  "initial_balance_usd": 10000,
+  "position_size_pct": 0.95,
+  "stop_loss_pct": 0.03,
+  "taker_fee_pct": 0.001,
+  "min_risk_reward": 1.2,
+  "max_daily_loss_pct": 0.05,
+  "council_enabled": true,
+  "news_lookback_hours": 6,
+  "fear_greed_extreme_low": 20,
+  "fear_greed_extreme_high": 80,
+  "volume_spike_multiple": 2.0,
+  "max_daily_cost_usd": 0.5
+}

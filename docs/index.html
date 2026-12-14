@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Paper-Trading Bot</title>
+<style>
+  :root {
+    --fg: #e8e8ec;
+    --fg-muted: #9a9aa5;
+    --bg: #0d0d10;
+    --panel: #17171c;
+    --border: #2a2a32;
+    --ok: #3ecf8e;
+    --bad: #f0576b;
+    --warn: #e8b339;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 28px; }
+  h1 { font-size: 28px; font-weight: 600; margin: 0; }
+  .subtitle { color: var(--fg-muted); margin: 6px 0 0; font-size: 15px; }
+  .repo-link { font-size: 13px; color: var(--fg-muted); }
+  .repo-link a { color: var(--fg-muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .card h2 { font-size: 11px; font-weight: 600; color: var(--fg-muted); text-transform: uppercase; letter-spacing: .04em; margin: 0; }
+  .kpi { font-size: 26px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+  .kpi-sub { font-size: 12px; color: var(--fg-muted); }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .section-title { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+  .kv-list { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .kv-row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .kv-label { color: var(--fg-muted); }
+  .kv-value { text-align: right; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--fg-muted); font-size: 11px; text-transform: uppercase; font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  .empty-state { color: var(--fg-muted); font-size: 14px; padding: 18px 0; text-align: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .run-link { color: var(--fg); }
+  .cal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .cal-label { font-size: 16px; font-weight: 600; }
+  .cal-nav button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 10px; cursor: pointer; margin-left: 4px; }
+  .cal-total { font-size: 18px; font-weight: 600; margin: 10px 0; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .cal-dow { font-size: 11px; color: var(--fg-muted); text-align: center; padding-bottom: 4px; }
+  .cal-cell { aspect-ratio: 1 / 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; border: 1px solid var(--border); gap: 2px; padding: 2px; overflow: hidden; }
+  .cal-cell-blank { visibility: hidden; }
+  .cal-cell-empty { color: var(--fg-muted); }
+  .cal-cell-profit { background: rgba(62,207,142,0.15); border-color: var(--ok); color: var(--ok); }
+  .cal-cell-loss { background: rgba(240,87,107,0.15); border-color: var(--bad); color: var(--bad); }
+  .cal-daynum { opacity: .7; font-size: 11px; }
+  .cal-pnl { font-weight: 600; }
+  .cal-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+  .cal-stat-label { color: var(--fg-muted); font-size: 11px; }
+  .cal-stat-value { font-size: 14px; }
+  .foot { color: var(--fg-muted); font-size: 12px; text-align: center; }
+  .foot a { color: var(--fg-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Crypto Paper-Trading Bot</h1>
+    <p class="subtitle" id="subtitle">Loading live data…</p>
+    <p class="repo-link">Code and runs: <a href="https://github.com/sajedsiraj/crypto-trading-bot" target="_blank" rel="noopener">github.com/sajedsiraj/crypto-trading-bot</a> · paper trading only, no real funds are at risk.</p>
+  </header>
+
+  <section class="grid" id="kpis">
+    <div class="card">
+      <h2>Equity</h2>
+      <p class="kpi" id="kpi-equity">—</p>
+      <p class="kpi-sub" id="kpi-pnl">—</p>
+    </div>
+    <div class="card">
+      <h2>Cash</h2>
+      <p class="kpi" id="kpi-cash">—</p>
+      <p class="kpi-sub">Available to deploy on the next buy</p>
+    </div>
+    <div class="card">
+      <h2>Open position</h2>
+      <p class="kpi" id="kpi-position">—</p>
+      <p class="kpi-sub" id="kpi-entry">—</p>
+    </div>
+    <div class="card">
+      <h2>Today's start equity</h2>
+      <p class="kpi" id="kpi-day-start">—</p>
+      <p class="kpi-sub" id="kpi-day-date">—</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Bot health</h2>
+    <p id="run-status">Loading…</p>
+    <p class="kpi-sub" id="run-note">—</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2 class="section-title">Strategy &amp; risk</h2>
+      <div class="kv-list" id="strategy-kv">—</div>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Council &amp; Claude API budget</h2>
+      <div class="kv-list" id="council-kv">—</div>
+      <p class="kpi-sub" id="llm-note">—</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Trade log</h2>
+    <div class="table-wrap">
+      <table id="trades-table" hidden>
+        <thead><tr><th>Time</th><th>Side</th><th>Price</th><th>Quantity</th><th>Reason</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty-state" id="trades-empty">Loading…</p>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Daily P&amp;L calendar</h2>
+    <div id="calendar">Loading…</div>
+  </section>
+
+  <p class="foot" id="foot">—</p>
+
+</div>
+<script>
+(function () {
+  var REPO = 'sajedsiraj/crypto-trading-bot';
+  var RAW_BASE = 'https://raw.githubusercontent.com/' + REPO + '/main/';
+  var REFRESH_MS = 5 * 60 * 1000;
+
+  function fmtUsd(n) {
+    if (typeof n !== 'number' || Number.isNaN(n)) return '—';
+    return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+  }
+  function fmtPct(n, digits) {
+    if (typeof n !== 'number' || Number.isNaN(n)) return '—';
+    return (n >= 0 ? '+' : '') + n.toFixed(digits == null ? 2 : digits) + '%';
+  }
+  function fetchJson(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('not ok: ' + r.status);
+      return r.json();
+    });
+  }
+
+  function renderKpis(state) {
+    var equity = state.cash + state.position_qty * (state.entry_price || 0);
+    document.getElementById('kpi-equity').textContent = fmtUsd(equity);
+    document.getElementById('kpi-cash').textContent = fmtUsd(state.cash);
+
+    var hasPosition = state.position_qty && state.position_qty > 0;
+    document.getElementById('kpi-position').textContent = hasPosition ? (state.position_qty + ' BTC') : 'None';
+    document.getElementById('kpi-entry').textContent = hasPosition ? ('entry ' + fmtUsd(state.entry_price)) : 'Waiting for a buy signal';
+
+    document.getElementById('kpi-day-start').textContent = fmtUsd(state.day_start_equity);
+    document.getElementById('kpi-day-date').textContent = 'as of ' + state.day_date;
+
+    var pnlEl = document.getElementById('kpi-pnl');
+    if (state.day_start_equity) {
+      var pnlPct = (equity - state.day_start_equity) / state.day_start_equity * 100;
+      pnlEl.textContent = fmtPct(pnlPct) + ' today';
+      pnlEl.className = 'kpi-sub ' + (pnlPct >= 0 ? 'ok' : 'bad');
+    } else {
+      pnlEl.textContent = '—';
+    }
+
+    var changeWord = 'unchanged from';
+    if (state.day_start_equity) {
+      var diff = equity - state.day_start_equity;
+      if (diff > 0) changeWord = 'up ' + fmtPct(diff / state.day_start_equity * 100).replace('+', '') + ' from';
+      else if (diff < 0) changeWord = 'down ' + fmtPct(Math.abs(diff) / state.day_start_equity * 100).replace('+', '') + ' from';
+    }
+    document.getElementById('subtitle').textContent = fmtUsd(equity) + ' in paper equity, ' + changeWord +
+      " today's open (" + fmtUsd(state.day_start_equity) + '). ' +
+      (hasPosition ? 'Currently holding a position.' : 'Currently flat (no open position).');
+  }
+
+  function renderTrades(state) {
+    var trades = state.trades || [];
+    var table = document.getElementById('trades-table');
+    var empty = document.getElementById('trades-empty');
+    if (!trades.length) {
+      table.hidden = true;
+      empty.hidden = false;
+      empty.textContent = "No trades yet — the bot is still watching for a signal it's willing to act on.";
+      return;
+    }
+    table.hidden = false;
+    empty.hidden = true;
+    var tbody = table.querySelector('tbody');
+    tbody.innerHTML = '';
+    trades.slice().reverse().forEach(function (t) {
+      var tr = document.createElement('tr');
+      [t.timestamp, t.side, fmtUsd(t.price), Number(t.qty).toLocaleString('en-US', { maximumFractionDigits: 6 }), t.reason].forEach(function (val) {
+        var td = document.createElement('td');
+        td.textContent = val;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderConfig(cfg) {
+    var strategyRows = [
+      ['Exchange / pair', cfg.exchange + ' / ' + cfg.symbol],
+      ['Candle timeframe', cfg.timeframe],
+      ['SMA crossover', cfg.sma_short + ' / ' + cfg.sma_long],
+      ['RSI filter (period / buy max / sell min)', cfg.rsi_period + ' / ' + cfg.rsi_buy_max + ' / ' + cfg.rsi_sell_min],
+      ['Position size', (cfg.position_size_pct * 100).toFixed(0) + '% of cash per buy'],
+      ['Stop-loss', (cfg.stop_loss_pct * 100).toFixed(0) + '% below entry'],
+      ['Min risk:reward', cfg.min_risk_reward + ':1'],
+      ['Max daily loss (Skeptic halts buys)', (cfg.max_daily_loss_pct * 100).toFixed(0) + '%']
+    ];
+    document.getElementById('strategy-kv').innerHTML = strategyRows.map(kvRow).join('');
+
+    var councilRows = [
+      ['Council enabled', cfg.council_enabled ? 'Yes' : 'No'],
+      ['News lookback', cfg.news_lookback_hours + ' hours'],
+      ['Fear & Greed extremes (low / high)', cfg.fear_greed_extreme_low + ' / ' + cfg.fear_greed_extreme_high],
+      ['Volume spike multiple', cfg.volume_spike_multiple + '×']
+    ];
+    document.getElementById('council-kv').innerHTML = councilRows.map(kvRow).join('');
+
+    return cfg.max_daily_cost_usd;
+  }
+  function kvRow(pair) {
+    return '<div class="kv-row"><span class="kv-label">' + escapeHtml(pair[0]) + '</span><span class="kv-value">' + escapeHtml(String(pair[1])) + '</span></div>';
+  }
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function renderLlm(llm, cap) {
+    var rows = [
+      ['Claude spend today', fmtUsd(llm ? llm.spent_usd : 0)],
+      ['Daily cap', fmtUsd(cap)]
+    ];
+    document.getElementById('council-kv').innerHTML += rows.map(kvRow).join('');
+    var note = document.getElementById('llm-note');
+    if (!llm || !llm.date) {
+      note.textContent = 'No Claude API calls recorded yet — News and Skeptic have been running on rule-based logic so far.';
+    } else {
+      note.textContent = 'Tracked for ' + llm.date + '.';
+    }
+  }
+
+  function renderRuns(runs) {
+    var statusEl = document.getElementById('run-status');
+    var noteEl = document.getElementById('run-note');
+    if (!runs || !runs.length) {
+      statusEl.textContent = 'No GitHub Actions runs recorded yet.';
+      noteEl.textContent = '—';
+      return;
+    }
+    var last = runs[0];
+    var color = last.conclusion === 'success' ? 'var(--ok)' : (last.conclusion === 'failure' ? 'var(--bad)' : 'var(--warn)');
+    statusEl.innerHTML = '<span class="dot" style="background:' + color + '"></span>Last run ' +
+      '<a class="run-link" href="' + last.html_url + '" target="_blank" rel="noopener">' + escapeHtml(last.conclusion || last.status) + '</a>' +
+      ' at ' + escapeHtml(last.created_at) + ' (' + escapeHtml(last.event) + ')';
+    var hasScheduled = runs.some(function (r) { return r.event === 'schedule'; });
+    noteEl.textContent = hasScheduled
+      ? 'The hourly schedule is firing on its own.'
+      : "Only manually-triggered runs so far — the hourly schedule hasn't fired yet. Worth checking the repo's Actions tab for a disabled-workflow notice.";
+  }
+
+  var calMonthOffset = 0;
+  var calAnchor = new Date();
+  var dailyHistory = [];
+
+  function renderCalendar() {
+    var byDate = {};
+    dailyHistory.forEach(function (r) { byDate[r.date] = r; });
+
+    var base = new Date(Date.UTC(calAnchor.getUTCFullYear(), calAnchor.getUTCMonth(), 1));
+    base.setUTCMonth(base.getUTCMonth() + calMonthOffset);
+    var year = base.getUTCFullYear();
+    var month = base.getUTCMonth();
+    var monthStart = new Date(Date.UTC(year, month, 1));
+    var daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+    var startDow = monthStart.getUTCDay();
+    var monthPrefix = year + '-' + String(month + 1).padStart(2, '0');
+    var monthRows = dailyHistory.filter(function (r) { return r.date && r.date.slice(0, 7) === monthPrefix; });
+    var totalPnl = monthRows.reduce(function (s, r) { return s + (r.pnl || 0); }, 0);
+
+    var html = '';
+    html += '<div class="cal-header"><div class="cal-label">' +
+      monthStart.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' }) + ' ' + year +
+      '</div><div class="cal-nav"><button type="button" id="cal-prev" aria-label="Previous month">&larr;</button>' +
+      '<button type="button" id="cal-next" aria-label="Next month">&rarr;</button></div></div>';
+    html += '<p class="cal-total ' + (monthRows.length ? (totalPnl >= 0 ? 'ok' : 'bad') : '') + '">' +
+      (monthRows.length === 0 ? 'No completed days yet this month' : ('Total P&amp;L: ' + fmtUsd(totalPnl))) + '</p>';
+    html += '<div class="cal-grid">';
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function (d) { html += '<div class="cal-dow">' + d + '</div>'; });
+    for (var i = 0; i < startDow; i++) html += '<div class="cal-cell cal-cell-blank"></div>';
+    for (var day = 1; day <= daysInMonth; day++) {
+      var dateStr = monthPrefix + '-' + String(day).padStart(2, '0');
+      var rec = byDate[dateStr];
+      var cls = rec ? (rec.pnl >= 0 ? 'cal-cell-profit' : 'cal-cell-loss') : 'cal-cell-empty';
+      html += '<div class="cal-cell ' + cls + '"><span class="cal-daynum">' + day + '</span>' +
+        (rec ? '<span class="cal-pnl">' + (rec.pnl >= 0 ? '+' : '') + Math.round(rec.pnl) + '</span>' : '') + '</div>';
+    }
+    html += '</div>';
+
+    var tradingDays = monthRows.length;
+    var avgPnl = tradingDays ? totalPnl / tradingDays : null;
+    var best = tradingDays ? Math.max.apply(null, monthRows.map(function (r) { return r.pnl; })) : null;
+    var worst = tradingDays ? Math.min.apply(null, monthRows.map(function (r) { return r.pnl; })) : null;
+    html += '<div class="cal-stats">' +
+      statBlock('Trading days', String(tradingDays)) +
+      statBlock('Daily average P&L', avgPnl === null ? '—' : fmtUsd(avgPnl)) +
+      statBlock('Best day', best === null ? '—' : fmtUsd(best)) +
+      statBlock('Worst day', worst === null ? '—' : fmtUsd(worst)) +
+      '</div>';
+
+    var cal = document.getElementById('calendar');
+    cal.innerHTML = html;
+    document.getElementById('cal-prev').addEventListener('click', function () { calMonthOffset -= 1; renderCalendar(); });
+    document.getElementById('cal-next').addEventListener('click', function () { calMonthOffset += 1; renderCalendar(); });
+  }
+  function statBlock(label, value) {
+    return '<div><div class="cal-stat-label">' + label + '</div><div class="cal-stat-value">' + escapeHtml(value) + '</div></div>';
+  }
+
+  function load() {
+    Promise.all([
+      fetchJson(RAW_BASE + 'state.json'),
+      fetchJson(RAW_BASE + 'config.json'),
+      fetchJson(RAW_BASE + 'llm_usage.json').catch(function () { return null; }),
+      fetchJson('https://api.github.com/repos/' + REPO + '/actions/workflows/paper-trade.yml/runs?per_page=5')
+        .then(function (d) { return d.workflow_runs.map(function (r) { return { status: r.status, conclusion: r.conclusion, created_at: r.created_at, event: r.event, html_url: r.html_url }; }); })
+        .catch(function () { return []; })
+    ]).then(function (results) {
+      var state = results[0], cfg = results[1], llm = results[2], runs = results[3];
+      renderKpis(state);
+      renderTrades(state);
+      var cap = renderConfig(cfg);
+      renderLlm(llm, cap);
+      renderRuns(runs);
+      dailyHistory = state.daily_history || [];
+      renderCalendar();
+      document.getElementById('foot').textContent = 'Data refreshed ' + new Date().toLocaleString() + ' · auto-refreshes every 5 minutes';
+    }).catch(function (err) {
+      document.getElementById('subtitle').textContent = 'Could not load live data (' + err.message + '). The repo may be private or the bot has not run yet.';
+      document.getElementById('foot').textContent = 'Last attempted: ' + new Date().toLocaleString();
+    });
+  }
+
+  load();
+  setInterval(load, REFRESH_MS);
+})();
+</script>
+</body>
+</html>

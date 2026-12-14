@@ -30,6 +30,16 @@ variable you set up elsewhere — GitHub Actions only reads its own secrets.
 You can also trigger a run manually anytime from the repo's **Actions** tab
 → "Paper Trading Bot" → **Run workflow**, or watch each run's output there.
 
+## Live dashboard (GitHub Pages)
+
+`docs/index.html` is a self-contained static dashboard — no build step — that
+fetches `state.json`, `config.json` and recent Actions runs straight from this
+public repo in the visitor's own browser and re-fetches every 5 minutes.
+
+**To publish it:** Settings → Pages → Source: **Deploy from a branch** →
+Branch: `main`, folder `/docs` → Save. GitHub then serves it at
+`https://<your-username>.github.io/crypto-trading-bot/` within a minute or two.
+
 ## The "trading desk" council (live paper mode)
 
 Every time the strategy wants to act, the signal gets reviewed by a few
