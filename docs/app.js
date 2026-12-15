@@ -2,10 +2,10 @@ import { finite, utcDay, timestamp, accountMetrics, tradeMetrics, runnerHealth, 
 const pineSource="//@version=6\nstrategy(\"Roux | EUR/USD London retest\", overlay = true, initial_capital = 1000, currency = currency.AUD, pyramiding = 0, margin_long = 100, margin_short = 100, commission_type = strategy.commission.percent, commission_value = 0.004, process_orders_on_close = true, calc_on_every_tick = false, max_labels_count = 200)\n\n// Use standard 5-minute EUR/USD candles. Paste this file into a blank Pine strategy.\n// The Strategy Report logs simulated fills. It cannot send orders to a broker or Paper Trading.\n// To receive signals, create a TradingView alert using \"alert() function calls only\".\n// All times are London local. The script adjusts for British Summer Time.\n// Fills at the signal close are a modelling assumption. The 0.004% charge per side is\n// illustrative. Edit Properties to test different costs and slippage. Limits on position\n// size and planned risk are before commissions, slippage, spread and price gaps.\n\nfloat riskPct = input.float(0.5, \"Risk budget per trade (%)\", minval = 0.01, maxval = 2.0, step = 0.05, group = \"Trade plan\")\nfloat targetR = input.float(2.0, \"Target in risk units (R)\", minval = 0.5, maxval = 6, step = 0.25, group = \"Trade plan\")\nint maxAttempts = input.int(30, \"Maximum entries per London day\", minval = 1, maxval = 30, group = \"Trade plan\")\nint waitBars = input.int(6, \"Candles allowed for a retest\", minval = 1, maxval = 24, group = \"Trade plan\")\nfloat bufferPips = input.float(1.0, \"Stop beyond retest (pips)\", minval = 1, step = 1, group = \"Trade plan\")\nbool showPanel = input.bool(true, \"Show session summary\", group = \"Display\")\nbool showNotes = input.bool(true, \"Show entry plans\", group = \"Display\")\n\nif not (chart.is_standard and timeframe.isminutes and timeframe.multiplier == 5 and syminfo.basecurrency == \"EUR\" and syminfo.currency == \"USD\")\n    runtime.error(\"Open EUR/USD on a standard 5-minute candlestick chart.\")\n\nstring tz = \"Europe/London\"\nint londonDay = year(time, tz) * 10000 + month(time, tz) * 100 + dayofmonth(time, tz)\nint clock = hour(time, tz) * 60 + minute(time, tz)\nint weekday = dayofweek(time, tz)\nbool businessDay = weekday >= dayofweek.monday and weekday <= dayofweek.friday\nbool newDay = barstate.isfirst or londonDay != londonDay[1]\nbool building = businessDay and clock < 480\n// Entries are stamped at candle close. The last possible entry closes at 11:00.\nbool window = businessDay and clock >= 480 and clock < 660\nbool cutoff = clock >= 955\nfloat pip = 0.0001\nvar float top = na\nvar float bottom = na\nvar int bars = 0\nvar int entries = 0\nvar int pending = 0\nvar int breakIndex = na\nvar float activeStop = na\nvar float activeTarget = na\nvar float plannedRisk = na\nvar string status = \"Waiting\"\nbool buy = false\nbool sell = false\nbool upBreak = false\nbool downBreak = false\nbool justExited = ta.change(strategy.closedtrades) > 0\nif newDay\n    top := na\n    bottom := na\n    bars := 0\n    entries := 0\n    pending := 0\n    breakIndex := na\n    status := \"Waiting\"\nif building\n    top := na(top) ? high : math.max(high, top)\n    bottom := na(bottom) ? low : math.min(low, bottom)\n    bars += 1\nif justExited\n    activeStop := na\n    activeTarget := na\n    plannedRisk := na\nbool ready = bars == 96 and top > bottom\nbool holding = strategy.position_size != 0\nif holding and (cutoff or newDay)\n    strategy.close_all(comment = \"Session close\")\nif not window or not ready or holding or entries >= maxAttempts or justExited\n    pending := 0\n    breakIndex := na\n    status := not businessDay ? \"Weekend\" : holding ? (cutoff or newDay ? \"Closing\" : \"In trade\") : building ? \"Building range\" : not ready ? \"Incomplete range\" : entries >= maxAttempts ? \"Daily limit\" : not window ? \"Window closed\" : \"Trade closed\"\nelse if barstate.isconfirmed\n    int signal = 0\n    if pending == 0\n        status := \"Watching range\"\n        if close > top and close[1] <= top\n            pending := 1\n            upBreak := true\n            breakIndex := bar_index\n            status := \"Wait for high retest\"\n        else if close < bottom and close[1] >= bottom\n            pending := -1\n            downBreak := true\n            breakIndex := bar_index\n            status := \"Wait for low retest\"\n    else\n        bool failed = pending == 1 ? close <= top : close >= bottom\n        bool confirmed = pending == 1 ? low <= top and close > top and close > open : high >= bottom and close < bottom and close < open\n        if failed\n            pending := 0\n            status := \"Break failed\"\n        else if bar_index - breakIndex <= waitBars and confirmed\n            signal := pending\n            pending := 0\n        else if bar_index - breakIndex >= waitBars\n            pending := 0\n            status := \"Retest expired\"\n    if signal != 0\n        float stopPrice = math.round_to_mintick(signal == 1 ? low - bufferPips * pip : high + bufferPips * pip)\n        float distance = math.abs(close - stopPrice)\n        float riskPerUnit = strategy.convert_to_account(distance * syminfo.pointvalue)\n        float valuePerUnit = strategy.convert_to_account(close * syminfo.pointvalue)\n        float budget = strategy.equity * riskPct / 100.0\n        // Reserve 2% of equity as a buffer and cap notional exposure below equity.\n        float stepQty = math.max(1.0, syminfo.mincontract)\n        float units = riskPerUnit > 0 and valuePerUnit > 0 and budget > 0 ? math.floor(math.min(budget / riskPerUnit, strategy.equity * 0.98 / valuePerUnit) / stepQty) * stepQty : 0\n        if units >= stepQty\n            activeStop := stopPrice\n            activeTarget := math.round_to_mintick(close + signal * distance * targetR)\n            plannedRisk := units * riskPerUnit\n            buy := signal == 1\n            sell := signal == -1\n            entries += 1\n            string side = buy ? \"Long\" : \"Short\"\n            string plan = side + \" EUR/USD | \" + str.tostring(units, \"#.##\") + \" units\" + \"\\nEntry \" + str.tostring(close, format.mintick) + \" | Stop \" + str.tostring(activeStop, format.mintick) + \"\\nTarget \" + str.tostring(activeTarget, format.mintick) + \" | Risk \" + strategy.account_currency + \" \" + str.tostring(plannedRisk, \"#.##\")\n            if buy\n                strategy.entry(\"Long\", strategy.long, qty = units, comment = \"High retest\")\n                strategy.exit(\"Long exit\", \"Long\", stop = activeStop, limit = activeTarget, comment_profit = \"Target\", comment_loss = \"Stop\")\n            else\n                strategy.entry(\"Short\", strategy.short, qty = units, comment = \"Low retest\")\n                strategy.exit(\"Short exit\", \"Short\", stop = activeStop, limit = activeTarget, comment_profit = \"Target\", comment_loss = \"Stop\")\n            alert(\"SIMULATION | London retest | \" + plan, alert.freq_once_per_bar_close)\n            if showNotes\n                label.new(bar_index, buy ? low : high, plan, style = buy ? label.style_label_up : label.style_label_down, color = buy ? #086758 : #a13d39, textcolor = color.white, size = size.small)\n            status := side + \" signal\"\n        else\n            status := \"Check size / FX rate\"\n\nbool displayRange = businessDay and (building or ready) and clock < 960 and not newDay\nrangeHigh = plot(displayRange ? top : na, \"Range high\", color = #14ad9a, style = plot.style_linebr)\nrangeLow = plot(displayRange ? bottom : na, \"Range low\", color = #6787de, style = plot.style_linebr)\nfill(rangeHigh, rangeLow, color = building ? color.new(#7186cc, 89) : color.new(#7186cc, 96), fillgaps = false)\nplot(activeStop, \"Planned stop\", color = #ed6454, linewidth = 2, style = plot.style_linebr)\nplot(activeTarget, \"Planned target\", color = #15b78d, linewidth = 2, style = plot.style_linebr)\nplotshape(upBreak, title = \"High broken\", style = shape.triangleup, location = location.abovebar, color = #14ad9a, size = size.tiny)\nplotshape(downBreak, title = \"Low broken\", style = shape.triangledown, location = location.belowbar, color = #6787de, size = size.tiny)\n\nvar table desk = table.new(position.top_right, 2, 8, bgcolor = #112036, frame_color = #354966, frame_width = 1)\nrow(int i, string key, string val, color accent) =>\n    table.cell(desk, 0, i, key, text_color = #a8b9d4, text_halign = text.align_left, text_size = size.small)\n    table.cell(desk, 1, i, val, text_color = accent, text_halign = text.align_right, text_size = size.small)\nif barstate.islast and showPanel\n    row(0, \"ROUX  /  SIM\", \"EUR/USD   5m\", #63e2c5)\n    row(1, \"London\", str.format_time(time_close, \"HH:mm\", tz), color.white)\n    row(2, \"Setup\", status, #f2cd84)\n    row(3, \"Range\", ready ? str.tostring((top - bottom) / pip, \"#.#\") + \" pips\" : str.tostring(bars) + \" / 96 bars\", color.white)\n    row(4, \"Entries today\", str.tostring(entries) + \" / \" + str.tostring(maxAttempts), color.white)\n    row(5, \"Planned risk\", na(plannedRisk) ? \"\u2014\" : strategy.account_currency + \" \" + str.tostring(plannedRisk, \"#.##\"), color.white)\n    row(6, \"Closed trades\", str.tostring(strategy.closedtrades), color.white)\n    row(7, \"Net \" + strategy.account_currency, str.tostring(strategy.netprofit, \"#.##\"), strategy.netprofit >= 0 ? #63e2c5 : #ff8c86)\n";
 
 const fxOn=()=>document.body.classList.contains('fxtab');
-const fxPages={forex:['Overview','Forex overview','Closed trades in AUD · Perth time'],journal:['Journal','Trade journal','Record the setup, the outcome and what you learned.'],returns:['Calendar','P&L calendar','Daily results after fees · Perth dates'],planner:['Planner','Trade planner','Size a paper trade using the Roux EUR/USD rules.'],playbook:['Strategy','Strategy lab','Explore a setup and compare how it performed in your journal.']};
+const fxPages={fxcompare:['Compare','Compare strategies','EUR/USD · Four independent paper accounts · AUD'],forex:['Overview','Forex overview','Closed trades in AUD · Perth time'],journal:['Journal','Trade journal','Record the setup, the outcome and what you learned.'],returns:['Calendar','P&L calendar','Daily results after fees · Perth dates'],planner:['Planner','Trade planner','Size a paper trade using the Roux EUR/USD rules.'],playbook:['Strategy','Strategy lab','Explore a setup and compare how it performed in your journal.']};
 const fxKey='roux-trade-desk-v2', fxOld='roux-journal-v1', fxToday=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Australia/Perth'}), fxDate=(d,offset)=>new Date(Date.parse(d+'T12:00:00Z')+86400000*offset).toISOString().slice(0,10);
 const fxNames=['S/R','VWAP','Order zones','London retest'];
-let fxBook={balance:1000,trades:[]},fxDemo=false,fxMode='forex',fxRange=30,fxMonth=fxToday().slice(0,7),fxDay='',fxFilter='All',fxSetup=0,fxText='',fxErr=false;
+let fxBook={balance:1000,trades:[]},fxDemo=false,fxMode='forex',fxRange=30,fxMonth=fxToday().slice(0,7),fxDay='',fxFilter='All',fxSetup=3,fxText='',fxErr=false;
 const fxCash=(n,sign=false)=>(sign&&n>0?'+':'')+Number(n).toLocaleString('en-AU',{style:'currency',currency:'AUD'}),fxTone=n=>n>0?'positive':n<0?'negative':'',fxNet=t=>Math.round((t.gross-t.fees)*100)/100,fxSum=a=>Math.round(a.reduce((s,t)=>s+fxNet(t),0)*100)/100;
 function fxValid(o){
  if(!o||!Array.isArray(o.trades)||new Set(o.trades.map(t=>t.id)).size!==o.trades.length||!o.trades.every(t=>t&&typeof t.id==='string'&&t.id&&/^\d{4}-\d\d-\d\d$/.test(t.date)&&fxDate(t.date,0)===t.date&&typeof t.market==='string'&&['Long','Short'].includes(t.direction)&&Number.isFinite(t.gross)&&Number.isFinite(t.fees)&&t.fees>=0&&(!t.planned||Number.isFinite(+t.planned)&&+t.planned>=0)&&(!t.tags||Array.isArray(t.tags)&&t.tags.every(v=>fxNames.includes(v)))))throw Error('Invalid journal');
@@ -19,6 +19,82 @@ function fxSamples(){
 }
 let fxAuto=true,fxRemote=null,fxOffline=false,fxLoading=false;
 fxDemo=false;
+const fxBots={
+ london:{name:'London retest',color:'#bdf3a6'},
+ sr:{name:'S/R',color:'#87c0ff'},
+ vwap:{name:'VWAP',color:'#e7aeff'},
+ zones:{name:'Order zones',color:'#ffc581'}
+};
+let fxKeyBot='london',fxRoot=null;
+const fxHidden=new Set();
+const fxLedger=k=>k==='london'?fxRoot:fxRoot?.peers?.[k];
+const fxStamp=t=>new Date(t*1000).toLocaleString('en-GB',{timeZone:'Australia/Perth',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+function fxPick(k){
+ fxAuto=Object.hasOwn(fxBots,k);fxDemo=k==='demo';
+ if(fxAuto){fxKeyBot=k;fxRemote=fxLedger(k);fxSetup=fxNames.indexOf(fxBots[k].name)}
+ fxDay='';fxText='';fxFilter='All';fxMonth=fxToday().slice(0,7)
+}
+function fxCompare(){
+ const cards=Object.entries(fxBots).map(([k,b])=>{
+  const s=fxLedger(k),{n,w,l,net,wr,dd,pf}=fxStats(s.trades);
+  return `<article class="panel fxpad fxbcard" style="--series:${b.color}">
+   <h2><i></i>${b.name}</h2><p>${esc(s.status)}</p>
+   <div class="fxbamount">${fxCash(1000+net)}</div>
+   ${fxLine('Net after fees',fxCash(net,true),fxTone(net))}
+   ${fxLine('Closed trades',n)}
+   ${fxLine('Win rate',wr)}
+   ${fxLine('Wins / losses',w+' / '+l)}
+   ${fxLine('Profit factor',pf)}
+   ${fxLine('Max drawdown',n?fxCash(dd):'—')}
+   <div class="fxbrule"></div>
+   ${fxLine('Entries today',s.entries+' / '+s.limit)}
+   ${fxLine('Position',s.position?(s.position.side===1?'Long':'Short'):'Flat')}
+   <div class="fxbactions"><button class="text-link" data-bot="${k}" data-go="forex">Overview ↗</button><button class="text-link" data-bot="${k}" data-go="journal">Journal ↗</button></div>
+  </article>`
+ }).join('');
+ const legend=Object.entries(fxBots).map(([k,b])=>`<button class="fxpill" style="--series:${b.color}" data-series="${k}" aria-pressed="${!fxHidden.has(k)}"><i></i>${b.name}</button>`).join('');
+ const late=Date.now()/1000-fxRoot.checked>1200;
+ return `<article class="panel fxpanel">
+  ${fxHead('Realised equity','A$1,000 per strategy · Closed trades after simulated fees',fxLink('playbook','Rules'))}
+  <div class="fxblegend">${legend}</div><div id="fxoverlay" class="fxchart"></div>
+  <div class="botcaption ${fxOffline||late?'fxwarning':''}">${fxOffline?'Refresh failed · Saved data':late?'Last saved check':'Checked'} ${fxStamp(fxRoot.checked)} AWST · Last candle closed ${fxStamp(fxRoot.last+300)} AWST</div>
+ </article><div class="fxbcards">${cards}</div>
+ <article class="panel fxpad"><h2>Shared paper trading rules</h2>
+ <p>Kraken EUR/USD · Five-minute candles · Weekdays 08:00–11:00 London. Each bot can hold one position. The 30-entry cap resets at London midnight. Entries require a signal and exits use a separate candle, so the three-hour window allows at most 18 entries per bot.</p>
+ <p>Each trade uses a 0.5% risk budget and a 98% position value cap. The target is twice the initial stop distance. Fees are 0.004% per side. These simulations omit bid–ask spreads and slippage. Drawdown measures the largest drop from a previous closed balance peak.</p></article>`
+}
+function fxOverlay(){
+ const el=$('fxoverlay'),keys=Object.keys(fxBots).filter(k=>!fxHidden.has(k));
+ if(!keys.length||!keys.some(k=>fxLedger(k).trades.length)){
+  el.classList.add('fxbempty');
+  el.innerHTML=empty(keys.length?'Waiting for closed trades':'Select a strategy',keys.length?'Each line updates when its bot closes a position.':'Use the labels above to show the equity lines.','performance');return
+ }
+ el.classList.remove('fxbempty');
+ const W=el.clientWidth,H=el.clientHeight,L=10,R=W-72;
+ let lo=1000,hi=1000,from=Math.min(...keys.map(k=>fxLedger(k).start)),to=fxRoot.checked;
+ const data=keys.map(k=>{
+  const s=fxLedger(k),points=[[s.start,1000]];let cents=100000;
+  for(const t of s.trades){
+   const v=(cents+=Math.round(100*fxNet(t)))/100;
+   lo=Math.min(lo,v);hi=Math.max(hi,v);points.push([t.closed,v])
+  }
+  return {k,points}
+ });
+ const pad=Math.max(.04,(hi-lo)*.12);lo-=pad;hi+=pad;
+ const x=t=>L+(R-L)*(t-from)/Math.max(1,to-from),y=v=>14+(H-46)*(hi-v)/(hi-lo);
+ const grid=Array.from({length:5},(_,i)=>{
+  const v=lo+i*(hi-lo)/4;
+  return `<path d="M${L} ${y(v)}H${R}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${W-2}" text-anchor="end" y="${y(v)+4}">${v.toFixed(2)}</text>`
+ }).join('');
+ const lines=data.map(({k,points})=>{
+  let d='M'+x(points[0][0])+' '+y(1000);
+  for(const [t,v] of points.slice(1))d+='H'+x(t)+'V'+y(v);
+  return `<path d="${d}H${R}" fill="none" stroke="${fxBots[k].color}" stroke-width="2" stroke-linejoin="round"><title>${fxBots[k].name} · ${fxCash(points.at(-1)[1])}</title></path>`
+ }).join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Closed balances in AUD over Perth time">${grid}${lines}<text x="${L}" y="${H-10}">${fxStamp(from)}</text><text x="${W-2}" text-anchor="end" y="${H-10}">${fxStamp(to)} AWST</text></svg>`
+}
+
+
 function botPanel(){
  if(!fxRemote)return '<section class="panel fxpanel fxpad"><h2>EUR/USD paper bot</h2><p>'+ (fxOffline?'Ledger unavailable. Try refreshing.':'Loading the paper ledger…')+'</p></section>';
  const s=fxRemote,p=s.position,price=n=>n==null?'—':Number(n).toFixed(5);
@@ -28,9 +104,13 @@ function botPanel(){
  const late=active&&Date.now()/1000-s.checked>1200;
  const when=fxOffline?'Refresh failed · last saved data':late?'Delayed · check workflow':!active?'Outside check hours':'Last check';
  const rows=[['EUR/USD close',price(s.price)],['London range',price(s.low)+' – '+price(s.high)],['Entries · '+s.day,s.entries+' / 30'],['Position',p?(p.side===1?'Long ':'Short ')+p.units+' EUR':'Flat']];
- if(!p)rows.push(['Breakouts',s.breakouts||0],['Failed breaks',s.failed||0],['Expired retests',s.expired||0],['Range candles',s.count+' / 96']);
+ const ctx=s.context||{},z=ctx.zone;
+ if(s.key==='sr')rows[1]=['Support / resistance',price(ctx.support)+' / '+price(ctx.resistance)];
+ if(s.key==='vwap')rows[1]=['Session VWAP',ctx.missing?'Volume missing':price(ctx.vwap)];
+ if(s.key==='zones')rows[1]=[z?(z[0]===1?'Demand zone':'Supply zone'):'Active zone',z?price(z[1])+' – '+price(z[2]):'—'];
+ if(!p&&s.key==='london')rows.push(['Breakouts',s.breakouts||0],['Failed breaks',s.failed||0],['Expired retests',s.expired||0],['Range candles',s.count+' / 96']);
  if(p)rows.push(['Entry',price(p.entry)],['Stop',price(p.stop)],['Target',price(p.target)],['Planned risk',fxCash(p.risk)]);
- return '<article class="panel fxpanel"><div class="panel-heading"><div><h2>London retest · '+esc(s.status)+'</h2><p class="'+(late||fxOffline?'fxwarning':'')+'">'+when+' · '+format(s.checked)+' AWST · Candle closed '+format(s.last+300)+'</p></div><a class="text-link" target="_blank" rel="noopener" href="https://github.com/sajedsiraj/crypto-trading-bot/actions/workflows/eurusd.yml">Run history ↗</a></div><div class="botgrid">'+rows.map(([k,v])=>'<div><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div><div class="botcaption">Kraken · 5 min candles · Entries 08:00–11:00 London weekdays · 0.5% risk budget · 2R target · Simulated fees 0.004% per side. Checks can run late. Results use closed trades.</div></article>';
+ return '<article class="panel fxpanel"><div class="panel-heading"><div><h2>'+esc(s.strategy)+' · '+esc(s.status)+'</h2><p class="'+(late||fxOffline?'fxwarning':'')+'">'+when+' · '+format(s.checked)+' AWST · Candle closed '+format(s.last+300)+'</p></div><div class="fxtools"><a class="text-link" href="#fxcompare">Compare all ↗</a><a class="text-link" target="_blank" rel="noopener" href="https://github.com/sajedsiraj/crypto-trading-bot/actions/workflows/eurusd.yml">Run history ↗</a></div></div><div class="botgrid">'+rows.map(([k,v])=>'<div><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div><div class="botcaption">Kraken · 5 min candles · Entries 08:00–11:00 London weekdays · 0.5% risk budget · 2R target · Simulated fees 0.004% per side. Checks can run late. Results use closed trades.</div></article>';
 }
 async function botRefresh(){
  if(fxLoading)return;
@@ -38,7 +118,11 @@ async function botRefresh(){
  try{
   const s=await fetchJson(RAW+'eurusd_paper.json?check='+Math.floor(Date.now()/60000));
   if(!Number.isFinite(s.checked)||!Number.isFinite(s.last)||!Array.isArray(s.trades)||s.trades.some(t=>t.market!=='EUR/USD'))throw Error();
-  fxRemote=s;fxOffline=false;
+  for(const k of Object.keys(fxBots)){
+   const record=k==='london'?s:s.peers?.[k];
+   if(record?.key!==k||!Array.isArray(record.trades)||record.trades.some(t=>t.market!=='EUR/USD'||!Number.isFinite(t.closed)))throw Error();
+  }
+  fxRoot=s;fxRemote=fxLedger(fxKeyBot);fxOffline=false;
  }catch{fxOffline=true}
  fxLoading=false;
  if(fxOn()&&fxAuto&&(fxMode!=='planner'||!$('fxplan'))&&!$('fxdialog').open&&document.activeElement?.id!=='fxsearch')fxDraw();
@@ -50,15 +134,16 @@ function fxSwitch(next){
  let was=fxOn(),is=Object.hasOwn(fxPages,next);document.body.classList.toggle('fxtab',is);document.querySelector('.brand').href=is?'#forex':'#overview';
  $('fxcurrency').textContent=is?'Forex · AUD · Paper trading':'Crypto · USD';
  if(!is){if(was&&!busy&&!sources.account.at)refresh();return false}
- fxMode=next;if(fxAuto&&!fxRemote)botRefresh();document.querySelectorAll('[data-route]').forEach(a=>{let on=a.dataset.route===next;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ fxMode=next;if(next==='fxcompare'&&!fxAuto)fxPick(fxKeyBot);if(fxAuto&&!fxRemote)botRefresh();document.querySelectorAll('[data-route]').forEach(a=>{let on=a.dataset.route===next;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  fxDraw();window.scrollTo(0,0);return true
 }
 function fxClock(){const str=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});$('fxclock').textContent=str+' London'}
 function fxDraw(){
  const a=fxData(),p=fxPages[fxMode];fxClock();document.title='Trade Desk · '+p[1];setText('breadcrumb',p[0]);setText('page-title',p[1]);setText('page-kicker',fxDemo?'FOREX  /  EXAMPLE DATA':'FOREX  /  PAPER TRADING');$('page-kicker').classList.toggle('fxexample',fxDemo);
  setText('page-description',fxDemo?'Sample trades only · Switch to your journal to track your results.':p[2]);
- $('fxmode').value=fxAuto?'auto':fxDemo?'demo':'own';setText('fxadd',fxAuto?'↻ Refresh':fxDemo?'＋ Log my trade':'＋ Log trade');
- $('fxpage').innerHTML=(fxErr?'<p class="fxwarning">Browser storage unavailable or invalid. Back up any unsaved trades.</p>':'')+(fxAuto&&fxMode==='forex'?botPanel():'')+(fxAuto&&!fxRemote&&fxMode!=='playbook'?(fxMode==='forex'?'':botPanel()):({forex:fxHome,journal:fxJournal,returns:fxCalendarPage,planner:fxPlanner,playbook:fxLab}[fxMode])(a));
+ $('fxmode').hidden=fxMode==='fxcompare';$('fxmode').value=fxAuto?fxKeyBot:fxDemo?'demo':'own';setText('fxadd',fxAuto?'↻ Refresh':fxDemo?'＋ Log my trade':'＋ Log trade');
+ $('fxpage').innerHTML=(fxErr?'<p class="fxwarning">Browser storage unavailable or invalid. Back up any unsaved trades.</p>':'')+(fxAuto&&fxMode==='forex'?botPanel():'')+(fxAuto&&!fxRemote&&fxMode!=='playbook'?(fxMode==='forex'?'':botPanel()):({fxcompare:fxCompare,forex:fxHome,journal:fxJournal,returns:fxCalendarPage,planner:fxPlanner,playbook:fxLab}[fxMode])(a));
+ if($('fxoverlay'))fxOverlay();
  if($('fxchart'))fxChart(a);
  if($('fxplan'))fxCalc();
 }
@@ -92,7 +177,7 @@ function fxChart(a){
 
 function fxRows(a){return a.length?[...a].reverse().map(t=>`<button class="fxitem" data-open="${esc(t.id)}"><span><b>${esc(t.market)}</b><small>${dateOnly(t.date)} · ${t.date.slice(0,4)}</small></span><span title="${esc(t.tags.join(' + '))}">${esc(t.tags.join(' + ')||t.setup||'Other')}<small>${esc(t.direction)}</small></span><span>${t.planned>0?(fxNet(t)/t.planned).toFixed(2)+'R':'—'}<small>${t.rules==='Yes'?'On plan':t.rules==='No'?'Off plan':'Unrated'}</small></span><span class="right ${fxTone(fxNet(t))}">${fxCash(fxNet(t),true)}</span>${icon('chevron')}</button>`).join(''):empty('No trades here','Entries matching your filters will appear here.')}
 function fxFiltered(a){return a.filter(t=>(fxFilter==='All'||t.tags.includes(fxFilter))&&[t.date,t.market,t.setup,t.notes,t.direction,...t.tags].join(' ').toLowerCase().includes(fxText.toLowerCase()))}
-function fxJournal(a){return `<section class="panel fxpanel">${fxHead('Closed trades','Select a row to review the trade.',`<input class="fxsearch" id="fxsearch" value="${esc(fxText)}" placeholder="Search journal" aria-label="Search journal">`)}<div class="fxtools" style="padding:0 20px 18px">${['All',...fxNames].map(v=>`<button class="fxpill ${v===fxFilter?'on':''}" data-filter="${v}">${v}</button>`).join('')}</div><div id="fxrows">${fxRows(fxFiltered(a))}</div></section>${fxAuto?'<section class="panel fxpad"><h2>Paper ledger</h2><p>Completed bot trades appear automatically. Switch to My journal for manual entries.</p><button class="button button-secondary" data-act="ledger">Download ledger</button></section>':`<section class="panel fxpad"><h2>My journal</h2><p>Saved in this browser. Backups include your own trades and starting balance. Restore also accepts the earlier Roux journal JSON file.</p><div class="fxtools" style="margin-top:15px"><button class="button button-secondary" data-act="export">Export backup</button><button class="button button-secondary" data-act="import">Restore backup</button><button class="button button-secondary" data-act="balance">Starting balance</button></div></section>`}
+function fxJournal(a){return `<section class="panel fxpanel">${fxHead('Closed trades','Select a row to review the trade.',`<input class="fxsearch" id="fxsearch" value="${esc(fxText)}" placeholder="Search journal" aria-label="Search journal">`)}<div class="fxtools" style="padding:0 20px 18px">${(fxAuto?['All']:['All',...fxNames]).map(v=>`<button class="fxpill ${v===fxFilter?'on':''}" data-filter="${v}">${v}</button>`).join('')}</div><div id="fxrows">${fxRows(fxFiltered(a))}</div></section>${fxAuto?'<section class="panel fxpad"><h2>Paper ledger</h2><p>Completed bot trades appear automatically. Switch to My journal for manual entries.</p><button class="button button-secondary" data-act="ledger">Download ledger</button></section>':`<section class="panel fxpad"><h2>My journal</h2><p>Saved in this browser. Backups include your own trades and starting balance. Restore also accepts the earlier Roux journal JSON file.</p><div class="fxtools" style="margin-top:15px"><button class="button button-secondary" data-act="export">Export backup</button><button class="button button-secondary" data-act="import">Restore backup</button><button class="button button-secondary" data-act="balance">Starting balance</button></div></section>`}
 `}
 const fxMonthTitle=()=>new Date(fxMonth+'-01T12:00Z').toLocaleDateString('en-AU',{month:'long',year:'numeric',timeZone:'UTC'});
 function fxCalendar(a,mini=false){
@@ -115,9 +200,9 @@ function fxCalc(){
  $('fxresult').innerHTML=`<span class="eyebrow">${fxDraft.direction.toUpperCase()} · SIMULATION</span><div class="fxbig">${units.toLocaleString()} EUR</div>${fxLine('Risk budget',fxCash(budget))}${fxLine('Planned loss',fxCash(loss),'negative')}${fxLine('Stop distance',(d*10000).toFixed(1)+' pips')}${fxLine('Target price',target.toFixed(5))}${fxLine('Target gain',fxCash(loss*t),'positive')}${fxLine('Position value',fxCash(units*e*f))}<p style="margin:14px 0">${limit<budget/(d*f)?'The exposure cap reduced this position.':'The risk budget sets this position size.'}</p><button class="button fxcta" data-act="draft">Log in my journal ↗</button>`
 }
 const fxGuides=[
- ['Support & resistance','Mark a price where a previous swing turned. Here, price revisits support from above.','A five-minute candle dips through support and closes above it. For resistance, reverse the test.','A close below support before confirmation cancels the long idea. Record the level before the revisit.','Support'],
- ['VWAP pullback','VWAP tracks the average price weighted by volume. Use the same feed and session anchor each time.','For this example, price is above a rising session VWAP, touches it and closes back above.','Skip if volume is missing. A forex feed may use price updates as a proxy for volume. Record the provider and reset time.','VWAP'],
- ['Order zones','Here a demand zone is the high and low of the final down candle before a rise through a previous high. It’s a chart pattern, not evidence of resting orders.','Mark it only after the break. Watch the first return into the zone and a close above its top. Reverse for a supply zone.','Discard this example if price closes below the zone first. Record both boundaries and the breakout time.','Demand zone'],
+ ['Support & resistance','The bot confirms a swing low or high with two candles on each side. It tests the most recent confirmed level on the first revisit.','A bullish five-minute candle touches or crosses support from above and closes above it. For resistance, reverse the test.','A close below support before confirmation cancels the long idea. Record the level before the revisit.','Support'],
+ ['VWAP pullback','The bot weights each candle’s average high, low and close by Kraken EUR/USD volume, starting at London midnight.','After a close above VWAP, a bullish candle touches a rising VWAP and closes above it. Reverse the conditions for shorts.','The bot skips entries if volume is missing. Other data feeds may give different readings.','VWAP'],
+ ['Order zones','After a close above the previous 12 candles’ highs, the bot marks the last bearish candle in that range as a demand zone. This chart pattern cannot confirm resting orders.','Mark it only after the break. Watch the first return into the zone and a close above its top. Reverse for a supply zone.','Discard this example if price closes below the zone first. Record both boundaries and the breakout time.','Demand zone'],
  ['London breakout & retest','Mark the high and low from midnight to 08:00 in London. The entry window ends at 11:00.','After a close above the high, wait up to six candles for a bullish retest that closes above the high. Reverse for shorts.','A close back inside cancels the idea. The script uses a one-pip buffer, a 2R target and a ceiling of 30 qualifying entries per day.','Range high']
 ];
 function fxIllustration(i){
@@ -129,7 +214,7 @@ function fxIllustration(i){
 function fxLab(a){
  let g=fxGuides[fxSetup],groups=new Map();for(let t of a){let tag=fxNames.filter(k=>t.tags.includes(k)).join(' + ')||'Other';if(!groups.has(tag))groups.set(tag,[]);groups.get(tag).push(t)}
  return `<div class="fxtools" style="margin-bottom:18px">${fxNames.map((n,i)=>`<button class="fxpill ${fxSetup===i?'on':''}" data-setup="${i}">${n}</button>`).join('')}</div><div class="fxrow equal"><article class="panel fxpad"><h2>${g[0]}</h2><p>${g[1]}</p>${fxIllustration(fxSetup)}<a href="https://www.tradingview.com/chart/?symbol=OANDA%3AEURUSD&interval=5" target="_blank" rel="noopener" class="text-link">Open EUR/USD in TradingView ↗</a></article><article class="panel fxpad"><span class="eyebrow">PRACTICE RULES</span><h3>What to look for</h3><p>${g[2]}</p><h3>What to check</h3><p>${g[3]}</p><h3>Review the trade</h3><p>Log the risk, result after fees and whether you followed your plan. These examples are untested hypotheses.</p><div class="fxtools" style="margin-top:18px"><button class="button fxcta" data-act="tagged">Log in my journal</button>${fxSetup===3?'<button class="button button-secondary" data-act="pine">Download Pine script</button>':''}</div></article></div>
- <article class="panel fxpad fxpanel"><h2>Setup comparison</h2><p>Grouped by exact combinations. Each trade counts once. Average R uses entries with a recorded risk amount. ${fxDemo?'Illustrative data only.':''}</p>${[...groups].map(([name,list])=>{let s=fxStats(list),risks=list.filter(t=>+t.planned>0),avg=risks.length?risks.reduce((sum,t)=>sum+fxNet(t)/t.planned,0)/risks.length:null;return fxLine(name+' · '+s.n+(s.n===1?' trade':' trades'),s.wr+' wins · '+(avg===null?'':avg.toFixed(2)+'R avg · ')+fxCash(s.net,true),fxTone(s.net))}).join('')||'<p>Tag a trade to start comparing setups.</p>'}</article>`
+ <article class="panel fxpad fxpanel"><div class="fxline"><h2>Setup comparison</h2>${fxLink('fxcompare','Compare all bots')}</div><p>Grouped by exact combinations. Each trade counts once. Average R uses entries with a recorded risk amount. ${fxDemo?'Illustrative data only.':''}</p>${[...groups].map(([name,list])=>{let s=fxStats(list),risks=list.filter(t=>+t.planned>0),avg=risks.length?risks.reduce((sum,t)=>sum+fxNet(t)/t.planned,0)/risks.length:null;return fxLine(name+' · '+s.n+(s.n===1?' trade':' trades'),s.wr+' wins · '+(avg===null?'':avg.toFixed(2)+'R avg · ')+fxCash(s.net,true),fxTone(s.net))}).join('')||'<p>Tag a trade to start comparing setups.</p>'}</article>`
 }
 
 
@@ -152,13 +237,18 @@ function fxModal(t={},id=null){
 }
 function fxDownload(filename,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 window.addEventListener('DOMContentLoaded',()=>{
- $('fxmode').onchange=e=>{fxAuto=e.target.value==='auto';fxDemo=e.target.value==='demo';fxDay='';fxText='';fxFilter='All';fxMonth=fxToday().slice(0,7);fxDraw();if(fxAuto)botRefresh()};
+ $('fxmode').onchange=e=>{fxPick(e.target.value);fxDraw();if(fxAuto)botRefresh()};
  $('fxadd').onclick=async()=>{if(!fxAuto)return fxModal();await botRefresh();if(fxMode==='planner'&&!$('fxplan'))fxDraw();toast(fxOffline?'Unable to refresh the paper ledger.':'Paper ledger refreshed.')};
  setInterval(()=>{if(fxOn()&&fxAuto&&!document.hidden)botRefresh()},120000);
  document.addEventListener('visibilitychange',()=>{if(fxOn()&&fxAuto&&!document.hidden)botRefresh()});
  $('fxpage').oninput=e=>{if(e.target.id==='fxsearch'){fxText=e.target.value;$('fxrows').innerHTML=fxRows(fxFiltered(fxData()))}else if(fxMode==='planner')fxCalc()};
  $('fxpage').onsubmit=e=>e.preventDefault();
  $('fxpage').onclick=e=>{const el=e.target.closest('button');if(!el)return;const d=el.dataset;
+ if('bot'in d){fxPick(d.bot);location.hash=d.go;return}
+ if('series'in d){
+  if(fxHidden.has(d.series))fxHidden.delete(d.series);else fxHidden.add(d.series);
+  el.setAttribute('aria-pressed',String(!fxHidden.has(d.series)));fxOverlay();return
+ }
  if('open'in d)return fxModal(fxData().find(t=>t.id===d.open),d.open);
  if('range'in d)fxRange=+d.range;
  if('filter'in d)fxFilter=d.filter;
@@ -169,14 +259,14 @@ window.addEventListener('DOMContentLoaded',()=>{
  if(d.act==='draft'&&fxDraft)return fxModal({...fxDraft,tags:[]});
  if(d.act==='tagged')return fxModal({tags:[fxNames[fxSetup]]});
  if(d.act==='pine')return fxDownload('Roux_EURUSD.txt',pineSource);
- if(d.act==='ledger')return fxDownload('EURUSD_paper.json',JSON.stringify(fxRemote,null,2));
+ if(d.act==='ledger')return fxDownload('EURUSD_'+fxKeyBot+'.json',JSON.stringify({...fxRemote,peers:undefined},null,2));
  if(d.act==='export')return fxDownload('Roux_backup_'+fxToday()+'.json',JSON.stringify({version:2,...fxBook},null,2));
  if(d.act==='import')return $('fxfile').click();
  if(d.act==='balance'){let b=prompt('Starting balance for your own journal (AUD)',fxBook.balance);if(b===null)return;if(!Number.isFinite(+b)||+b<=0)return toast('Enter a positive amount.');fxBook.balance=+b;fxOwn()}
  fxDraw()
  };
  $('fxfile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let book=fxValid(JSON.parse(await f.text()));if(confirm('Replace your journal with '+book.trades.length+' trades from this backup?')){fxBook=book;fxOwn();if(!fxErr)toast('Backup restored.')}}catch{toast('Invalid backup. Your journal has not changed.')}e.target.value=''};
- setInterval(fxClock,30000);let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(fxOn()&&$('fxchart'))fxChart(fxData())},120)})
+ setInterval(fxClock,30000);let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(fxOn()&&$('fxoverlay'))fxOverlay();if(fxOn()&&$('fxchart'))fxChart(fxData())},120)})
 });
 
 
