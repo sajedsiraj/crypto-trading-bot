@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T12:16:21.807504Z",
+  "updated_at": "2026-12-15T13:16:29.726867Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45453.3,
-    "closed_candle_at": "2026-12-15 12:00:00",
+    "price": 45725.2,
+    "closed_candle_at": "2026-12-15 13:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45453.3,
-      "closed_candle_at": "2026-12-15 12:00:00",
+      "price": 45725.2,
+      "closed_candle_at": "2026-12-15 13:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1389.73,
-      "closed_candle_at": "2026-12-15 12:00:00",
+      "price": 1399.0,
+      "closed_candle_at": "2026-12-15 13:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,8 +63,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3057,
-      "closed_candle_at": "2026-12-15 12:00:00",
+      "price": 2.3403,
+      "closed_candle_at": "2026-12-15 13:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -75,8 +75,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 147.5724,
-      "closed_candle_at": "2026-12-15 12:00:00",
+      "price": 149.1953,
+      "closed_candle_at": "2026-12-15 13:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -111,18 +111,6 @@
     },
     "NEAR/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "No invalidated FVG retest on the last closed candle."
-      },
-      "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
-      }
-    },
-    "TAO/USD": {
-      "decision": {
         "signal": "buy",
         "action": "blocked",
         "reason": "The trade review blocked this buy. See Strategy for details."
@@ -133,7 +121,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 1.2x average \u2014 nothing unusual."
+            "text": "Volume 2.0x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -152,6 +140,18 @@
             "text": "Order blocked."
           }
         ]
+      }
+    },
+    "TAO/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "No invalidated FVG retest on the last closed candle."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     }
   },
@@ -186,6 +186,10 @@
     },
     {
       "at": "2026-12-15T12:16:21.807504Z",
+      "equity": 10000.0
+    },
+    {
+      "at": "2026-12-15T13:16:29.726867Z",
       "equity": 10000.0
     }
   ]
