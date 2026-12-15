@@ -5,8 +5,8 @@ symbol: BTC/USD
 timeframe: 1h            # candle size: 1m, 5m, 15m, 1h, 4h, 1d, ...
 
 strategy:
-  sma_short: 9
-  sma_long: 21
+  sma_short: 4
+  sma_long: 10
   rsi_period: 14
   rsi_buy_max: 70        # don't buy if RSI already above this (avoid chasing pumps)
   rsi_sell_min: 30       # don't sell on weakness if RSI already below this (avoid panic-selling dips)

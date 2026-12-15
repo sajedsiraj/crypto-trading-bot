@@ -5,9 +5,12 @@ A **paper-trading only** crypto bot. It reads real public market data (via
 simulates trades locally. **It never places a real order and never needs
 API keys.**
 
-Strategy: SMA crossover (fast SMA crosses the slow SMA) filtered by RSI, so
-it won't buy into an already-overbought move or panic-sell an already
-oversold dip. Includes a stop-loss and simple position sizing.
+Strategy: SMA crossover (4-period fast SMA crosses the 10-period slow SMA)
+filtered by RSI, so it won't buy into an already-overbought move or
+panic-sell an already oversold dip. Includes a stop-loss and simple position
+sizing. Tuned to trade fairly often (~2.5x more often than a slower 9/21
+crossover in backtests) since this is paper money and more trades means more
+to learn from.
 
 ## Running it continuously (GitHub Actions)
 
