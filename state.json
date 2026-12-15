@@ -2,6 +2,7 @@
   "cash": 10000,
   "position_qty": 0.0,
   "entry_price": 0.0,
+  "positions": {},
   "trades": [],
   "day_date": "2026-12-15",
   "day_start_equity": 10000.0,
