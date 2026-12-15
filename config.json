@@ -7,7 +7,7 @@
     "NEAR/USD",
     "TAO/USD"
   ],
-  "timeframe": "1h",
+  "timeframe": "15m",
   "sma_short": 4,
   "sma_long": 10,
   "rsi_period": 14,
