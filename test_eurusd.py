@@ -62,8 +62,21 @@ class TestPaper(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.add((1.09,)*4)
 
+    def test_third_and_thirtieth_allowed(self):
+        for count in (2,29):
+            self.setUp()
+            self.s['entries']=count
+            self.add((1.09,1.102,1.09,1.101),(1.101,1.103,1.099,1.102))
+            self.assertEqual(self.s['entries'],count+1)
+            self.assertIsNotNone(self.s['position'])
+
+    def test_no_forced_trade(self):
+        self.add(*[(1.09,1.099,1.081,1.09)]*36)
+        self.assertEqual(self.s['entries'],0)
+        self.assertIsNone(self.s['position'])
+
     def test_limit(self):
-        self.s['entries']=2
+        self.s['entries']=30
         self.add((1.09,1.102,1.09,1.101),(1.101,1.103,1.099,1.102))
         self.assertIsNone(self.s['position'])
 

@@ -11,6 +11,7 @@ LONDON = ZoneInfo("Europe/London")
 PERTH = ZoneInfo("Australia/Perth")
 STATE = Path("eurusd_paper.json")
 BAR = 300
+MAX_ENTRIES = 30
 FEE = 0.00004  # model charge per side, not a broker quotation
 
 
@@ -60,7 +61,7 @@ def step(s, ts, candle, aud):
     minute = at.hour*60 + at.minute
     end = ts+BAR
     if day != s["day"]:
-        s.update(day=day, entries=0, pending=None, high=None, low=None, count=0)
+        s.update(day=day, entries=0, breakouts=0, failed=0, expired=0, pending=None, high=None, low=None, count=0)
     prev = s.get("price")
     s.update(price=c, last=ts, audusd=aud)
     if minute < 480:
@@ -83,10 +84,10 @@ def step(s, ts, candle, aud):
         s["balance"]=round(s["balance"]+round(gross-fee,2),2)
         s.update(position=None,status=reason+" · position closed")
         return
-    if at.weekday()>=5 or minute<480 or minute>=660 or s["entries"]>=2:
+    if at.weekday()>=5 or minute<480 or minute>=660 or s["entries"]>=MAX_ENTRIES:
         s["pending"]=None
         s["status"]=("Weekend" if at.weekday()>=5 else "Building range" if minute<480 else
-                     "Entry window closed" if minute>=660 else "Two entries reached")
+                     "Entry window closed" if minute>=660 else "Daily entry limit reached")
         return
     top,low = s["high"],s["low"]
     if s["count"]!=96 or top<=low or prev is None:
@@ -99,16 +100,19 @@ def step(s, ts, candle, aud):
     if not pending:
         side=1 if prev<=top<c else -1 if prev>=low>c else 0
         if side:
+            s["breakouts"]=s.get("breakouts",0)+1
             s["pending"]=dict(side=side,at=ts)
         s["status"]="Waiting for high retest" if side==1 else "Waiting for low retest" if side==-1 else "Watching range"
         return
     side=pending["side"]
     up=side==1
     if (c<=top if up else c>=low):
+        s["failed"]=s.get("failed",0)+1
         s.update(pending=None,status="Breakout failed")
         return
     if not (l<=top and c>o if up else h>=low and c<o):
         if ts-pending["at"]>=6*BAR:
+            s["expired"]=s.get("expired",0)+1
             s.update(pending=None,status="Retest expired")
         return
     s["pending"]=None
@@ -144,6 +148,7 @@ def advance(s, eur, aud, now):
         if ts not in eur or ts not in aud:
             raise ValueError("Missing candle at "+stamp(ts))
         step(s,ts,eur[ts],aud[ts][3])
+    s["limit"]=MAX_ENTRIES
     s["checked"]=now
     return s
 
