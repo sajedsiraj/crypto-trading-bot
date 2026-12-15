@@ -9,6 +9,24 @@
 @media(max-width:360px){main{padding-left:12px;padding-right:12px}.kpi-number{font-size:22px}.kpi-card{padding:13px 12px}.asset-heading h2>span{display:block;margin-left:0}.calendar-grid{padding:0 12px;gap:4px}.cal-cell{padding:5px;min-height:43px}.cal-cell .cal-pnl{font-size:8px}.market-facts{gap:5px}.market-facts strong{font-size:8px}.page-heading p:last-child{max-width:245px}.table-toolbar>.subtle{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* Per-symbol list on Overview, and the multi-position portfolio-mix legend. */
+.markets-panel{margin-bottom:22px}
+.markets-list{padding:0 24px 8px}
+.market-row{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line-soft);padding:16px 0}
+.market-row-coin{width:30px;height:30px;border-radius:50%;background:#f4b25b17;border:1px solid #f4b25b30;color:#eeb35f;display:grid;place-items:center;font-size:15px;flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.market-row-name{min-width:0;flex:1 1 150px}
+.market-row-name strong{font-size:12px;display:block}
+.market-row-name small{color:var(--faint);font-size:9px}
+.market-row-price{text-align:right;min-width:92px}
+.market-row-price strong{font-size:13px;font-variant-numeric:tabular-nums;display:block}
+.market-row-stats{display:flex;gap:18px;flex-shrink:0}
+.market-row-stats>div{text-align:right;min-width:52px}
+.market-row-stats span{display:block;font-size:8px;color:var(--faint)}
+.market-row-stats strong{font-size:10px;font-variant-numeric:tabular-nums;color:#b8c5c9}
+.market-row-action{flex-shrink:0;min-width:84px;text-align:right}
+@media(max-width:1050px){.market-row-stats{gap:10px}.market-row-stats>div{min-width:44px}}
+@media(max-width:680px){.market-row{flex-wrap:wrap;gap:8px 14px}.market-row-stats{order:3;flex:1 0 100%;justify-content:space-between}.market-row-action{order:2}}
+
 /* The theme switch stays in the header at every screen size. */
 #crystal-toggle {
   display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 9px;

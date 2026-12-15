@@ -9,7 +9,7 @@ export function timestamp(value) {
   return Number.isFinite(n) ? n : null;
 }
 
-export function accountMetrics(state, config, quote, snapshot, now = Date.now()) {
+export function accountMetrics(state, config, quote, snapshot, now = Date.now(), extraQuotes = {}) {
   if (!state || finite(state.cash) === null || finite(state.position_qty) === null || state.position_qty < 0) return null;
   const qty = state.position_qty;
   const quoteCurrent = quote && finite(quote.price) !== null && quote.price > 0 && now - quote.at < 600000;
@@ -19,7 +19,28 @@ export function accountMetrics(state, config, quote, snapshot, now = Date.now())
   const price = quoteCurrent ? quote.price : snapshotPrice;
   const priceAt = quoteCurrent ? quote.at : snapshotAt;
   const positionValue = qty === 0 ? 0 : price === null ? null : qty * price;
-  const equity = positionValue === null ? null : state.cash + positionValue;
+
+  // Any symbols beyond the primary one (a multi-symbol bot shares one cash
+  // pool): priced from a live quote, else the last snapshot, else the entry
+  // price, so one slow feed never blanks out the whole portfolio value.
+  const positionsBreakdown = [];
+  if (qty > 0) positionsBreakdown.push({ symbol: config?.symbol, qty, entryPrice: state.entry_price, price, value: positionValue, current: Boolean(quoteCurrent) });
+  let extraValue = 0;
+  for (const [symbol, pos] of Object.entries(state.positions || {})) {
+    const posQty = finite(pos?.qty) || 0;
+    if (posQty <= 0) continue;
+    const q = extraQuotes?.[symbol];
+    const posQuoteCurrent = q && finite(q.price) !== null && q.price > 0 && now - q.at < 600000;
+    const snapPrice = snapshotMatches && finite(snapshot?.markets?.[symbol]?.price) > 0 ? snapshot.markets[symbol].price : null;
+    const posPrice = posQuoteCurrent ? q.price : snapPrice !== null ? snapPrice : finite(pos.entry_price) > 0 ? pos.entry_price : null;
+    if (posPrice === null) continue;
+    const value = posQty * posPrice;
+    extraValue += value;
+    positionsBreakdown.push({ symbol, qty: posQty, entryPrice: pos.entry_price, price: posPrice, value, current: Boolean(posQuoteCurrent) });
+  }
+  const totalPositionValue = positionValue === null ? (extraValue > 0 ? extraValue : positionValue) : positionValue + extraValue;
+
+  const equity = totalPositionValue === null ? null : state.cash + totalPositionValue;
   const initial = finite(config?.initial_balance_usd);
   const totalPnl = equity !== null && initial > 0 ? equity - initial : null;
   const dayCurrent = state.day_date === utcDay(now);
@@ -29,11 +50,12 @@ export function accountMetrics(state, config, quote, snapshot, now = Date.now())
   const entryCost = qty && state.entry_price > 0 && fee !== null && fee >= 0 && fee < 1 ? qty * state.entry_price / (1 - fee) : null;
   const unrealized = qty === 0 ? 0 : positionValue !== null && entryCost !== null ? positionValue - entryCost : null;
   return {
-    cash: state.cash, qty, price, priceAt, priceCurrent: Boolean(quoteCurrent), equity, positionValue,
+    cash: state.cash, qty, price, priceAt, priceCurrent: Boolean(quoteCurrent), equity, positionValue: totalPositionValue,
+    positionsBreakdown, openPositions: positionsBreakdown.length,
     totalPnl, totalPct: totalPnl !== null ? totalPnl / initial * 100 : null,
     dayPnl, dayPct: dayPnl !== null ? dayPnl / dayStart * 100 : null,
     dayCurrent, dayStart, unrealized,
-    allocation: equity > 0 && positionValue !== null ? positionValue / equity * 100 : null,
+    allocation: equity > 0 && totalPositionValue !== null ? totalPositionValue / equity * 100 : null,
     drawdown: dayPnl !== null ? Math.max(0, -dayPnl / dayStart * 100) : null,
     stop: qty > 0 && finite(config?.stop_loss_pct) !== null ? state.entry_price * (1 - config.stop_loss_pct) : null,
   };
@@ -42,11 +64,14 @@ export function accountMetrics(state, config, quote, snapshot, now = Date.now())
 export function tradeMetrics(trades = [], feeRate) {
   const knownFee = finite(feeRate) !== null && feeRate >= 0 && feeRate < 1;
   const fee = knownFee ? feeRate : 0;
-  const lots = [];
+  const lotsBySymbol = new Map(); // a multi-symbol account shares one cash pool, but a sell can only close lots bought in that same symbol
   let fees = 0, realized = 0, wins = 0, closed = 0;
   const enriched = [];
   for (const t of trades) {
     if (finite(t.qty) === null || finite(t.price) === null || t.qty <= 0 || t.price <= 0 || !['buy', 'sell'].includes(t.side)) continue;
+    const key = t.symbol || '';
+    if (!lotsBySymbol.has(key)) lotsBySymbol.set(key, []);
+    const lots = lotsBySymbol.get(key);
     const gross = t.qty * t.price;
     const tradeFee = t.side === 'buy' ? gross / (1 - fee) - gross : gross * fee;
     fees += tradeFee;

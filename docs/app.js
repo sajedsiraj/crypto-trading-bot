@@ -1,10 +1,10 @@
-import { finite, utcDay, timestamp, accountMetrics, tradeMetrics, runnerHealth, equityHistory, csvCell } from './core.mjs?v=2.1';
+import { finite, utcDay, timestamp, accountMetrics, tradeMetrics, runnerHealth, equityHistory, csvCell } from './core.mjs?v=2.2';
 
 const REPO = 'sajedsiraj/crypto-trading-bot';
 const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
 const API = `https://api.github.com/repos/${REPO}`;
 const REFRESH = 300000;
-const CACHE_KEY = 'trade-desk-data-v2';
+const CACHE_KEY = 'trade-desk-data-v3';
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -39,8 +39,8 @@ const pages = {
   activity: ['PAPER TRADING', 'Bot activity', 'The bot is scheduled to run hourly on GitHub Actions.'],
 };
 let route = 'overview', marketPeriod = '1D', equityPeriod = 'ALL', page = 0, busy = false, toastTimer;
-let calendarOffset = 0, selectedDay = null;
-let data = { account: null, config: null, snapshot: null, llm: null, runs: [], quote: null, candles: [], marketAt: null };
+let calendarOffset = 0, selectedDay = null, marketSymbol = null;
+let data = { account: null, config: null, snapshot: null, llm: null, runs: [], quote: null, candles: [], marketAt: null, quotes: {} };
 let sources = Object.fromEntries(['account', 'config', 'snapshot', 'llm', 'runs', 'market'].map(key => [key, { status: 'loading', at: null }]));
 let metrics = null, stats = tradeMetrics(), history = [];
 
@@ -62,7 +62,7 @@ function switchPage() {
 }
 
 function renderView() {
-  if (route === 'overview') { renderOverview(); renderMarket(); renderDecision(); renderRecent(); }
+  if (route === 'overview') { renderOverview(); renderMarket(); renderMarkets(); renderDecision(); renderRecent(); }
   if (route === 'performance') renderPerformance();
   if (route === 'trades') renderTrades();
   if (route === 'strategy') renderStrategy();
@@ -70,8 +70,11 @@ function renderView() {
 }
 
 function health() { if (sources.runs.status === 'loading') return {kind: 'muted', label: 'Connecting', detail: 'Checking bot status…'}; return runnerHealth(data.runs, Date.now(), sources.runs.status === 'ok'); }
+function symbolList() { return data.config?.symbols?.length ? data.config.symbols : [data.config?.symbol || 'BTC/USD']; }
+function baseOf(symbol) { return (symbol || '').split('/')[0] || '?'; }
+function coinName(symbol) { const base = baseOf(symbol); return base === 'BTC' ? 'Bitcoin' : base === 'ETH' ? 'Ethereum' : base === 'NEAR' ? 'NEAR Protocol' : base === 'TAO' ? 'Bittensor' : base; }
 function updateCommon() {
-  metrics = accountMetrics(data.account, data.config, data.quote, data.snapshot);
+  metrics = accountMetrics(data.account, data.config, data.quotes[data.config?.symbol], data.snapshot, Date.now(), data.quotes);
   stats = tradeMetrics(data.account?.trades, data.config?.taker_fee_pct);
   history = equityHistory(data.account, data.snapshot, metrics);
   const h = health();
@@ -103,20 +106,23 @@ function renderOverview() {
   setText('day-note', m?.dayCurrent ? 'since midnight UTC' : 'No check today');
   setText('cash', usd(m?.cash));
   setText('cash-percent', m?.equity > 0 ? `${(m.cash / m.equity * 100).toFixed(1)}%` : PLACEHOLDER);
+  const open = m?.positionsBreakdown || [];
   setText('position-value', usd(m?.positionValue));
-  setText('position-qty', m ? m.qty ? `${qtyFormat(m.qty)} ${cfg?.symbol?.split('/')[0] || 'units'}` : 'No open position' : PLACEHOLDER);
-  setText('position-note', m?.qty > 0 ? 'held' : '');
-  setText('position-tag', m ? m.qty > 0 ? 'Long' : 'Flat' : PLACEHOLDER);
+  setText('position-qty', m ? open.length === 1 ? `${qtyFormat(open[0].qty)} ${baseOf(open[0].symbol)}` : open.length > 1 ? `Across ${open.length} coins` : 'No open position' : PLACEHOLDER);
+  setText('position-note', open.length ? 'held' : '');
+  setText('position-tag', m ? open.length > 1 ? `${open.length} open` : open.length === 1 ? 'Long' : 'Flat' : PLACEHOLDER);
   const h = health();
-  setText('account-status', m ? `${h.label} · ${cfg?.symbol || 'Account loaded'}` : 'Waiting for balances');
+  const markets = symbolList();
+  setText('account-status', m ? `${h.label} · ${markets.length > 1 ? `${markets.length} markets` : cfg?.symbol || 'Account loaded'}` : 'Waiting for balances');
   const last = data.runs[0];
   $('check-age').innerHTML = `Last check ${esc(last ? relative(last.created_at).toLowerCase() : 'not recorded')} <span>↗</span>`;
   const allocation = m?.allocation;
   $('allocation-ring').style.setProperty('--allocation', `${allocation ?? 0}%`);
   setText('allocation-value', allocation !== null && allocation !== undefined ? `${allocation.toFixed(1)}%` : PLACEHOLDER);
-  setText('mix-cash', usd(m?.cash)); setText('mix-asset', usd(m?.positionValue));
-  setText('mix-asset-name', cfg?.symbol?.startsWith('BTC/') ? 'Bitcoin' : cfg?.symbol?.split('/')[0] || 'Asset');
-  setText('allocation-note', !m ? 'Balances unavailable' : !m.qty ? 'All funds are in cash.' : `Entry ${usd(state.entry_price)} · Stop loss ${usd(m.stop)}`);
+  $('allocation-legend').innerHTML = `<div><span><i class="legend-dot cash-dot"></i>Cash</span><strong>${esc(usd(m?.cash))}</strong></div>` +
+    (open.length ? open.map(p => `<div><span><i class="legend-dot asset-dot"></i>${esc(coinName(p.symbol))}</span><strong>${esc(usd(p.value))}</strong></div>`).join('')
+      : `<div><span><i class="legend-dot asset-dot"></i>Open positions</span><strong>${esc(usd(0))}</strong></div>`);
+  setText('allocation-note', !m ? 'Balances unavailable' : !open.length ? 'All funds are in cash.' : open.length === 1 ? `Entry ${usd(open[0].entryPrice)} · Stop loss ${usd(m.stop)}` : `${open.length} positions open across ${markets.length} markets.`);
   const maxLoss = finite(cfg?.max_daily_loss_pct) !== null ? cfg.max_daily_loss_pct * 100 : null;
   setText('risk-used', m?.drawdown !== null && m?.drawdown !== undefined ? `${m.drawdown.toFixed(2)}%` : PLACEHOLDER);
   setText('risk-limit', maxLoss !== null ? `/ ${maxLoss}% limit` : '');
@@ -148,23 +154,51 @@ function renderDecision() {
   setText('decision-review', snap.council?.evaluated ? snap.council.approved ? 'Approved' : 'Blocked' : data.config?.council_enabled === false ? 'Disabled' : 'No review');
 }
 
+function renderSymbolTabs() {
+  const symbols = symbolList();
+  const el = $('market-symbol-tabs');
+  if (symbols.length < 2) { el.innerHTML = ''; return; }
+  el.innerHTML = symbols.map(s => `<button data-symbol="${esc(s)}" class="${s === marketSymbol ? 'selected' : ''}" aria-pressed="${s === marketSymbol}">${esc(baseOf(s))}</button>`).join('');
+}
 function renderMarket() {
-  const quote = data.quote, cfg = data.config;
-  const symbol = cfg?.symbol || 'BTC/USD', base = symbol.split('/')[0];
-  $('market-name').innerHTML = `${esc(base === 'BTC' ? 'Bitcoin' : base)} <span>${esc(symbol.replace('/', ' / '))}</span>`;
-  const current = sources.market.status === 'ok' && data.marketAt && Date.now() - data.marketAt < 600000;
+  if (!marketSymbol) marketSymbol = data.config?.symbol || 'BTC/USD';
+  renderSymbolTabs();
+  const symbol = marketSymbol, base = baseOf(symbol), cfg = data.config;
+  const quote = data.quotes[symbol];
+  $('market-coin').textContent = base === 'BTC' ? '₿' : base[0];
+  $('market-name').innerHTML = `${esc(coinName(symbol))} <span>${esc(symbol.replace('/', ' / '))}</span>`;
+  const current = sources.market.status === 'ok' && quote && Date.now() - quote.at < 600000;
   $('market-dot').className = `status-dot ${current ? 'green' : 'muted'}`;
-  setText('market-source', `${cfg?.exchange ? cfg.exchange[0].toUpperCase() + cfg.exchange.slice(1) : 'Kraken'} · ${current ? 'updated ' + relative(data.marketAt).toLowerCase() : quote ? 'last received quote' : sources.market.status === 'loading' ? 'connecting' : 'feed unavailable'}`);
+  setText('market-source', `${cfg?.exchange ? cfg.exchange[0].toUpperCase() + cfg.exchange.slice(1) : 'Kraken'} · ${current ? 'updated ' + relative(quote.at).toLowerCase() : quote ? 'last received quote' : sources.market.status === 'loading' ? 'connecting' : 'feed unavailable'}`);
   setText('market-price', usd(quote?.price));
   change('market-change', quote?.change24 ?? null, pct);
   setText('market-high', usd(quote?.high)); setText('market-low', usd(quote?.low));
   setText('market-volume', finite(quote?.volume) !== null ? `${new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(quote.volume)} ${base}` : PLACEHOLDER);
-  if (!data.candles.length) {
+  if (!data.candles.length || data.candleSymbol !== symbol) {
     $('market-chart').innerHTML = sources.market.status === 'loading' ? '<div class="chart-placeholder"><span class="chart-loader"></span>Loading prices…</div>' : '<div class="chart-placeholder"><strong>Market feed unavailable</strong><p>Refresh to try again.</p></div>';
     return;
   }
   const count = { '1D': 25, '1W': 169, '1M': 721 }[marketPeriod];
   drawChart('market-chart', data.candles.slice(-count).map(c => ({ at: c.at, value: c.close, volume: c.volume })), { market: true });
+}
+function renderMarkets() {
+  const symbols = symbolList(), snap = data.snapshot;
+  const labels = { hold: 'Hold', bought: 'Bought', sold: 'Sold', blocked: 'Blocked', already_positioned: 'Holding', no_position: 'No position', stop_loss: 'Stop loss', no_new_candle: 'Hold' };
+  $('markets-list').innerHTML = symbols.map(symbol => {
+    const quote = data.quotes[symbol];
+    const current = quote && Date.now() - quote.at < 600000;
+    const market = snap?.markets?.[symbol];
+    const price = current ? quote.price : market?.price;
+    const decision = snap?.decisions?.[symbol]?.decision || (symbol === symbolList()[0] ? snap?.decision : null);
+    const rsi = finite(market?.indicators?.rsi);
+    const action = decision?.action;
+    const tone = ['bought', 'sold'].includes(action) ? 'green' : action === 'blocked' ? 'amber' : 'muted';
+    return `<div class="market-row"><span class="market-row-coin">${esc(baseOf(symbol) === 'BTC' ? '₿' : baseOf(symbol)[0])}</span>` +
+      `<div class="market-row-name"><strong>${esc(coinName(symbol))}</strong><small>${esc(symbol)}</small></div>` +
+      `<div class="market-row-price"><strong>${esc(usd(price))}</strong><small>${esc(current ? 'live' : market ? 'last check' : 'no data')}</small></div>` +
+      `<div class="market-row-stats"><div><span>RSI ${esc(data.config?.rsi_period ?? '')}</span><strong>${rsi !== null ? rsi.toFixed(1) : PLACEHOLDER}</strong></div></div>` +
+      `<div class="market-row-action"><span class="pill ${tone}">${esc(labels[action] || 'Waiting')}</span></div></div>`;
+  }).join('');
 }
 
 function drawChart(id, points, options = {}) {
@@ -209,9 +243,7 @@ function drawChart(id, points, options = {}) {
 }
 
 function tableHtml(trades, compact = false) {
-  const asset = data.config?.symbol?.split('/')[0] || 'units';
-  const symbol = data.config?.symbol || '—';
-  return `<div class="table-wrap"><table><thead><tr><th>Order / market</th><th>Execution price</th><th>Quantity</th><th>Value</th><th>Reason</th>${compact ? '' : '<th>Net exit P&amp;L*</th>'}<th>Time · local</th></tr></thead><tbody>${trades.map(t => `<tr><td><span class="side-pill ${esc(t.side)}">${esc(t.side)}</span><small>${esc(symbol)}</small></td><td>${esc(usd(t.price))}</td><td>${esc(qtyFormat(t.qty))}<small>${esc(asset)}</small></td><td>${esc(usd(t.gross))}</td><td class="reason">${esc(t.reason === 'stop_loss' ? 'Stop loss' : t.reason === 'signal' ? 'Strategy signal' : t.reason || 'Not recorded')}</td>${compact ? '' : `<td class="${tone(t.pnl)}">${esc(usd(t.pnl))}</td>`}<td>${esc(dateTime(t.timestamp))}<small>${esc(relative(t.timestamp))}</small></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-wrap"><table><thead><tr><th>Order / market</th><th>Execution price</th><th>Quantity</th><th>Value</th><th>Reason</th>${compact ? '' : '<th>Net exit P&amp;L*</th>'}<th>Time · local</th></tr></thead><tbody>${trades.map(t => { const symbol = t.symbol || data.config?.symbol || '—'; const asset = baseOf(symbol); return `<tr><td><span class="side-pill ${esc(t.side)}">${esc(t.side)}</span><small>${esc(symbol)}</small></td><td>${esc(usd(t.price))}</td><td>${esc(qtyFormat(t.qty))}<small>${esc(asset)}</small></td><td>${esc(usd(t.gross))}</td><td class="reason">${esc(t.reason === 'stop_loss' ? 'Stop loss' : t.reason === 'signal' ? 'Strategy signal' : t.reason || 'Not recorded')}</td>${compact ? '' : `<td class="${tone(t.pnl)}">${esc(usd(t.pnl))}</td>`}<td>${esc(dateTime(t.timestamp))}<small>${esc(relative(t.timestamp))}</small></td></tr>`; }).join('')}</tbody></table></div>`;
 }
 function renderRecent() {
   $('recent-trades').innerHTML = stats.trades.length ? tableHtml(stats.trades.slice(-5).reverse(), true) : empty('No trades yet');
@@ -253,7 +285,7 @@ function renderCalendar() {
 
 function filteredTrades() {
   const query = $('trade-search').value.trim().toLowerCase(), side = $('trade-side').value;
-  return stats.trades.slice().reverse().filter(t => (side === 'all' || t.side === side) && `${t.side} ${t.reason} ${t.timestamp} ${dateTime(t.timestamp)}`.toLowerCase().includes(query));
+  return stats.trades.slice().reverse().filter(t => (side === 'all' || t.side === side) && `${t.side} ${t.reason} ${t.symbol || ''} ${t.timestamp} ${dateTime(t.timestamp)}`.toLowerCase().includes(query));
 }
 function renderTrades() {
   $('trade-stats').innerHTML = stat('Total trades', String(stats.trades.length), 'Buys and sells') + stat('Buy orders', String(stats.trades.filter(t => t.side === 'buy').length), 'Positions opened') + stat('Sell orders', String(stats.trades.filter(t => t.side === 'sell').length), 'Includes stop losses') + stat('Realized P&L', usd(stats.realized), 'After estimated fees', tone(stats.realized));
@@ -272,8 +304,9 @@ function renderStrategy() {
   const c = data.config;
   if (!c) { $('signal-config').innerHTML = empty('Settings unavailable', 'Refresh to try again.', 'strategy'); $('risk-config').innerHTML = ''; return; }
   const ratio = n => finite(n) !== null ? `${n}:1` : PLACEHOLDER;
-  $('strategy-tags').innerHTML = [c.symbol, `${c.timeframe} candles`, c.exchange, c.council_enabled ? 'Review on' : 'Review off'].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join('');
-  settings('signal-config', [['Market', c.symbol, `Exchange: ${c.exchange}`], ['Fast / slow moving average', `${c.sma_short} / ${c.sma_long}`, 'Number of candles in each average'], ['RSI period', c.rsi_period, 'Candles used to calculate RSI'], ['RSI limits', `< ${c.rsi_buy_max} / > ${c.rsi_sell_min}`, 'Buy below the first value, sell above the second'], ['Candle length', c.timeframe, 'Uses the last closed candle']]);
+  const markets = symbolList();
+  $('strategy-tags').innerHTML = [...markets, `${c.timeframe} candles`, c.exchange, c.council_enabled ? 'Review on' : 'Review off'].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join('');
+  settings('signal-config', [['Markets', markets.join(', '), `Exchange: ${c.exchange} · one shared cash pool`], ['Fast / slow moving average', `${c.sma_short} / ${c.sma_long}`, 'Number of candles in each average'], ['RSI period', c.rsi_period, 'Candles used to calculate RSI'], ['RSI limits', `< ${c.rsi_buy_max} / > ${c.rsi_sell_min}`, 'Buy below the first value, sell above the second'], ['Candle length', c.timeframe, 'Uses the last closed candle']]);
   settings('risk-config', [['Position size', percent(c.position_size_pct), 'Share of cash used per buy'], ['Stop loss', percent(c.stop_loss_pct), 'Drop from the purchase price'], ['Minimum reward / risk', ratio(c.min_risk_reward), 'Required for buys when review is on'], ['Daily loss limit', percent(c.max_daily_loss_pct), 'With review on, buys stop at this loss'], ['Trading fee', percent(c.taker_fee_pct), 'Per simulated order']]);
   const enabled = c.council_enabled, council = data.snapshot?.council;
   setText('council-tag', enabled ? 'Enabled' : 'Disabled'); $('council-tag').className = `pill ${enabled ? 'green' : 'muted'}`;
@@ -319,35 +352,41 @@ async function loadSource(key, url, optional, validate) {
     sources[key].status = data[key] && (key !== 'runs' || data.runs.length) ? 'cached' : 'error';
   }
 }
+function krakenPair(symbol) { return symbol.replace('BTC', 'XBT').replace('/', ''); }
 async function loadMarket() {
   const cfg = data.config;
   if (cfg && (cfg.exchange !== 'kraken' || !cfg.symbol?.endsWith('/USD'))) { sources.market.status = 'error'; return; }
-  const pair = (cfg?.symbol || 'BTC/USD').replace('BTC', 'XBT').replace('/', '');
-  const [ohlc, ticker] = await Promise.allSettled([fetchJson(`https://api.kraken.com/0/public/OHLC?pair=${encodeURIComponent(pair)}&interval=60`), fetchJson(`https://api.kraken.com/0/public/Ticker?pair=${encodeURIComponent(pair)}`)]);
-  let gotCandles = false, gotTicker = false;
-  if (ohlc.status === 'fulfilled' && !ohlc.value.error?.length) {
-    const candles = Object.entries(ohlc.value.result || {}).find(([key, value]) => key !== 'last' && Array.isArray(value))?.[1];
+  if (!marketSymbol) marketSymbol = cfg?.symbol || 'BTC/USD';
+  const symbols = symbolList();
+  const [tickers, ohlc] = await Promise.all([
+    Promise.allSettled(symbols.map(symbol => fetchJson(`https://api.kraken.com/0/public/Ticker?pair=${encodeURIComponent(krakenPair(symbol))}`))),
+    fetchJson(`https://api.kraken.com/0/public/OHLC?pair=${encodeURIComponent(krakenPair(marketSymbol))}&interval=60`).catch(() => null),
+  ]);
+  let gotTicker = false;
+  tickers.forEach((result, i) => {
+    const symbol = symbols[i];
+    if (result.status !== 'fulfilled' || result.value?.error?.length) return;
+    const t = Object.values(result.value.result || {})[0];
+    if (!t || !(Number(t.c?.[0]) > 0)) return;
+    data.quotes[symbol] = { price: Number(t.c[0]), high: Number(t.h?.[1]), low: Number(t.l?.[1]), volume: Number(t.v?.[1]), at: Date.now(), change24: null };
+    gotTicker = true;
+  });
+  let gotCandles = false;
+  if (ohlc && !ohlc.error?.length) {
+    const candles = Object.entries(ohlc.result || {}).find(([key, value]) => key !== 'last' && Array.isArray(value))?.[1];
     if (candles?.length) {
       data.candles = candles.map(c => ({ at: Number(c[0]) * 1000, close: Number(c[4]), volume: Number(c[6]) })).filter(c => Number.isFinite(c.at) && Number.isFinite(c.close));
+      data.candleSymbol = marketSymbol;
       gotCandles = data.candles.length > 0;
     }
   }
-  if (ticker.status === 'fulfilled' && !ticker.value.error?.length) {
-    const t = Object.values(ticker.value.result || {})[0];
-    if (t && Number(t.c?.[0]) > 0) {
-      const price = Number(t.c[0]);
-      data.quote = { price, high: Number(t.h?.[1]), low: Number(t.l?.[1]), volume: Number(t.v?.[1]), at: Date.now(), change24: null };
-      gotTicker = true;
-    }
-  }
-  if (gotCandles && !gotTicker) { data.quote = { price: data.candles.at(-1).close, at: Date.now(), high: null, low: null, volume: null, change24: null }; }
-  if (data.quote && gotCandles) {
+  if (!data.quotes[marketSymbol] && gotCandles) { data.quotes[marketSymbol] = { price: data.candles.at(-1).close, at: Date.now(), high: null, low: null, volume: null, change24: null }; }
+  if (data.quotes[marketSymbol] && gotCandles) {
     const target = Date.now() - 86400000;
     const reference = data.candles.filter(c => c.at <= target).at(-1);
-    if (reference && target - reference.at < 3600001) data.quote.change24 = (data.quote.price / reference.close - 1) * 100;
+    if (reference && target - reference.at < 3600001) data.quotes[marketSymbol].change24 = (data.quotes[marketSymbol].price / reference.close - 1) * 100;
   }
-  const success = gotCandles || gotTicker;
-  if (success) data.marketAt = Date.now();
+  const success = gotTicker || gotCandles;
   sources.market = { status: success ? 'ok' : 'error', at: success ? Date.now() : sources.market.at };
 }
 function saveCache() {
@@ -385,13 +424,14 @@ function toast(text) { setText('toast', text); $('toast').hidden = false; clearT
 function exportTrades() {
   const rows = filteredTrades(); if (!rows.length) return;
   const headers = ['Timestamp UTC', 'Market', 'Side', 'Price USD', 'Quantity', 'Gross value USD', 'Estimated fee USD', 'Estimated net exit P&L USD', 'Reason'];
-  const csv = [headers.map(csvCell).join(','), ...rows.map(t => [t.timestamp, data.config?.symbol, t.side, t.price, t.qty, t.gross, t.fee, t.pnl, t.reason].map(csvCell).join(','))].join('\r\n');
+  const csv = [headers.map(csvCell).join(','), ...rows.map(t => [t.timestamp, t.symbol || data.config?.symbol, t.side, t.price, t.qty, t.gross, t.fee, t.pnl, t.reason].map(csvCell).join(','))].join('\r\n');
   const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = `trade-desk-orders-${utcDay()}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast(`${rows.length} orders exported.`);
 }
 $('refresh').addEventListener('click', () => refresh(true));
 $('market-periods').addEventListener('click', event => { const button = event.target.closest('[data-period]'); if (!button) return; marketPeriod = button.dataset.period; $('market-periods').querySelectorAll('button').forEach(b => { const selected = b === button; b.classList.toggle('selected', selected); b.setAttribute('aria-pressed', selected); }); renderMarket(); });
+$('market-symbol-tabs').addEventListener('click', event => { const button = event.target.closest('[data-symbol]'); if (!button || button.dataset.symbol === marketSymbol) return; marketSymbol = button.dataset.symbol; renderMarket(); loadMarket().then(() => { renderMarket(); renderMarkets(); updateCommon(); }); });
 $('equity-periods').addEventListener('click', event => { const button = event.target.closest('[data-period]'); if (!button) return; equityPeriod = button.dataset.period; $('equity-periods').querySelectorAll('button').forEach(b => { const selected = b === button; b.classList.toggle('selected', selected); b.setAttribute('aria-pressed', selected); }); renderPerformance(); });
 for (const id of ['trade-search', 'trade-side']) $(id).addEventListener(id === 'trade-search' ? 'input' : 'change', () => { page = 0; renderTrades(); });
 $('trade-prev').addEventListener('click', () => { page--; renderTrades(); }); $('trade-next').addEventListener('click', () => { page++; renderTrades(); });
