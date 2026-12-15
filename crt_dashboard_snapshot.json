@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T09:16:13.448126Z",
+  "updated_at": "2026-12-15T10:16:22.838398Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44718.4,
-    "closed_candle_at": "2026-12-15 09:10:00",
+    "price": 45028.2,
+    "closed_candle_at": "2026-12-15 10:10:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44718.4,
-      "closed_candle_at": "2026-12-15 09:10:00",
+      "price": 45028.2,
+      "closed_candle_at": "2026-12-15 10:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1374.65,
-      "closed_candle_at": "2026-12-15 09:10:00",
+      "price": 1378.22,
+      "closed_candle_at": "2026-12-15 10:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,8 +63,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3019,
-      "closed_candle_at": "2026-12-15 09:10:00",
+      "price": 2.2856,
+      "closed_candle_at": "2026-12-15 10:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -75,8 +75,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 146.7571,
-      "closed_candle_at": "2026-12-15 09:10:00",
+      "price": 147.9629,
+      "closed_candle_at": "2026-12-15 10:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -153,6 +153,10 @@
     },
     {
       "at": "2026-12-15T09:16:13.448126Z",
+      "equity": 10000.0
+    },
+    {
+      "at": "2026-12-15T10:16:22.838398Z",
       "equity": 10000.0
     }
   ]
