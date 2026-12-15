@@ -1,4 +1,4 @@
-import { finite, utcDay, timestamp, accountMetrics, tradeMetrics, runnerHealth, equityHistory, csvCell } from './core.mjs?v=2.2';
+import { finite, utcDay, timestamp, accountMetrics, tradeMetrics, runnerHealth, equityHistory, csvCell } from './core.mjs?v=2.3';
 
 const REPO = 'sajedsiraj/crypto-trading-bot';
 const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
@@ -32,11 +32,11 @@ crystalToggle.addEventListener('click', () => {
 });
 
 const pages = {
-  overview: ['PAPER TRADING', 'Portfolio overview', 'Prices refresh every 5 minutes. Bot checks are scheduled hourly.'],
+  overview: ['PAPER TRADING', 'Portfolio overview', 'Prices refresh every 5 minutes. Bot checks are scheduled every 15 minutes.'],
   performance: ['PAPER TRADING', 'Account performance', 'Daily returns use UTC. Chart times are local.'],
   trades: ['PAPER TRADING', 'Trade history', 'Order times are local. CSV exports use UTC.'],
   strategy: ['PAPER TRADING', 'Strategy & risk', 'These settings come from the bot’s configuration file.'],
-  activity: ['PAPER TRADING', 'Bot activity', 'The bot is scheduled to run hourly on GitHub Actions.'],
+  activity: ['PAPER TRADING', 'Bot activity', 'The bot is scheduled to run every 15 minutes on GitHub Actions.'],
 };
 let route = 'overview', marketPeriod = '1D', equityPeriod = 'ALL', page = 0, busy = false, toastTimer;
 let calendarOffset = 0, selectedDay = null, marketSymbol = null;
@@ -224,7 +224,7 @@ function drawChart(id, points, options = {}) {
     const barW = Math.max(.4, plotW / points.length * .5);
     volume = points.map(p => `<rect x="${x(p.at) - barW / 2}" y="${bottomY + 19 - (p.volume || 0) / maxV * 16}" width="${barW}" height="${(p.volume || 0) / maxV * 16}" rx=".4" fill="#5b75605c"/>`).join('');
   }
-  const label = options.market ? 'Market price in USD. The current hourly candle may still be open.' : 'Portfolio equity in USD from recorded snapshots.';
+  const label = options.market ? 'Market price in USD. The current candle may still be open.' : 'Portfolio equity in USD from recorded snapshots.';
   el.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}"><defs><linearGradient id="${id}-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".13"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#${id}-fill)"/><path d="${path}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>${volume}<circle cx="${x(end)}" cy="${y(values.at(-1))}" r="3" fill="${color}" stroke="#12171b" stroke-width="2"/>${timeLabels}<g class="chart-cursor" visibility="hidden"><line x1="0" x2="0" y1="${top}" y2="${bottomY}" stroke="#8d999f" stroke-dasharray="3 4"/><circle r="3.5" fill="${color}" stroke="#12171b" stroke-width="2"/></g><rect class="chart-hit" x="${left}" y="${top}" width="${plotW}" height="${plotH}" fill="transparent"/></svg><div class="chart-tooltip" hidden><strong></strong><span></span></div>`;
   const svg = el.querySelector('svg'), cursor = el.querySelector('.chart-cursor'), tip = el.querySelector('.chart-tooltip');
   const hit = el.querySelector('.chart-hit');
@@ -327,7 +327,7 @@ function renderActivity() {
   setText('runner-health-pill', h.label); $('runner-health-pill').className = `pill ${h.kind}`;
   $('runner-summary').innerHTML = `<strong>${esc(latest ? relative(latest.created_at) : sources.runs.status === 'error' ? 'Run history unavailable' : 'No check recorded')}</strong><p>${esc(h.detail)}</p>`;
   setText('schedule-status', data.runs.some(r => r.event === 'schedule') ? relative(data.runs.find(r => r.event === 'schedule').created_at) : sources.runs.status === 'ok' ? 'None in recent runs' : 'Unable to verify');
-  const names = [['account', 'Portfolio', 'Balances, trades, and daily returns'], ['market', 'Market feed', 'Kraken prices and hourly candles'], ['runs', 'Bot runs', 'Recent GitHub Actions checks'], ['snapshot', 'Latest decision', 'Indicators and trade review']];
+  const names = [['account', 'Portfolio', 'Balances, trades, and daily returns'], ['market', 'Market feed', 'Kraken prices and candles'], ['runs', 'Bot runs', 'Recent GitHub Actions checks'], ['snapshot', 'Latest decision', 'Indicators and trade review']];
   const labels = { loading: ['Connecting', 'muted'], ok: ['Connected', 'green'], error: ['Unavailable', 'amber'], cached: ['Saved data', 'amber'], missing: ['No data yet', 'muted'] };
   $('source-health').innerHTML = names.map(([key, name, desc]) => { const source = sources[key], [label, kind] = labels[source.status] || labels.error; return `<div class="source-row"><div><strong>${name}</strong><small>${desc}</small></div><span class="${kind}"><i class="status-dot"></i>${label}</span></div>`; }).join('');
   $('run-list').innerHTML = data.runs.length ? data.runs.map((r, index) => { const good = r.conclusion === 'success', pending = r.status !== 'completed', kind = pending ? 'blue' : good ? 'green' : 'red'; const link = typeof r.html_url === 'string' && r.html_url.startsWith(`https://github.com/${REPO}/actions/runs/`) ? r.html_url : `https://github.com/${REPO}/actions`; return `<div class="run-row"><span class="run-icon ${kind}">${icon(pending ? 'clock' : good ? 'check' : 'info')}</span><div class="run-info"><strong>${pending ? 'Check in progress' : good ? 'Market check completed' : 'Check ' + esc(r.conclusion || 'incomplete')}${index === 0 ? ' <span class="small-tag">Latest</span>' : ''}</strong><p>${esc(dateTime(r.created_at))} · ${r.event === 'schedule' ? 'Scheduled' : r.event === 'workflow_dispatch' ? 'Manual' : esc(r.event)} · ${esc(r.display_title || 'Paper Trading Bot')}</p></div><time datetime="${esc(r.created_at)}">${esc(relative(r.created_at))}</time><a class="text-link" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Open run log from ${esc(dateTime(r.created_at))}">Run log ${icon('external')}</a></div>`; }).join('') : empty(sources.runs.status === 'error' ? 'Run history unavailable' : 'No checks recorded', sources.runs.status === 'error' ? 'Try refreshing in a minute.' : '', 'activity');
@@ -353,6 +353,12 @@ async function loadSource(key, url, optional, validate) {
   }
 }
 function krakenPair(symbol) { return symbol.replace('BTC', 'XBT').replace('/', ''); }
+function krakenIntervalMinutes(timeframe) {
+  const m = /^(\d+)(m|h|d)$/.exec(timeframe || '1h');
+  if (!m) return 60;
+  const n = Number(m[1]);
+  return m[2] === 'm' ? n : m[2] === 'h' ? n * 60 : n * 1440;
+}
 async function loadMarket() {
   const cfg = data.config;
   if (cfg && (cfg.exchange !== 'kraken' || !cfg.symbol?.endsWith('/USD'))) { sources.market.status = 'error'; return; }
@@ -360,7 +366,7 @@ async function loadMarket() {
   const symbols = symbolList();
   const [tickers, ohlc] = await Promise.all([
     Promise.allSettled(symbols.map(symbol => fetchJson(`https://api.kraken.com/0/public/Ticker?pair=${encodeURIComponent(krakenPair(symbol))}`))),
-    fetchJson(`https://api.kraken.com/0/public/OHLC?pair=${encodeURIComponent(krakenPair(marketSymbol))}&interval=60`).catch(() => null),
+    fetchJson(`https://api.kraken.com/0/public/OHLC?pair=${encodeURIComponent(krakenPair(marketSymbol))}&interval=${krakenIntervalMinutes(cfg?.timeframe)}`).catch(() => null),
   ]);
   let gotTicker = false;
   tickers.forEach((result, i) => {

@@ -2,10 +2,11 @@ name: Paper Trading Bot
 
 on:
   schedule:
-    # Every hour at :07, matching the 1h candle timeframe. (Re-saved after the
-    # original schedule never fired for several hours -- re-committing the
-    # trigger forces GitHub to re-register it.)
-    - cron: '7 * * * *'
+    # Every 15 minutes (2 past the quarter-hour), matching the 15m candle
+    # timeframe. GitHub's own scheduler can be flaky at this frequency, so a
+    # Claude Code Remote trigger also force-dispatches this workflow on the
+    # same cadence as a backup -- see trig_01MKdkuFZdtLsD96wDA9v5wK.
+    - cron: '2,17,32,47 * * * *'
   workflow_dispatch: {}    # lets you trigger a run manually from the Actions tab
 
 permissions:

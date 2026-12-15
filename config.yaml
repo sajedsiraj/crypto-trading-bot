@@ -7,7 +7,7 @@ symbols:                 # pairs the live bot actually trades, sharing one cash 
   - ETH/USD
   - NEAR/USD
   - TAO/USD
-timeframe: 1h            # candle size: 1m, 5m, 15m, 1h, 4h, 1d, ...
+timeframe: 15m           # candle size: 1m, 5m, 15m, 1h, 4h, 1d, ...
 
 strategy:
   sma_short: 4
