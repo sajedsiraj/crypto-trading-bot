@@ -27,7 +27,7 @@ def prices(pair):
         o, h, l, c = map(float, row[1:5])
         if ts % BAR or not (0 < l <= min(o,c) <= max(o,c) <= h < 20):
             raise ValueError("Invalid OHLC")
-        result[ts] = o, h, l, c
+        result[ts] = (o,h,l,c,float(row[6])) if pair=="EURUSD" else (o,h,l,c)
     return result
 
 
@@ -54,15 +54,97 @@ def exit_price(p, o, h, l, c, cutoff):
     return None, None
 
 
+NAMES = {"london": "London retest", "sr": "S/R", "vwap": "VWAP", "zones": "Order zones"}
+
+
+def observe(s, key, candle, prev):
+    """Update context even while holding a position. Signals expire on this bar."""
+    o,h,l,c = candle[:4]
+    ctx = s.setdefault("context", {})
+    if key == "vwap":
+        volume = candle[4] if len(candle)>4 else 0
+        before = ctx.get("vwap")
+        if not math.isfinite(volume) or volume <= 0:
+            ctx["missing"] = True
+            return 0
+        ctx["pv"] = ctx.get("pv",0) + (h+l+c)/3 * volume
+        ctx["vol"] = ctx.get("vol",0) + volume
+        v = ctx["vwap"] = ctx["pv"]/ctx["vol"]
+        if not before or ctx.get("missing") or prev is None:
+            return 0
+        if prev>before and v>before and l<=v<c and c>o:
+            return 1
+        if prev<before and v<before and h>=v>c and c<o:
+            return -1
+        return 0
+
+    hist = ctx.setdefault("bars", [])
+    signal = 0
+    if key=="sr":
+        # The most recent strict pivot on each side is known only after two later bars.
+        support, resistance = ctx.get("support"), ctx.get("resistance")
+        if support is not None and l<=support:
+            if prev>support and c>support and c>o:
+                signal=1
+            ctx.pop("support")
+        if resistance is not None and h>=resistance:
+            if prev<resistance and c<resistance and c<o:
+                signal=-1
+            ctx.pop("resistance")
+        if len(hist)>=4:
+            pivot = hist[-2]
+            neighbours = hist[-4:-2]+[hist[-1],candle]
+            if pivot[2] < min(b[2] for b in neighbours):
+                ctx["support"]=pivot[2]
+            if pivot[1] > max(b[1] for b in neighbours):
+                ctx["resistance"]=pivot[1]
+    elif key=="zones":
+        # First return to the latest zone. Never trade on its creation candle.
+        zone=ctx.get("zone")
+        if zone:
+            side,base,ceiling = zone
+            if (l<=ceiling if side==1 else h>=base):
+                if side==1 and prev>ceiling and l<=ceiling<c and c>o:
+                    signal=1
+                elif side==-1 and prev<base and h>=base>c and c<o:
+                    signal=-1
+                ctx.pop("zone")
+        if len(hist)==12:
+            side=1 if c>max(b[1] for b in hist) else -1 if c<min(b[2] for b in hist) else 0
+            if side:
+                for bo,bh,bl,bc in reversed(hist):
+                    if (bc-bo)*side < 0:
+                        ctx["zone"]=[side,bl,bh]
+                        break
+    hist.append(list(candle[:4]))
+    del hist[:-12]
+    return signal
+
+
+def simulate(root, eur, aud, now):
+    # Keep the original London record at its old path for existing readers.
+    peers=root.setdefault("peers",{})
+    for key,label in NAMES.items():
+        s=root if key=="london" else peers.setdefault(key,initial(now))
+        s.update(key=key, strategy=label)
+        advance(s,eur,aud,now)
+        print(label,s["status"],"closed",len(s["trades"]))
+    return root
+
+
+
 def step(s, ts, candle, aud):
-    o,h,l,c = candle
+    o,h,l,c = candle[:4]
+    key = s.get("key","london")
+    label = NAMES[key]
     at = datetime.fromtimestamp(ts, LONDON)
     day = at.date().isoformat()
     minute = at.hour*60 + at.minute
     end = ts+BAR
     if day != s["day"]:
-        s.update(day=day, entries=0, breakouts=0, failed=0, expired=0, pending=None, high=None, low=None, count=0)
+        s.update(day=day, context={}, entries=0, breakouts=0, failed=0, expired=0, pending=None, high=None, low=None, count=0)
     prev = s.get("price")
+    signal = observe(s,key,candle,prev) if key!="london" else 0
     s.update(price=c, last=ts, audusd=aud)
     if minute < 480:
         s["high"] = max(s["high"] or h, h)
@@ -76,11 +158,11 @@ def step(s, ts, candle, aud):
             return
         gross = (price-p["entry"])*p["side"]*p["units"]/aud
         fee = p["fee"]+price*p["units"]*FEE/aud
-        s["trades"].append(dict(id="eur"+str(p["time"]), date=datetime.fromtimestamp(end,PERTH).date().isoformat(),
-            market="EUR/USD", direction="Long" if p["side"]==1 else "Short", tags=["London retest"],
-            setup="London retest", rules="Yes", planned=p["risk"], gross=round(gross,6), fees=round(fee,6),
+        s["trades"].append(dict(id=key+str(p["time"]), date=datetime.fromtimestamp(end,PERTH).date().isoformat(),
+            market="EUR/USD", direction="Long" if p["side"]==1 else "Short", tags=[label],
+            setup=label, rules="Yes", planned=p["risk"], gross=round(gross,6), fees=round(fee,6),
             opened=p["time"], closed=end, entry=p["entry"], exit=price, reason=reason,
-            notes=f'{reason} · {p["units"]} EUR · {stamp(p["time"])} to {stamp(end)} · Entry {p["entry"]:.5f} · Stop {p["stop"]:.5f} · Target {p["target"]:.5f} · Exit {price:.5f}'))
+            notes=f'{label} · {reason} · {p["units"]} EUR · {stamp(p["time"])} to {stamp(end)} · Entry {p["entry"]:.5f} · Stop {p["stop"]:.5f} · Target {p["target"]:.5f} · Exit {price:.5f}'))
         s["balance"]=round(s["balance"]+round(gross-fee,2),2)
         s.update(position=None,status=reason+" · position closed")
         return
@@ -90,32 +172,42 @@ def step(s, ts, candle, aud):
                      "Entry window closed" if minute>=660 else "Daily entry limit reached")
         return
     top,low = s["high"],s["low"]
-    if s["count"]!=96 or top<=low or prev is None:
+    if s["count"]!=96 or (key=="london" and top<=low) or prev is None:
         s["status"]="Incomplete range · skipping entries"
         return
     if end <= s["start"]:
         s["status"]="Waiting for a new breakout"
         return
-    pending=s["pending"]
-    if not pending:
-        side=1 if prev<=top<c else -1 if prev>=low>c else 0
-        if side:
-            s["breakouts"]=s.get("breakouts",0)+1
-            s["pending"]=dict(side=side,at=ts)
-        s["status"]="Waiting for high retest" if side==1 else "Waiting for low retest" if side==-1 else "Watching range"
-        return
-    side=pending["side"]
-    up=side==1
-    if (c<=top if up else c>=low):
-        s["failed"]=s.get("failed",0)+1
-        s.update(pending=None,status="Breakout failed")
-        return
-    if not (l<=top and c>o if up else h>=low and c<o):
-        if ts-pending["at"]>=6*BAR:
-            s["expired"]=s.get("expired",0)+1
-            s.update(pending=None,status="Retest expired")
-        return
-    s["pending"]=None
+    if key=="london":
+        pending=s["pending"]
+        if not pending:
+            side=1 if prev<=top<c else -1 if prev>=low>c else 0
+            if side:
+                s["breakouts"]=s.get("breakouts",0)+1
+                s["pending"]=dict(side=side,at=ts)
+            s["status"]="Waiting for high retest" if side==1 else "Waiting for low retest" if side==-1 else "Watching range"
+            return
+        side=pending["side"]
+        up=side==1
+        if (c<=top if up else c>=low):
+            s["failed"]=s.get("failed",0)+1
+            s.update(pending=None,status="Breakout failed")
+            return
+        if not (l<=top and c>o if up else h>=low and c<o):
+            if ts-pending["at"]>=6*BAR:
+                s["expired"]=s.get("expired",0)+1
+                s.update(pending=None,status="Retest expired")
+            return
+        s["pending"]=None
+    else:
+        if not signal:
+            s["status"]={"sr":"Watching confirmed pivots","vwap":"Watching VWAP pullback",
+                         "zones":"Waiting for first zone return" if s["context"].get("zone") else "Watching 12-bar range"}[key]
+            if key=="vwap" and s["context"].get("missing"):
+                s["status"]="Missing volume · no VWAP entries"
+            return
+        side=signal
+        up=side==1
     stop=round(l-0.0001 if up else h+0.0001,5)
     dist=abs(c-stop)
     units=math.floor(min(s["balance"]*0.005*aud/dist,s["balance"]*0.98*aud/c))
@@ -156,8 +248,8 @@ def advance(s, eur, aud, now):
 def main():
     now=int(time.time())
     s=json.loads(STATE.read_text()) if STATE.exists() else initial(now)
-    advance(s,prices("EURUSD"),prices("AUDUSD"),now)
-    print(stamp(now),s["status"],"closed",len(s["trades"]))
+    simulate(s,prices("EURUSD"),prices("AUDUSD"),now)
+
     tmp=STATE.with_suffix(".tmp")
     tmp.write_text(json.dumps(s,indent=2)+"\n")
     tmp.replace(STATE)
