@@ -1,0 +1,17 @@
+{
+  "start": 1797320578,
+  "balance": 1000.0,
+  "trades": [],
+  "position": null,
+  "last": 1797320100,
+  "pending": null,
+  "day": "2026-12-15",
+  "entries": 0,
+  "status": "Building range",
+  "high": 1.07408,
+  "low": 1.07186,
+  "count": 92,
+  "price": 1.07317,
+  "audusd": 0.64604,
+  "checked": 1797320578
+}
