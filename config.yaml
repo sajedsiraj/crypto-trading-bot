@@ -33,6 +33,27 @@ live:
   poll_seconds: 60          # how often to check for a new candle in paper-live mode
   state_file: state.json
 
+# Two extra paper-trading bots, run and tracked completely separately (own
+# cash pool, own state/snapshot files, own GitHub Actions workflow) so their
+# results can be compared against the SMA/RSI bot above under the same
+# markets, risk settings, and council review. Neither touches `strategy:`
+# or `state_file:` above.
+ifvg:
+  enabled: true
+  state_file: ifvg_state.json
+  snapshot_file: ifvg_dashboard_snapshot.json
+  lookback_candles: 200     # candles of history fetched/scanned per check, at the main `timeframe` above
+  min_gap_pct: 0.0005       # ignore gaps smaller than this fraction of price (filters noise)
+  max_zone_age_candles: 96  # ignore FVGs formed longer ago than this (~24h at 15m candles)
+
+crt:
+  enabled: true
+  state_file: crt_state.json
+  snapshot_file: crt_dashboard_snapshot.json
+  entry_timeframe: 5m       # finer candles used to time entries within each range candle above
+  lookback_candles: 200     # candles of history fetched per check, at EACH of the two timeframes
+  min_sweep_pct: 0.0005     # ignore sweeps smaller than this fraction of price (filters noise)
+
 # The "council": extra bots that review each Charts signal before it is
 # allowed to execute, live-paper mode only (not used in backtests, since we
 # don't have point-in-time historical news/sentiment to replay).

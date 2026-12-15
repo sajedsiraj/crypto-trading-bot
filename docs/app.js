@@ -35,13 +35,17 @@ const pages = {
   overview: ['PAPER TRADING', 'Portfolio overview', 'Prices refresh every 5 minutes. Bot checks are scheduled every 15 minutes.'],
   performance: ['PAPER TRADING', 'Account performance', 'Daily returns use UTC. Chart times are local.'],
   trades: ['PAPER TRADING', 'Trade history', 'Order times are local. CSV exports use UTC.'],
+  compare: ['PAPER TRADING', 'Compare bots', 'Three strategies, the same markets and risk settings.'],
   strategy: ['PAPER TRADING', 'Strategy & risk', 'These settings come from the bot’s configuration file.'],
   activity: ['PAPER TRADING', 'Bot activity', 'The bot is scheduled to run every 15 minutes on GitHub Actions.'],
 };
 let route = 'overview', marketPeriod = '1D', equityPeriod = 'ALL', page = 0, busy = false, toastTimer;
 let calendarOffset = 0, selectedDay = null, marketSymbol = null;
-let data = { account: null, config: null, snapshot: null, llm: null, runs: [], quote: null, candles: [], marketAt: null, quotes: {} };
-let sources = Object.fromEntries(['account', 'config', 'snapshot', 'llm', 'runs', 'market'].map(key => [key, { status: 'loading', at: null }]));
+let data = {
+  account: null, config: null, snapshot: null, llm: null, runs: [], quote: null, candles: [], marketAt: null, quotes: {},
+  ifvgAccount: null, ifvgSnapshot: null, crtAccount: null, crtSnapshot: null,
+};
+let sources = Object.fromEntries(['account', 'config', 'snapshot', 'llm', 'runs', 'market', 'ifvgAccount', 'ifvgSnapshot', 'crtAccount', 'crtSnapshot'].map(key => [key, { status: 'loading', at: null }]));
 let metrics = null, stats = tradeMetrics(), history = [];
 
 function switchPage() {
@@ -65,6 +69,7 @@ function renderView() {
   if (route === 'overview') { renderOverview(); renderMarket(); renderMarkets(); renderDecision(); renderRecent(); }
   if (route === 'performance') renderPerformance();
   if (route === 'trades') renderTrades();
+  if (route === 'compare') renderCompare();
   if (route === 'strategy') renderStrategy();
   if (route === 'activity') renderActivity();
 }
@@ -174,6 +179,7 @@ function renderMarket() {
   change('market-change', quote?.change24 ?? null, pct);
   setText('market-high', usd(quote?.high)); setText('market-low', usd(quote?.low));
   setText('market-volume', finite(quote?.volume) !== null ? `${new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(quote.volume)} ${base}` : PLACEHOLDER);
+  setText('market-timeframe', cfg?.timeframe ? `${cfg.timeframe} candles` : PLACEHOLDER);
   if (!data.candles.length || data.candleSymbol !== symbol) {
     $('market-chart').innerHTML = sources.market.status === 'loading' ? '<div class="chart-placeholder"><span class="chart-loader"></span>Loading prices…</div>' : '<div class="chart-placeholder"><strong>Market feed unavailable</strong><p>Refresh to try again.</p></div>';
     return;
@@ -299,6 +305,57 @@ function renderTrades() {
   $('export-trades').disabled = !filtered.length;
 }
 
+function drawMultiChart(id, series) {
+  const el = $(id);
+  const withData = series.filter(s => s.points.length >= 2);
+  if (!withData.length) { el.innerHTML = '<div class="chart-placeholder"><span class="empty-icon">' + icon('performance') + '</span><strong>Not enough data</strong><p>Each bot needs at least two recorded equity values.</p></div>'; return; }
+  const W = Math.max(280, el.clientWidth - 24), H = Math.max(180, el.clientHeight), left = 12, right = 63, top = 18, bottom = 33;
+  const plotW = W - left - right, plotH = H - top - bottom;
+  const allPoints = withData.flatMap(s => s.points);
+  const values = allPoints.map(p => p.value), min = Math.min(...values), max = Math.max(...values);
+  const pad = Math.max((max - min) * .17, Math.abs(max) * .0005, .1);
+  const low = min - pad, high = max + pad;
+  const start = Math.min(...withData.map(s => s.points[0].at)), end = Math.max(...withData.map(s => s.points.at(-1).at));
+  const x = at => left + (at - start) / (end - start || 1) * plotW;
+  const y = value => top + (high - value) / (high - low) * plotH;
+  const bottomY = top + plotH;
+  const grid = Array.from({ length: 4 }, (_, i) => { const value = high - (high - low) * i / 3, yy = y(value); return `<line class="gridline" x1="${left}" x2="${left + plotW}" y1="${yy}" y2="${yy}"/><text x="${left + plotW + 10}" y="${yy + 3}">${esc(value.toLocaleString('en-US', { maximumFractionDigits: Math.abs(value) < 10 ? 2 : 0 }))}</text>`; }).join('');
+  const timeLabels = Array.from({ length: 5 }, (_, i) => { const at = start + (end - start) * i / 4; const label = new Date(at).toLocaleString(undefined, end - start < 172800000 ? { hour: '2-digit', minute: '2-digit' } : { month: 'short', day: 'numeric' }); return `<text x="${left + plotW * i / 4}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}">${esc(label)}</text>`; }).join('');
+  const lines = withData.map(s => {
+    const path = s.points.map((p, i) => `${i ? 'L' : 'M'}${x(p.at).toFixed(2)},${y(p.value).toFixed(2)}`).join(' ');
+    const last = s.points.at(-1);
+    return `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle cx="${x(last.at).toFixed(2)}" cy="${y(last.value).toFixed(2)}" r="3" fill="${s.color}" stroke="#12171b" stroke-width="2"/>`;
+  }).join('');
+  el.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Equity for each bot, overlaid">${grid}${lines}${timeLabels}</svg>` +
+    `<div class="compare-chart-legend">${withData.map(s => `<span><i class="legend-dot" style="background:${s.color}"></i>${esc(s.label)}</span>`).join('')}</div>`;
+}
+function botSummary(stateKey, snapshotKey, label, color) {
+  const state = data[stateKey], snapshot = data[snapshotKey];
+  if (!state) return { label, color, available: false };
+  const m = accountMetrics(state, data.config, data.quotes[data.config?.symbol], snapshot, Date.now(), data.quotes);
+  const t = tradeMetrics(state.trades, data.config?.taker_fee_pct);
+  const h = equityHistory(state, snapshot, m);
+  return { label, color, available: true, metrics: m, stats: t, history: h };
+}
+function renderCompare() {
+  const bots = [
+    botSummary('account', 'snapshot', 'SMA/RSI', '#c1f3ab'),
+    botSummary('ifvgAccount', 'ifvgSnapshot', 'IFVG', '#9fbded'),
+    botSummary('crtAccount', 'crtSnapshot', 'CRT', '#e7a197'),
+  ];
+  $('compare-cards').innerHTML = bots.map(b => {
+    if (!b.available) return `<article class="compare-card"><div class="compare-card-head"><i class="legend-dot" style="background:${b.color}"></i><h3>${esc(b.label)}</h3></div><p class="quiet-note">No data yet — waiting for its first scheduled run.</p></article>`;
+    const m = b.metrics, t = b.stats;
+    return `<article class="compare-card"><div class="compare-card-head"><i class="legend-dot" style="background:${b.color}"></i><h3>${esc(b.label)}</h3></div>` +
+      `<div class="compare-stat"><span>Equity</span><strong>${esc(usd(m?.equity))}</strong></div>` +
+      `<div class="compare-stat"><span>Total P&amp;L</span><strong class="${tone(m?.totalPnl)}">${esc(usd(m?.totalPnl))}${finite(m?.totalPct) !== null ? ` (${esc(pct(m.totalPct))})` : ''}</strong></div>` +
+      `<div class="compare-stat"><span>Open positions</span><strong>${esc(m?.openPositions ?? 0)}</strong></div>` +
+      `<div class="compare-stat"><span>Closed trades</span><strong>${esc(t.closed)}</strong></div>` +
+      `<div class="compare-stat"><span>Win rate</span><strong>${t.winRate === null ? PLACEHOLDER : esc(`${t.winRate.toFixed(1)}%`)}</strong></div></article>`;
+  }).join('');
+  drawMultiChart('compare-chart', bots.filter(b => b.available).map(b => ({ label: b.label, color: b.color, points: b.history })));
+}
+
 function settings(id, rows) { $(id).innerHTML = rows.map(([name, value, detail]) => `<div class="setting"><dt>${esc(name)}${detail ? `<small>${esc(detail)}</small>` : ''}</dt><dd>${esc(value ?? PLACEHOLDER)}</dd></div>`).join(''); }
 function renderStrategy() {
   const c = data.config;
@@ -415,6 +472,10 @@ async function refresh(manual = false) {
     loadSource('config', RAW + 'config.json', false, v => typeof v.symbol === 'string'),
     loadSource('snapshot', RAW + 'dashboard_snapshot.json', true, v => typeof v.updated_at === 'string' && v.schema_version === 1),
     loadSource('llm', RAW + 'llm_usage.json', true, v => typeof v.date === 'string'),
+    loadSource('ifvgAccount', RAW + 'ifvg_state.json', true, v => finite(v.cash) !== null && Array.isArray(v.trades)),
+    loadSource('ifvgSnapshot', RAW + 'ifvg_dashboard_snapshot.json', true, v => typeof v.updated_at === 'string'),
+    loadSource('crtAccount', RAW + 'crt_state.json', true, v => finite(v.cash) !== null && Array.isArray(v.trades)),
+    loadSource('crtSnapshot', RAW + 'crt_dashboard_snapshot.json', true, v => typeof v.updated_at === 'string'),
     (async () => {
       try { const response = await fetchJson(API + '/actions/workflows/paper-trade.yml/runs?per_page=10'); if (!Array.isArray(response.workflow_runs)) throw new Error('Invalid runs'); data.runs = response.workflow_runs; sources.runs = { status: 'ok', at: Date.now() }; }
       catch { sources.runs.status = data.runs.length ? 'cached' : 'error'; }

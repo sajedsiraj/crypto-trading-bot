@@ -29,6 +29,26 @@ def flatten(cfg: dict) -> dict:
         "fear_greed_extreme_high": cfg["council"]["fear_greed_extreme_high"],
         "volume_spike_multiple": cfg["council"]["volume_spike_multiple"],
         "max_daily_cost_usd": cfg["llm"]["max_daily_cost_usd"],
+        # Three bots share these markets/risk/council settings but trade
+        # different signals, each with its own state/snapshot file, so the
+        # dashboard can show them side by side.
+        "bots": {
+            "sma_rsi": {
+                "label": "SMA/RSI", "state_file": cfg["live"]["state_file"],
+                "snapshot_file": "dashboard_snapshot.json",
+                "description": f"{cfg['strategy']['sma_short']}/{cfg['strategy']['sma_long']} SMA crossover, RSI filter",
+            },
+            "ifvg": {
+                "label": "IFVG", "state_file": cfg["ifvg"]["state_file"],
+                "snapshot_file": cfg["ifvg"]["snapshot_file"],
+                "description": f"Inverse Fair Value Gap retest, {cfg['timeframe']} candles",
+            },
+            "crt": {
+                "label": "CRT", "state_file": cfg["crt"]["state_file"],
+                "snapshot_file": cfg["crt"]["snapshot_file"],
+                "description": f"Candle Range Theory, {cfg['timeframe']} range / {cfg['crt']['entry_timeframe']} entry",
+            },
+        },
     }
 
 

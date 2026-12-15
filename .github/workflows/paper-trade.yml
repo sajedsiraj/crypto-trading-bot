@@ -46,4 +46,13 @@ jobs:
             [ -f "$f" ] && git add "$f"
           done
           git diff --quiet --cached || git commit -m "Update paper-trading state [bot]"
+          # The IFVG and CRT bots also commit to main on their own schedules,
+          # so a push here can race theirs -- retry with a rebase instead of
+          # failing outright.
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            git fetch origin main
+            git rebase origin/main
+            sleep $((RANDOM % 8 + 2))
+          done
           git push

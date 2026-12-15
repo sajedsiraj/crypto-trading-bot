@@ -1,0 +1,56 @@
+name: CRT Trading Bot
+
+on:
+  schedule:
+    # Every 15 minutes, offset 6 minutes after the SMA/RSI bot's schedule
+    # (and 3 after IFVG's) so their git pushes to main rarely collide.
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch: {}    # lets you trigger a run manually from the Actions tab
+
+permissions:
+  contents: write   # needed to commit the updated crt_state.json back
+
+concurrency:
+  group: crt-trade
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - run: pip install -r requirements.txt
+
+      - name: Run one CRT paper-trading check
+        run: python main.py crt --iterations 1
+        env:
+          # Optional. If unset, News/Skeptic automatically fall back to
+          # rule-based logic -- the bot still runs fine either way.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Export config.json for the dashboard
+        run: python -m bot.export_config
+
+      - name: Commit updated portfolio state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in crt_state.json crt_dashboard_snapshot.json llm_usage.json config.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          git diff --quiet --cached || git commit -m "Update CRT paper-trading state [bot]"
+          # The SMA/RSI and IFVG bots also commit to main on their own
+          # schedules, so a push here can race theirs -- retry with a
+          # rebase instead of failing outright.
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            git fetch origin main
+            git rebase origin/main
+            sleep $((RANDOM % 8 + 2))
+          done
+          git push

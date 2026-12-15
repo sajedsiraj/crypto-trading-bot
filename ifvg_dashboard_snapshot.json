@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-15T05:45:29.311915Z",
+  "market": {
+    "exchange": "kraken",
+    "symbol": "BTC/USD",
+    "timeframe": "15m",
+    "price": 44361.0,
+    "closed_candle_at": "2026-12-15 05:30:00",
+    "indicators": {
+      "sma_short": null,
+      "sma_long": null,
+      "rsi": null
+    }
+  },
+  "portfolio": {
+    "cash": 10000,
+    "position_qty": 0.0,
+    "equity": 10000.0,
+    "positions": {}
+  },
+  "indicators": {
+    "sma_short": null,
+    "sma_long": null,
+    "rsi": null
+  },
+  "decision": {
+    "signal": "hold",
+    "action": "hold",
+    "reason": "No invalidated FVG retest on the last closed candle."
+  },
+  "council": {
+    "evaluated": false,
+    "approved": null,
+    "transcript": []
+  },
+  "markets": {
+    "BTC/USD": {
+      "exchange": "kraken",
+      "symbol": "BTC/USD",
+      "timeframe": "15m",
+      "price": 44361.0,
+      "closed_candle_at": "2026-12-15 05:30:00",
+      "indicators": {
+        "sma_short": null,
+        "sma_long": null,
+        "rsi": null
+      }
+    },
+    "ETH/USD": {
+      "exchange": "kraken",
+      "symbol": "ETH/USD",
+      "timeframe": "15m",
+      "price": 1371.34,
+      "closed_candle_at": "2026-12-15 05:30:00",
+      "indicators": {
+        "sma_short": null,
+        "sma_long": null,
+        "rsi": null
+      }
+    },
+    "NEAR/USD": {
+      "exchange": "kraken",
+      "symbol": "NEAR/USD",
+      "timeframe": "15m",
+      "price": 2.2928,
+      "closed_candle_at": "2026-12-15 05:30:00",
+      "indicators": {
+        "sma_short": null,
+        "sma_long": null,
+        "rsi": null
+      }
+    },
+    "TAO/USD": {
+      "exchange": "kraken",
+      "symbol": "TAO/USD",
+      "timeframe": "15m",
+      "price": 144.3392,
+      "closed_candle_at": "2026-12-15 05:30:00",
+      "indicators": {
+        "sma_short": null,
+        "sma_long": null,
+        "rsi": null
+      }
+    }
+  },
+  "decisions": {
+    "BTC/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "No invalidated FVG retest on the last closed candle."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    },
+    "ETH/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "No invalidated FVG retest on the last closed candle."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    },
+    "NEAR/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "No invalidated FVG retest on the last closed candle."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    },
+    "TAO/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "No invalidated FVG retest on the last closed candle."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    }
+  },
+  "equity_history": [
+    {
+      "at": "2026-12-15T05:45:29.311915Z",
+      "equity": 10000.0
+    }
+  ]
+}
