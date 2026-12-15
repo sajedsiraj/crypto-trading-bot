@@ -148,16 +148,18 @@ def run_council(
     target_price: float,
     cfg: dict,
     daily_drawdown_pct: float,
+    symbol: str = None,
 ) -> tuple[bool, list[BotMessage]]:
     """Run every bot's check for a candidate trade, return (approved, transcript)."""
     c = cfg["council"]
     r = cfg["risk"]
     transcript: list[BotMessage] = []
+    symbol = symbol or cfg["symbol"]
 
     scout_msg = scout_check(df, c["volume_spike_multiple"])
     transcript.append(scout_msg)
 
-    news_msg, news_flagged = news_check(c["news_lookback_hours"], cfg["symbol"], cfg)
+    news_msg, news_flagged = news_check(c["news_lookback_hours"], symbol, cfg)
     transcript.append(news_msg)
 
     sentiment_msg = sentiment_check(c["fear_greed_extreme_low"], c["fear_greed_extreme_high"])

@@ -1,7 +1,12 @@
 # Crypto paper-trading bot configuration
 
 exchange: kraken         # any ccxt-supported exchange id (public market data only)
-symbol: BTC/USD
+symbol: BTC/USD          # primary pair -- used by backtests and as the "main" pair in dashboards
+symbols:                 # pairs the live bot actually trades, sharing one cash pool
+  - BTC/USD
+  - ETH/USD
+  - NEAR/USD
+  - TAO/USD
 timeframe: 1h            # candle size: 1m, 5m, 15m, 1h, 4h, 1d, ...
 
 strategy:
@@ -13,7 +18,9 @@ strategy:
 
 risk:
   initial_balance_usd: 10000
-  position_size_pct: 0.95   # fraction of available cash to spend per buy
+  position_size_pct: 0.23   # fraction of *available* cash to spend per buy -- with 4 symbols
+                             # sharing one cash pool, this lets roughly 3-4 be open at once
+                             # instead of the first signal eating the whole balance
   stop_loss_pct: 0.03       # sell if price falls this much below entry
   taker_fee_pct: 0.001      # simulated exchange fee per trade (0.1%)
   min_risk_reward: 1.2      # Skeptic blocks a buy if reward/risk is below this

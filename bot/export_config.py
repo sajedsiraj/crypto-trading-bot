@@ -10,6 +10,7 @@ def flatten(cfg: dict) -> dict:
     return {
         "exchange": cfg["exchange"],
         "symbol": cfg["symbol"],
+        "symbols": cfg.get("symbols") or [cfg["symbol"]],
         "timeframe": cfg["timeframe"],
         "sma_short": cfg["strategy"]["sma_short"],
         "sma_long": cfg["strategy"]["sma_long"],

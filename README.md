@@ -5,6 +5,9 @@ A **paper-trading only** crypto bot. It reads real public market data (via
 simulates trades locally. **It never places a real order and never needs
 API keys.**
 
+Trades four pairs (BTC/USD, ETH/USD, NEAR/USD, TAO/USD) out of one shared
+paper cash pool, so a signal on one coin doesn't block the others.
+
 Strategy: SMA crossover (4-period fast SMA crosses the 10-period slow SMA)
 filtered by RSI, so it won't buy into an already-overbought move or
 panic-sell an already oversold dip. Includes a stop-loss and simple position

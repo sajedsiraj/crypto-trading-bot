@@ -38,7 +38,7 @@ def run_backtest(cfg: dict) -> dict:
         equity_curve.append(portfolio.equity(price))
 
     final_price = df.iloc[-1]["close"]
-    if portfolio.in_position:
+    if portfolio.in_position():
         portfolio.sell(df.iloc[-1]["timestamp"], final_price, reason="end_of_backtest")
 
     initial_balance = r["initial_balance_usd"]
