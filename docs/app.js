@@ -1,4 +1,4 @@
-import { finite, utcDay, timestamp, accountMetrics, tradeMetrics, runnerHealth, equityHistory, csvCell } from './core.mjs?v=2.3';
+import { finite, utcDay, timestamp, accountMetrics, tradeMetrics, runnerHealth, equityHistory, csvCell } from './core.mjs?v=2.4';
 
 const REPO = 'sajedsiraj/crypto-trading-bot';
 const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;

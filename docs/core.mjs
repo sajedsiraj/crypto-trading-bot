@@ -101,7 +101,7 @@ export function runnerHealth(runs, now = Date.now(), available = true) {
   const at = timestamp(last.run_started_at || last.created_at);
   if (last.status !== 'completed') return { kind: 'blue', label: 'Check in progress', detail: 'Balances update when the check finishes.' };
   if (last.conclusion !== 'success') return { kind: 'red', label: 'Check incomplete', detail: `The latest run ${last.conclusion === 'failure' ? 'failed' : 'didn’t finish'}. See the run log below.` };
-  if (at === null || now - at > 2.5 * 3600000) return { kind: 'amber', label: 'Check overdue', detail: 'No confirmed check in the last 2½ hours. Prices update separately.' };
+  if (at === null || now - at > 90 * 60000) return { kind: 'amber', label: 'Check overdue', detail: 'No confirmed check in the last 90 minutes. Prices update separately.' };
   return { kind: 'green', label: 'Bot online', detail: 'The last check finished successfully.' };
 }
 

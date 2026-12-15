@@ -13,8 +13,23 @@ output's `market`/`indicators`/`decision`/`council` always describe the
 """
 import json
 import math
+import re
 from datetime import datetime, timezone
 from pathlib import Path
+
+
+def _candle_seconds(timeframe: str) -> int:
+    """Parse a ccxt-style timeframe ('15m', '1h', '4h', '1d', ...) into seconds."""
+    m = re.match(r"^(\d+)([mhd])$", timeframe or "1h")
+    if not m:
+        return 3600
+    n, unit = int(m.group(1)), m.group(2)
+    return n * (60 if unit == "m" else 3600 if unit == "h" else 86400)
+
+
+def _bucket(at_iso: str, candle_seconds: int) -> int:
+    epoch = int(datetime.fromisoformat(at_iso.replace("Z", "+00:00")).timestamp())
+    return epoch - (epoch % candle_seconds)
 
 
 def _number(value):
@@ -52,14 +67,21 @@ def write_snapshot(path, *, portfolio, cfg, now=None,
         equity = portfolio.equity(prices or {})
 
     history = previous.get("equity_history", []) if isinstance(previous, dict) else []
-    # Keep one observed value per UTC hour, at its actual observation time.
-    # Rechecking a candle does not inflate the chart with duplicate points.
+    # Keep one observed value per candle period, at its actual observation
+    # time. Rechecking the same candle does not inflate the chart with
+    # duplicate points, but the bucket size tracks the configured timeframe
+    # instead of being hardcoded to an hour, so faster-than-hourly checks
+    # (e.g. 15m candles) still get proportionally finer history.
+    candle_seconds = _candle_seconds(cfg.get("timeframe"))
+    current_bucket = _bucket(at, candle_seconds)
     history = [row for row in history if isinstance(row, dict)
                and isinstance(row.get("at"), str)
-               and row["at"][:13] != at[:13]
+               and _bucket(row["at"], candle_seconds) != current_bucket
                and _number(row.get("equity")) is not None]
     history.append({"at": at, "equity": equity})
-    history = sorted(history, key=lambda row: row["at"])[-720:]
+    # Keep ~30 days of buckets regardless of bucket size.
+    max_points = max(720, int(30 * 86400 / candle_seconds))
+    history = sorted(history, key=lambda row: row["at"])[-max_points:]
 
     markets = {}
     decisions = {}

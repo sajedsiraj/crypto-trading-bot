@@ -12,8 +12,8 @@
       if (localStorage.getItem('trade-desk-theme') === 'crystal') document.documentElement.dataset.theme = 'crystal';
     } catch { /* Storage may be disabled. */ }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=2.3">
-  <script type="module" src="./app.js?v=2.3"></script>
+  <link rel="stylesheet" href="./styles.css?v=2.4">
+  <script type="module" src="./app.js?v=2.4"></script>
 </head>
 <body>
 <svg class="svg-defs" aria-hidden="true"><defs>
@@ -95,7 +95,7 @@
         <div class="activity-grid"><section class="panel"><div class="panel-heading"><div><h2>Bot status</h2><p>Last market check</p></div><span id="runner-health-pill" class="pill muted">Connecting</span></div><div id="runner-summary" class="runner-summary"></div><div class="schedule-row"><div><span>Schedule</span><strong>5 minutes past each hour</strong></div><div><span>Last scheduled run</span><strong id="schedule-status">Checking</strong></div></div><p class="quiet-note">Runs can start late. Refresh only reloads the dashboard.</p></section><section class="panel"><div class="panel-heading"><h2>Data connections</h2><span class="small-tag">5 min refresh</span></div><div id="source-health" class="source-health"></div></section></div>
         <section class="panel"><div class="panel-heading"><div><h2>Recent checks</h2><p>Last 10 runs on GitHub Actions</p></div><a href="https://github.com/sajedsiraj/crypto-trading-bot/actions/workflows/paper-trade.yml" class="text-link" target="_blank" rel="noopener">GitHub Actions <svg><use href="#i-external"/></svg></a></div><div id="run-list"></div></section>
       </div>
-      <footer class="app-footer"><span><span class="footer-mark"></span>Trade Desk <span class="version">/ 2.3</span></span><span>Paper account · All values in USD <span class="footer-separator">·</span> <span id="footer-clock"></span></span></footer>
+      <footer class="app-footer"><span><span class="footer-mark"></span>Trade Desk <span class="version">/ 2.4</span></span><span>Paper account · All values in USD <span class="footer-separator">·</span> <span id="footer-clock"></span></span></footer>
     </main>
   </div>
 </div>
