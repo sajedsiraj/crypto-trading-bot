@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b0e11">
-  <meta name="description" content="Paper trading dashboard for the Bitcoin trading bot.">
+  <meta name="description" content="Crypto and Forex paper trading, trade journal and strategy lab.">
   <title>Trade Desk · Overview</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%23c3f5b0'/%3E%3Cpath d='M12 31V19h7v12m5 0V12h7v19m5 0V23' fill='none' stroke='%23131b13' stroke-width='4'/%3E%3C/svg%3E">
   <script>
@@ -13,7 +13,8 @@
     } catch { /* Storage may be disabled. */ }
   </script>
   <link rel="stylesheet" href="./styles.css?v=2.5">
-  <script type="module" src="./app.js?v=2.5"></script>
+  <link rel="stylesheet" href="./forex.css?v=2.6">
+  
 </head>
 <body>
 <svg class="svg-defs" aria-hidden="true"><defs>
@@ -38,7 +39,7 @@
 <div class="app-shell">
   <aside class="sidebar">
     <a class="brand" href="#overview" aria-label="Trade Desk overview"><span class="brand-mark"><i></i><i></i><i></i></span><span>trade<span class="brand-light">desk</span><b>·</b></span></a>
-    <div class="workspace-label">PERSONAL WORKSPACE</div>
+    <div class="workspace-label">PAPER TRADING</div>
     <nav class="nav" aria-label="Main navigation">
       <a href="#overview" data-route="overview" class="nav-link active" aria-current="page"><svg><use href="#i-overview"/></svg><span>Overview</span><span class="nav-key">01</span></a>
       <a href="#performance" data-route="performance" class="nav-link"><svg><use href="#i-performance"/></svg><span>Performance</span><span class="nav-key">02</span></a>
@@ -47,19 +48,19 @@
       <a href="#strategy" data-route="strategy" class="nav-link"><svg><use href="#i-strategy"/></svg><span>Strategy</span><span class="nav-key">04</span></a>
       <a href="#activity" data-route="activity" class="nav-link"><svg><use href="#i-activity"/></svg><span>Activity</span><span id="nav-health-dot" class="status-dot muted"></span></a>
     </nav>
-    <div class="sidebar-bottom">
-      <div class="system-widget"><span class="eyebrow">BOT STATUS</span><div><span id="side-dot" class="status-dot muted"></span><strong id="side-status">Connecting</strong></div><small id="side-last-check">Checking status…</small><a href="#activity">View activity <span>↗</span></a></div>
+    <nav class="nav fxonly" aria-label="Forex"><a href="#forex" class="nav-link" title="Overview" aria-label="Overview" data-route="forex"><svg><use href="#i-overview"/></svg><span>Overview</span><span class="nav-key">01</span></a><a href="#journal" class="nav-link" title="Journal" aria-label="Journal" data-route="journal"><svg><use href="#i-trades"/></svg><span>Journal</span><span class="nav-key">02</span></a><a href="#returns" class="nav-link" title="Calendar" aria-label="Calendar" data-route="returns"><svg><use href="#i-performance"/></svg><span>Calendar</span><span class="nav-key">03</span></a><a href="#planner" class="nav-link" title="Planner" aria-label="Planner" data-route="planner"><svg><use href="#i-strategy"/></svg><span>Planner</span><span class="nav-key">04</span></a><a href="#playbook" class="nav-link" title="Strategy" aria-label="Strategy" data-route="playbook"><svg><use href="#i-code"/></svg><span>Strategy</span><span class="nav-key">05</span></a></nav><div class="sidebar-bottom"><div class="system-widget fxonly"><span class="eyebrow">LONDON SESSION</span><div><span class="status-dot"></span><strong id="fxclock"></strong></div><small>Entry window · 08–11 London</small><a href="#playbook">Strategy rules ↗</a></div>
+      <div class="system-widget"><span class="eyebrow">CRYPTO BOT</span><div><span id="side-dot" class="status-dot muted"></span><strong id="side-status">Connecting</strong></div><small id="side-last-check">Checking status…</small><a href="#activity">View activity <span>↗</span></a></div>
       <a class="source-link" href="https://github.com/sajedsiraj/crypto-trading-bot" target="_blank" rel="noopener"><svg><use href="#i-code"/></svg>Source code<svg class="tiny"><use href="#i-external"/></svg></a>
       <div class="profile"><span class="avatar">SS</span><div><strong>Sajed’s desk</strong><small>Personal account</small></div><span class="profile-dot"></span></div>
     </div>
   </aside>
   <div class="main-shell">
-    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">Overview</strong></div><div class="topbar-right"><span id="header-date" class="header-date"></span><button id="crystal-toggle" type="button" aria-label="Crystal view" aria-pressed="false" title="Crystal view">
+    <header class="topbar"><div class="marketswap"><a href="#overview">Crypto</a><a href="#forex">Forex</a></div><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">Overview</strong></div><div class="topbar-right"><span id="header-date" class="header-date"></span><button id="crystal-toggle" type="button" aria-label="Crystal view" aria-pressed="false" title="Crystal view">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9 7 4h10l4 5-9 11Z M3 9h18 M8 9l4-5 4 5-4 11Z"/></svg>
       Crystal<span class="switch-track" aria-hidden="true"></span>
     </button><span class="paper-badge"><span></span>Paper account</span></div></header>
     <main id="main" tabindex="-1">
-      <div class="page-heading"><div><p class="eyebrow" id="page-kicker">PAPER TRADING</p><h1 id="page-title">Portfolio overview</h1><p id="page-description">Prices refresh every 5 minutes. Bot checks are scheduled every 15 minutes.</p></div><div class="heading-actions"><span class="sync-label" id="sync-label" aria-live="polite">Loading…</span><button class="button button-secondary" id="refresh" aria-label="Refresh data"><svg><use href="#i-refresh"/></svg><span>Refresh</span></button></div></div>
+      <div class="page-heading"><div><p class="eyebrow" id="page-kicker">PAPER TRADING</p><h1 id="page-title">Portfolio overview</h1><p id="page-description">Prices refresh every 5 minutes. Bot checks are scheduled every 15 minutes.</p></div><div class="fxonly fbuttons"><button class="button button-secondary" id="fxmode">My journal</button><button class="button fxcta" id="fxadd">＋ Log trade</button></div><div class="heading-actions"><span class="sync-label" id="sync-label" aria-live="polite">Loading…</span><button class="button button-secondary" id="refresh" aria-label="Refresh data"><svg><use href="#i-refresh"/></svg><span>Refresh</span></button></div></div>
       <div class="notice" id="notice" role="status" hidden></div>
       <div class="view" id="view-overview">
         <div class="account-strip"><div><span class="status-dot muted" id="account-dot"></span><span id="account-status">Loading portfolio…</span></div><a href="#activity" id="check-age">View activity <span>↗</span></a></div>
@@ -104,11 +105,12 @@
         <div class="activity-grid"><section class="panel"><div class="panel-heading"><div><h2>Bot status</h2><p>Last market check</p></div><span id="runner-health-pill" class="pill muted">Connecting</span></div><div id="runner-summary" class="runner-summary"></div><div class="schedule-row"><div><span>Schedule</span><strong>Every 15 minutes</strong></div><div><span>Last scheduled run</span><strong id="schedule-status">Checking</strong></div></div><p class="quiet-note">Runs can start late. Refresh only reloads the dashboard.</p></section><section class="panel"><div class="panel-heading"><h2>Data connections</h2><span class="small-tag">5 min refresh</span></div><div id="source-health" class="source-health"></div></section></div>
         <section class="panel"><div class="panel-heading"><div><h2>Recent checks</h2><p>Last 10 runs on GitHub Actions</p></div><a href="https://github.com/sajedsiraj/crypto-trading-bot/actions/workflows/paper-trade.yml" class="text-link" target="_blank" rel="noopener">GitHub Actions <svg><use href="#i-external"/></svg></a></div><div id="run-list"></div></section>
       </div>
-      <footer class="app-footer"><span><span class="footer-mark"></span>Trade Desk <span class="version">/ 2.5</span></span><span>Paper account · All values in USD <span class="footer-separator">·</span> <span id="footer-clock"></span></span></footer>
+      <section id="fxpage" class="fxonly"></section><footer class="app-footer"><span><span class="footer-mark"></span>Trade Desk <span class="version">/ 2.6</span></span><span><span id="fxcurrency">Paper account · USD</span> <span class="footer-separator">·</span> <span id="footer-clock"></span></span></footer>
     </main>
   </div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <noscript><div class="noscript">Enable JavaScript to load the trading dashboard.</div></noscript>
-</body>
+<dialog id="fxdialog"></dialog><input type="file" id="fxfile" accept=".json" hidden><script type="module" src="./app.js?v=2.6"></script></body>
 </html>
+
