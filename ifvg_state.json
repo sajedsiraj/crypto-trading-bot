@@ -1,5 +1,5 @@
 {
-  "cash": 6329.412949878461,
+  "cash": 8198.287258638215,
   "position_qty": 0.0,
   "entry_price": 0.0,
   "positions": {
@@ -8,8 +8,8 @@
       "entry_price": 1404.67
     },
     "NEAR/USD": {
-      "qty": 820.4662312238788,
-      "entry_price": 2.302
+      "qty": 0.0,
+      "entry_price": 0.0
     }
   },
   "trades": [
@@ -41,6 +41,14 @@
       "timestamp": "2026-12-16 06:00:00",
       "side": "buy",
       "price": 2.302,
+      "qty": 820.4662312238788,
+      "reason": "ifvg_retest",
+      "symbol": "NEAR/USD"
+    },
+    {
+      "timestamp": "2026-12-16 07:00:00",
+      "side": "sell",
+      "price": 2.2801,
       "qty": 820.4662312238788,
       "reason": "ifvg_retest",
       "symbol": "NEAR/USD"
