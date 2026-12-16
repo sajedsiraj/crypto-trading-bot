@@ -1,11 +1,11 @@
 {
-  "cash": 8198.287258638215,
+  "cash": 9942.7331977691,
   "position_qty": 0.0,
   "entry_price": 0.0,
   "positions": {
     "ETH/USD": {
-      "qty": 1.2595335559241672,
-      "entry_price": 1404.67
+      "qty": 0.0,
+      "entry_price": 0.0
     },
     "NEAR/USD": {
       "qty": 0.0,
@@ -52,6 +52,14 @@
       "qty": 820.4662312238788,
       "reason": "ifvg_retest",
       "symbol": "NEAR/USD"
+    },
+    {
+      "timestamp": "2026-12-16 08:00:00",
+      "side": "sell",
+      "price": 1386.38,
+      "qty": 1.2595335559241672,
+      "reason": "ifvg_retest",
+      "symbol": "ETH/USD"
     }
   ],
   "day_date": "2026-12-16",
