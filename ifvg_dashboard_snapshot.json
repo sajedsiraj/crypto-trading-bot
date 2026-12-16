@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T22:16:40.962739Z",
+  "updated_at": "2026-12-16T23:16:26.018413Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44031.6,
-    "closed_candle_at": "2026-12-16 22:00:00",
+    "price": 43872.7,
+    "closed_candle_at": "2026-12-16 23:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,17 +16,17 @@
   "portfolio": {
     "cash": 5895.0465129572995,
     "position_qty": 0.0,
-    "equity": 9997.296084906548,
+    "equity": 10004.87390112034,
     "positions": {
       "NEAR/USD": {
         "qty": 791.2455880152855,
         "entry_price": 2.2232,
-        "value": 1767.8008927437509
+        "value": 1765.3480314209037
       },
       "TAO/USD": {
         "qty": 15.602236019036537,
         "entry_price": 146.424,
-        "value": 2334.448679205498
+        "value": 2344.4793567421366
       }
     }
   },
@@ -50,8 +50,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44031.6,
-      "closed_candle_at": "2026-12-16 22:00:00",
+      "price": 43872.7,
+      "closed_candle_at": "2026-12-16 23:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -62,8 +62,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1351.37,
-      "closed_candle_at": "2026-12-16 22:00:00",
+      "price": 1353.32,
+      "closed_candle_at": "2026-12-16 23:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -74,8 +74,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2342,
-      "closed_candle_at": "2026-12-16 22:00:00",
+      "price": 2.2311,
+      "closed_candle_at": "2026-12-16 23:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -86,8 +86,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 149.6227,
-      "closed_candle_at": "2026-12-16 22:00:00",
+      "price": 150.2656,
+      "closed_candle_at": "2026-12-16 23:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -325,6 +325,10 @@
     {
       "at": "2026-12-16T22:16:40.962739Z",
       "equity": 9997.296084906548
+    },
+    {
+      "at": "2026-12-16T23:16:26.018413Z",
+      "equity": 10004.87390112034
     }
   ]
 }
