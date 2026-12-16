@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T14:16:24.400143Z",
+  "updated_at": "2026-12-16T15:16:30.347591Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 43665.1,
-    "closed_candle_at": "2026-12-16 14:10:00",
+    "price": 43173.1,
+    "closed_candle_at": "2026-12-16 15:10:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,16 +14,10 @@
     }
   },
   "portfolio": {
-    "cash": 5929.0,
+    "cash": 8109.085715344524,
     "position_qty": 0.04037740801007821,
-    "equity": 9935.22973362991,
-    "positions": {
-      "ETH/USD": {
-        "qty": 1.6426927091525227,
-        "entry_price": 1398.74,
-        "value": 2243.1461751290444
-      }
-    }
+    "equity": 9852.303589104431,
+    "positions": {}
   },
   "indicators": {
     "sma_short": null,
@@ -31,22 +25,43 @@
     "rsi": null
   },
   "decision": {
-    "signal": "hold",
-    "action": "hold",
-    "reason": "No swept-and-reclaimed range on the last closed candle."
+    "signal": "buy",
+    "action": "already_positioned",
+    "reason": "The bot buys only when there\u2019s no open position."
   },
   "council": {
-    "evaluated": false,
-    "approved": null,
-    "transcript": []
+    "evaluated": true,
+    "approved": true,
+    "transcript": [
+      {
+        "bot": "Scout",
+        "text": "Volume 1.0x average \u2014 nothing unusual."
+      },
+      {
+        "bot": "News",
+        "text": "[rule-based] No risk headlines in the last 6h."
+      },
+      {
+        "bot": "Sentiment",
+        "text": "Fear & Greed = 6 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+      },
+      {
+        "bot": "Skeptic",
+        "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+      },
+      {
+        "bot": "Chief",
+        "text": "Order approved."
+      }
+    ]
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 43665.1,
-      "closed_candle_at": "2026-12-16 14:10:00",
+      "price": 43173.1,
+      "closed_candle_at": "2026-12-16 15:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -57,8 +72,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1365.53,
-      "closed_candle_at": "2026-12-16 14:10:00",
+      "price": 1328.47,
+      "closed_candle_at": "2026-12-16 15:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -69,8 +84,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.1924,
-      "closed_candle_at": "2026-12-16 14:10:00",
+      "price": 2.1737,
+      "closed_candle_at": "2026-12-16 15:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -81,8 +96,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 148.9172,
-      "closed_candle_at": "2026-12-16 14:10:00",
+      "price": 148.1321,
+      "closed_candle_at": "2026-12-16 15:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -93,21 +108,42 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "No swept-and-reclaimed range on the last closed candle."
+        "signal": "buy",
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 1.0x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 6 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
       }
     },
     "ETH/USD": {
       "decision": {
         "signal": "hold",
-        "action": "hold",
-        "reason": "No swept-and-reclaimed range on the last closed candle."
+        "action": "stop_loss",
+        "reason": "The price hit the stop loss. No swept-and-reclaimed range on the last closed candle."
       },
       "council": {
         "evaluated": false,
@@ -280,6 +316,10 @@
     {
       "at": "2026-12-16T14:16:24.400143Z",
       "equity": 9935.22973362991
+    },
+    {
+      "at": "2026-12-16T15:16:30.347591Z",
+      "equity": 9852.303589104431
     }
   ]
 }

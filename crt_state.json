@@ -1,11 +1,11 @@
 {
-  "cash": 5929.0,
+  "cash": 8109.085715344524,
   "position_qty": 0.04037740801007821,
   "entry_price": 43817.3,
   "positions": {
     "ETH/USD": {
-      "qty": 1.6426927091525227,
-      "entry_price": 1398.74
+      "qty": 0.0,
+      "entry_price": 0.0
     }
   },
   "trades": [
@@ -24,6 +24,14 @@
       "qty": 0.04037740801007821,
       "reason": "crt_reclaim",
       "symbol": "BTC/USD"
+    },
+    {
+      "timestamp": "2026-12-16 15:15:00",
+      "side": "sell",
+      "price": 1328.47,
+      "qty": 1.6426927091525227,
+      "reason": "stop_loss",
+      "symbol": "ETH/USD"
     }
   ],
   "day_date": "2026-12-16",
