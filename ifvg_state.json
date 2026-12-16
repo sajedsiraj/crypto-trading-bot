@@ -4,7 +4,15 @@
   "entry_price": 0.0,
   "positions": {},
   "trades": [],
-  "day_date": "2026-12-15",
+  "day_date": "2026-12-16",
   "day_start_equity": 10000.0,
-  "daily_history": []
+  "daily_history": [
+    {
+      "date": "2026-12-15",
+      "start_equity": 10000.0,
+      "end_equity": 10000.0,
+      "pnl": 0.0,
+      "pnl_pct": 0.0
+    }
+  ]
 }
