@@ -1,7 +1,7 @@
 {
-  "cash": 7700.0,
-  "position_qty": 0.0,
-  "entry_price": 0.0,
+  "cash": 5929.0,
+  "position_qty": 0.04037740801007821,
+  "entry_price": 43817.3,
   "positions": {
     "ETH/USD": {
       "qty": 1.6426927091525227,
@@ -16,6 +16,14 @@
       "qty": 1.6426927091525227,
       "reason": "crt_reclaim",
       "symbol": "ETH/USD"
+    },
+    {
+      "timestamp": "2026-12-16 13:30:00",
+      "side": "buy",
+      "price": 43817.3,
+      "qty": 0.04037740801007821,
+      "reason": "crt_reclaim",
+      "symbol": "BTC/USD"
     }
   ],
   "day_date": "2026-12-16",
