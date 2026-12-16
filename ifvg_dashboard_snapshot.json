@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T11:16:08.779179Z",
+  "updated_at": "2026-12-16T12:16:24.920951Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 43763.5,
-    "closed_candle_at": "2026-12-16 11:00:00",
+    "price": 43970.1,
+    "closed_candle_at": "2026-12-16 12:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -25,22 +25,43 @@
     "rsi": null
   },
   "decision": {
-    "signal": "hold",
-    "action": "hold",
-    "reason": "No invalidated FVG retest on the last closed candle."
+    "signal": "buy",
+    "action": "blocked",
+    "reason": "The trade review blocked this buy. See Strategy for details."
   },
   "council": {
-    "evaluated": false,
-    "approved": null,
-    "transcript": []
+    "evaluated": true,
+    "approved": false,
+    "transcript": [
+      {
+        "bot": "Scout",
+        "text": "Volume 0.4x average \u2014 nothing unusual."
+      },
+      {
+        "bot": "News",
+        "text": "[rule-based] No risk headlines in the last 6h."
+      },
+      {
+        "bot": "Sentiment",
+        "text": "Fear & Greed = 6 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+      },
+      {
+        "bot": "Skeptic",
+        "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+      },
+      {
+        "bot": "Chief",
+        "text": "Order blocked."
+      }
+    ]
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 43763.5,
-      "closed_candle_at": "2026-12-16 11:00:00",
+      "price": 43970.1,
+      "closed_candle_at": "2026-12-16 12:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +72,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1370.74,
-      "closed_candle_at": "2026-12-16 11:00:00",
+      "price": 1369.82,
+      "closed_candle_at": "2026-12-16 12:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,8 +84,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2327,
-      "closed_candle_at": "2026-12-16 11:00:00",
+      "price": 2.2112,
+      "closed_candle_at": "2026-12-16 12:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -75,8 +96,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 151.9716,
-      "closed_candle_at": "2026-12-16 11:00:00",
+      "price": 150.2497,
+      "closed_candle_at": "2026-12-16 12:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -87,14 +108,35 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "No invalidated FVG retest on the last closed candle."
+        "signal": "buy",
+        "action": "blocked",
+        "reason": "The trade review blocked this buy. See Strategy for details."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": false,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.4x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 6 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order blocked."
+          }
+        ]
       }
     },
     "ETH/USD": {
@@ -123,14 +165,35 @@
     },
     "TAO/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "No invalidated FVG retest on the last closed candle."
+        "signal": "sell",
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.4x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 6 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Sell/exit signal \u2014 no veto needed."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
       }
     }
   },
@@ -261,6 +324,10 @@
     },
     {
       "at": "2026-12-16T11:16:08.779179Z",
+      "equity": 9942.7331977691
+    },
+    {
+      "at": "2026-12-16T12:16:24.920951Z",
       "equity": 9942.7331977691
     }
   ]
