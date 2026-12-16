@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T02:16:13.072858Z",
+  "updated_at": "2026-12-16T03:16:04.048879Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44548.4,
-    "closed_candle_at": "2026-12-16 02:00:00",
+    "price": 44771.8,
+    "closed_candle_at": "2026-12-16 03:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,9 +14,9 @@
     }
   },
   "portfolio": {
-    "cash": 10000,
-    "position_qty": 0.0,
-    "equity": 10000.0,
+    "cash": 7700.0,
+    "position_qty": 0.05134353038445638,
+    "equity": 9998.742273666805,
     "positions": {}
   },
   "indicators": {
@@ -25,22 +25,43 @@
     "rsi": null
   },
   "decision": {
-    "signal": "hold",
-    "action": "hold",
-    "reason": "No invalidated FVG retest on the last closed candle."
+    "signal": "buy",
+    "action": "bought",
+    "reason": "A bullish IFVG retest held at $44,387.40-$44,704.60."
   },
   "council": {
-    "evaluated": false,
-    "approved": null,
-    "transcript": []
+    "evaluated": true,
+    "approved": true,
+    "transcript": [
+      {
+        "bot": "Scout",
+        "text": "Volume 0.3x average \u2014 nothing unusual."
+      },
+      {
+        "bot": "News",
+        "text": "[rule-based] No risk headlines in the last 6h."
+      },
+      {
+        "bot": "Sentiment",
+        "text": "Fear & Greed = 6 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+      },
+      {
+        "bot": "Skeptic",
+        "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+      },
+      {
+        "bot": "Chief",
+        "text": "Order approved."
+      }
+    ]
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44548.4,
-      "closed_candle_at": "2026-12-16 02:00:00",
+      "price": 44771.8,
+      "closed_candle_at": "2026-12-16 03:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +72,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1385.22,
-      "closed_candle_at": "2026-12-16 02:00:00",
+      "price": 1399.69,
+      "closed_candle_at": "2026-12-16 03:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,8 +84,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3531,
-      "closed_candle_at": "2026-12-16 02:00:00",
+      "price": 2.3649,
+      "closed_candle_at": "2026-12-16 03:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -75,8 +96,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 145.4745,
-      "closed_candle_at": "2026-12-16 02:00:00",
+      "price": 150.0744,
+      "closed_candle_at": "2026-12-16 03:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -87,14 +108,35 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "No invalidated FVG retest on the last closed candle."
+        "signal": "buy",
+        "action": "bought",
+        "reason": "A bullish IFVG retest held at $44,387.40-$44,704.60."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.3x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 6 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
       }
     },
     "ETH/USD": {
@@ -226,6 +268,10 @@
     {
       "at": "2026-12-16T02:16:13.072858Z",
       "equity": 10000.0
+    },
+    {
+      "at": "2026-12-16T03:16:04.048879Z",
+      "equity": 9998.742273666805
     }
   ]
 }
