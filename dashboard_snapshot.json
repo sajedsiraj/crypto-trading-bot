@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T21:22:47.472010Z",
+  "updated_at": "2026-12-16T22:16:23.200412Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 43789.8,
-    "closed_candle_at": "2026-12-16 21:00:00",
+    "price": 44049.0,
+    "closed_candle_at": "2026-12-16 22:00:00",
     "indicators": {
-      "sma_short": 43764.450000000004,
-      "sma_long": 43657.06,
-      "rsi": 72.79769809650273
+      "sma_short": 43955.075,
+      "sma_long": 43833.53,
+      "rsi": 87.69327204345981
     }
   },
   "portfolio": {
@@ -20,9 +20,9 @@
     "positions": {}
   },
   "indicators": {
-    "sma_short": 43764.450000000004,
-    "sma_long": 43657.06,
-    "rsi": 72.79769809650273
+    "sma_short": 43955.075,
+    "sma_long": 43833.53,
+    "rsi": 87.69327204345981
   },
   "decision": {
     "signal": "hold",
@@ -39,48 +39,48 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 43789.8,
-      "closed_candle_at": "2026-12-16 21:00:00",
+      "price": 44049.0,
+      "closed_candle_at": "2026-12-16 22:00:00",
       "indicators": {
-        "sma_short": 43764.450000000004,
-        "sma_long": 43657.06,
-        "rsi": 72.79769809650273
+        "sma_short": 43955.075,
+        "sma_long": 43833.53,
+        "rsi": 87.69327204345981
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1347.54,
-      "closed_candle_at": "2026-12-16 21:00:00",
+      "price": 1351.62,
+      "closed_candle_at": "2026-12-16 22:00:00",
       "indicators": {
-        "sma_short": 1350.7725,
-        "sma_long": 1348.004,
-        "rsi": 77.79843808107148
+        "sma_short": 1349.9425,
+        "sma_long": 1350.493,
+        "rsi": 80.23551142923186
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2167,
-      "closed_candle_at": "2026-12-16 21:00:00",
+      "price": 2.2342,
+      "closed_candle_at": "2026-12-16 22:00:00",
       "indicators": {
-        "sma_short": 2.2131,
-        "sma_long": 2.1952100000000003,
-        "rsi": 74.7587230883447
+        "sma_short": 2.223725,
+        "sma_long": 2.21532,
+        "rsi": 79.88295537673758
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 148.9343,
-      "closed_candle_at": "2026-12-16 21:00:00",
+      "price": 149.6227,
+      "closed_candle_at": "2026-12-16 22:00:00",
       "indicators": {
-        "sma_short": 149.757225,
-        "sma_long": 150.10745,
-        "rsi": 60.953624841338545
+        "sma_short": 148.66435,
+        "sma_long": 149.53679,
+        "rsi": 60.91332256418994
       }
     }
   },
@@ -123,35 +123,14 @@
     },
     "TAO/USD": {
       "decision": {
-        "signal": "sell",
-        "action": "no_position",
-        "reason": "The bot received a sell signal with nothing to sell."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
       },
       "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 1.0x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 6 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Sell/exit signal \u2014 no veto needed."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     }
   },
@@ -342,6 +321,10 @@
     },
     {
       "at": "2026-12-16T21:22:47.472010Z",
+      "equity": 10060.075925859865
+    },
+    {
+      "at": "2026-12-16T22:16:23.200412Z",
       "equity": 10060.075925859865
     }
   ]
