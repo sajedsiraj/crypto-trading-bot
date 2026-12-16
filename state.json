@@ -18,8 +18,8 @@
       "symbol": "TAO/USD"
     }
   ],
-  "day_date": "2026-12-15",
-  "day_start_equity": 10000.0,
+  "day_date": "2026-12-16",
+  "day_start_equity": 9954.776280389482,
   "daily_history": [
     {
       "date": "2026-12-14",
@@ -27,6 +27,13 @@
       "end_equity": 10000.0,
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "start_equity": 10000.0,
+      "end_equity": 9954.776280389482,
+      "pnl": -45.223719610517946,
+      "pnl_pct": -0.45223719610517943
     }
   ]
 }
