@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T22:16:40.716831Z",
+  "updated_at": "2026-12-16T23:16:32.349814Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44031.6,
-    "closed_candle_at": "2026-12-16 22:10:00",
+    "price": 43872.7,
+    "closed_candle_at": "2026-12-16 23:10:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,12 +16,12 @@
   "portfolio": {
     "cash": 7603.865365315984,
     "position_qty": 0.0,
-    "equity": 9875.012809192072,
+    "equity": 9877.382351458427,
     "positions": {
       "ETH/USD": {
         "qty": 1.680526430038913,
         "entry_price": 1350.18,
-        "value": 2271.1474438760893
+        "value": 2273.516986142444
       }
     }
   },
@@ -45,8 +45,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44031.6,
-      "closed_candle_at": "2026-12-16 22:10:00",
+      "price": 43872.7,
+      "closed_candle_at": "2026-12-16 23:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -57,8 +57,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1351.45,
-      "closed_candle_at": "2026-12-16 22:10:00",
+      "price": 1352.86,
+      "closed_candle_at": "2026-12-16 23:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -69,8 +69,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2342,
-      "closed_candle_at": "2026-12-16 22:10:00",
+      "price": 2.2311,
+      "closed_candle_at": "2026-12-16 23:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -81,8 +81,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 149.6227,
-      "closed_candle_at": "2026-12-16 22:10:00",
+      "price": 150.2656,
+      "closed_candle_at": "2026-12-16 23:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -129,14 +129,35 @@
     },
     "TAO/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "No swept-and-reclaimed range on the last closed candle."
+        "signal": "sell",
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.6x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 6 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Sell/exit signal \u2014 no veto needed."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
       }
     }
   },
@@ -316,6 +337,10 @@
     {
       "at": "2026-12-16T22:16:40.716831Z",
       "equity": 9875.012809192072
+    },
+    {
+      "at": "2026-12-16T23:16:32.349814Z",
+      "equity": 9877.382351458427
     }
   ]
 }
