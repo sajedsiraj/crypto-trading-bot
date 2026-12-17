@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T21:16:13.871330Z",
+  "updated_at": "2026-12-17T22:16:09.485737Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45988.9,
-    "closed_candle_at": "2026-12-17 21:00:00",
+    "price": 45811.0,
+    "closed_candle_at": "2026-12-17 22:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,12 +16,12 @@
   "portfolio": {
     "cash": 8353.318957323336,
     "position_qty": 0.0,
-    "equity": 10184.261247990707,
+    "equity": 10178.16865696299,
     "positions": {
       "NEAR/USD": {
         "qty": 791.2455880152855,
         "entry_price": 2.2232,
-        "value": 1830.9422906673708
+        "value": 1824.849699639653
       }
     }
   },
@@ -31,22 +31,43 @@
     "rsi": null
   },
   "decision": {
-    "signal": "hold",
-    "action": "hold",
-    "reason": "No invalidated FVG retest on the last closed candle."
+    "signal": "sell",
+    "action": "no_position",
+    "reason": "The bot received a sell signal with nothing to sell."
   },
   "council": {
-    "evaluated": false,
-    "approved": null,
-    "transcript": []
+    "evaluated": true,
+    "approved": true,
+    "transcript": [
+      {
+        "bot": "Scout",
+        "text": "Volume 0.5x average \u2014 nothing unusual."
+      },
+      {
+        "bot": "News",
+        "text": "[rule-based] Risk headline in last 6h: \"North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express\""
+      },
+      {
+        "bot": "Sentiment",
+        "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+      },
+      {
+        "bot": "Skeptic",
+        "text": "Sell/exit signal \u2014 no veto needed."
+      },
+      {
+        "bot": "Chief",
+        "text": "Order approved."
+      }
+    ]
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45988.9,
-      "closed_candle_at": "2026-12-17 21:00:00",
+      "price": 45811.0,
+      "closed_candle_at": "2026-12-17 22:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -57,8 +78,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1489.77,
-      "closed_candle_at": "2026-12-17 21:00:00",
+      "price": 1485.59,
+      "closed_candle_at": "2026-12-17 22:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -69,8 +90,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.314,
-      "closed_candle_at": "2026-12-17 21:00:00",
+      "price": 2.3063,
+      "closed_candle_at": "2026-12-17 22:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -81,8 +102,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 162.9433,
-      "closed_candle_at": "2026-12-17 21:00:00",
+      "price": 163.3935,
+      "closed_candle_at": "2026-12-17 22:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -93,14 +114,35 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "No invalidated FVG retest on the last closed candle."
+        "signal": "sell",
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.5x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] Risk headline in last 6h: \"North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express\""
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Sell/exit signal \u2014 no veto needed."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
       }
     },
     "ETH/USD": {
@@ -424,6 +466,10 @@
     {
       "at": "2026-12-17T21:16:13.871330Z",
       "equity": 10184.261247990707
+    },
+    {
+      "at": "2026-12-17T22:16:09.485737Z",
+      "equity": 10178.16865696299
     }
   ]
 }
