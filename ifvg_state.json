@@ -82,8 +82,8 @@
       "symbol": "NEAR/USD"
     }
   ],
-  "day_date": "2026-12-16",
-  "day_start_equity": 10000.0,
+  "day_date": "2026-12-17",
+  "day_start_equity": 10036.5209657569,
   "daily_history": [
     {
       "date": "2026-12-15",
@@ -91,6 +91,13 @@
       "end_equity": 10000.0,
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-16",
+      "start_equity": 10000.0,
+      "end_equity": 10036.5209657569,
+      "pnl": 36.520965756899386,
+      "pnl_pct": 0.3652096575689939
     }
   ]
 }
