@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T15:16:29.526576Z",
+  "updated_at": "2026-12-17T15:20:26.945959Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45709.9,
+    "price": 45377.8,
     "closed_candle_at": "2026-12-17 15:00:00",
     "indicators": {
       "sma_short": 45535.425,
@@ -16,12 +16,12 @@
   "portfolio": {
     "cash": 7746.258462912096,
     "position_qty": 0.0,
-    "equity": 10057.266800338828,
+    "equity": 10041.21881925678,
     "positions": {
       "NEAR/USD": {
         "qty": 990.6161161758898,
         "entry_price": 2.3334,
-        "value": 2311.0083374267333
+        "value": 2294.960356344684
       }
     }
   },
@@ -66,7 +66,7 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45709.9,
+      "price": 45377.8,
       "closed_candle_at": "2026-12-17 15:00:00",
       "indicators": {
         "sma_short": 45535.425,
@@ -78,7 +78,7 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1473.08,
+      "price": 1464.91,
       "closed_candle_at": "2026-12-17 15:00:00",
       "indicators": {
         "sma_short": 1458.4775,
@@ -90,7 +90,7 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3329,
+      "price": 2.3167,
       "closed_candle_at": "2026-12-17 15:00:00",
       "indicators": {
         "sma_short": 2.3156749999999997,
@@ -102,7 +102,7 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 160.8809,
+      "price": 160.2,
       "closed_candle_at": "2026-12-17 15:00:00",
       "indicators": {
         "sma_short": 160.271975,
@@ -160,8 +160,8 @@
     "NEAR/USD": {
       "decision": {
         "signal": "buy",
-        "action": "bought",
-        "reason": "The moving averages crossed up and RSI was below the buy threshold."
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
       },
       "council": {
         "evaluated": true,
@@ -486,8 +486,8 @@
       "equity": 10060.075925859865
     },
     {
-      "at": "2026-12-17T15:16:29.526576Z",
-      "equity": 10057.266800338828
+      "at": "2026-12-17T15:20:26.945959Z",
+      "equity": 10041.21881925678
     }
   ]
 }
