@@ -1,100 +1,148 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T14:16:22.090174Z",
+  "updated_at": "2026-12-17T15:16:29.526576Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45335.3,
-    "closed_candle_at": "2026-12-17 14:00:00",
+    "price": 45709.9,
+    "closed_candle_at": "2026-12-17 15:00:00",
     "indicators": {
-      "sma_short": 45460.899999999994,
-      "sma_long": 45569.92,
-      "rsi": 47.05115065685257
+      "sma_short": 45535.425,
+      "sma_long": 45508.64,
+      "rsi": 52.227508650518864
     }
   },
   "portfolio": {
-    "cash": 10060.075925859865,
+    "cash": 7746.258462912096,
     "position_qty": 0.0,
-    "equity": 10060.075925859865,
-    "positions": {}
+    "equity": 10057.266800338828,
+    "positions": {
+      "NEAR/USD": {
+        "qty": 990.6161161758898,
+        "entry_price": 2.3334,
+        "value": 2311.0083374267333
+      }
+    }
   },
   "indicators": {
-    "sma_short": 45460.899999999994,
-    "sma_long": 45569.92,
-    "rsi": 47.05115065685257
+    "sma_short": 45535.425,
+    "sma_long": 45508.64,
+    "rsi": 52.227508650518864
   },
   "decision": {
-    "signal": "hold",
-    "action": "hold",
-    "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+    "signal": "buy",
+    "action": "blocked",
+    "reason": "The trade review blocked this buy. See Strategy for details."
   },
   "council": {
-    "evaluated": false,
-    "approved": null,
-    "transcript": []
+    "evaluated": true,
+    "approved": false,
+    "transcript": [
+      {
+        "bot": "Scout",
+        "text": "Volume 2.2x average \u2014 flagged, watch for a real move."
+      },
+      {
+        "bot": "News",
+        "text": "[rule-based] No risk headlines in the last 6h."
+      },
+      {
+        "bot": "Sentiment",
+        "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+      },
+      {
+        "bot": "Skeptic",
+        "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+      },
+      {
+        "bot": "Chief",
+        "text": "Order blocked."
+      }
+    ]
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45335.3,
-      "closed_candle_at": "2026-12-17 14:00:00",
+      "price": 45709.9,
+      "closed_candle_at": "2026-12-17 15:00:00",
       "indicators": {
-        "sma_short": 45460.899999999994,
-        "sma_long": 45569.92,
-        "rsi": 47.05115065685257
+        "sma_short": 45535.425,
+        "sma_long": 45508.64,
+        "rsi": 52.227508650518864
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1445.7,
-      "closed_candle_at": "2026-12-17 14:00:00",
+      "price": 1473.08,
+      "closed_candle_at": "2026-12-17 15:00:00",
       "indicators": {
-        "sma_short": 1442.3275,
-        "sma_long": 1439.424,
-        "rsi": 78.59922178988344
+        "sma_short": 1458.4775,
+        "sma_long": 1448.3110000000001,
+        "rsi": 79.77690288713902
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2951,
-      "closed_candle_at": "2026-12-17 14:00:00",
+      "price": 2.3329,
+      "closed_candle_at": "2026-12-17 15:00:00",
       "indicators": {
-        "sma_short": 2.303275,
-        "sma_long": 2.31851,
-        "rsi": 37.756714060031356
+        "sma_short": 2.3156749999999997,
+        "sma_long": 2.31224,
+        "rsi": 53.54185832566711
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 159.5223,
-      "closed_candle_at": "2026-12-17 14:00:00",
+      "price": 160.8809,
+      "closed_candle_at": "2026-12-17 15:00:00",
       "indicators": {
-        "sma_short": 159.962,
-        "sma_long": 160.36705999999998,
-        "rsi": 40.94588434999933
+        "sma_short": 160.271975,
+        "sma_long": 160.20237,
+        "rsi": 47.44817650668306
       }
     }
   },
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+        "signal": "buy",
+        "action": "blocked",
+        "reason": "The trade review blocked this buy. See Strategy for details."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": false,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 2.2x average \u2014 flagged, watch for a real move."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order blocked."
+          }
+        ]
       }
     },
     "ETH/USD": {
@@ -111,26 +159,68 @@
     },
     "NEAR/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+        "signal": "buy",
+        "action": "bought",
+        "reason": "The moving averages crossed up and RSI was below the buy threshold."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 2.5x average \u2014 flagged, watch for a real move."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
       }
     },
     "TAO/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+        "signal": "buy",
+        "action": "blocked",
+        "reason": "The trade review blocked this buy. See Strategy for details."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": false,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.6x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order blocked."
+          }
+        ]
       }
     }
   },
@@ -394,6 +484,10 @@
     {
       "at": "2026-12-17T14:16:22.090174Z",
       "equity": 10060.075925859865
+    },
+    {
+      "at": "2026-12-17T15:16:29.526576Z",
+      "equity": 10057.266800338828
     }
   ]
 }
