@@ -50,8 +50,8 @@
       "symbol": "ETH/USD"
     }
   ],
-  "day_date": "2026-12-16",
-  "day_start_equity": 10000.0,
+  "day_date": "2026-12-17",
+  "day_start_equity": 9884.743057221998,
   "daily_history": [
     {
       "date": "2026-12-15",
@@ -59,6 +59,13 @@
       "end_equity": 10000.0,
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-16",
+      "start_equity": 10000.0,
+      "end_equity": 9884.743057221998,
+      "pnl": -115.25694277800176,
+      "pnl_pct": -1.1525694277800176
     }
   ]
 }
