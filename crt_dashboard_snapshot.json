@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T08:42:22.877948Z",
+  "updated_at": "2026-12-17T09:16:36.184873Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45168.0,
-    "closed_candle_at": "2026-12-17 08:35:00",
+    "price": 44866.7,
+    "closed_candle_at": "2026-12-17 09:10:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45168.0,
-      "closed_candle_at": "2026-12-17 08:35:00",
+      "price": 44866.7,
+      "closed_candle_at": "2026-12-17 09:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1409.09,
-      "closed_candle_at": "2026-12-17 08:35:00",
+      "price": 1402.99,
+      "closed_candle_at": "2026-12-17 09:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,8 +63,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3131,
-      "closed_candle_at": "2026-12-17 08:35:00",
+      "price": 2.3079,
+      "closed_candle_at": "2026-12-17 09:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -75,8 +75,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 158.2948,
-      "closed_candle_at": "2026-12-17 08:35:00",
+      "price": 157.8018,
+      "closed_candle_at": "2026-12-17 09:10:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -133,7 +133,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 2.4x average \u2014 flagged, watch for a real move."
+            "text": "Volume 0.8x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -374,6 +374,10 @@
     },
     {
       "at": "2026-12-17T08:42:22.877948Z",
+      "equity": 9956.734322305749
+    },
+    {
+      "at": "2026-12-17T09:16:36.184873Z",
       "equity": 9956.734322305749
     }
   ]
