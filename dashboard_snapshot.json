@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T01:54:19.722116Z",
+  "updated_at": "2026-12-17T02:16:29.449659Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44986.2,
-    "closed_candle_at": "2026-12-17 01:30:00",
+    "price": 44775.1,
+    "closed_candle_at": "2026-12-17 02:00:00",
     "indicators": {
-      "sma_short": 44662.55,
-      "sma_long": 44302.009999999995,
-      "rsi": 81.61052399823852
+      "sma_short": 44903.65,
+      "sma_long": 44495.94,
+      "rsi": 68.53015664571774
     }
   },
   "portfolio": {
@@ -20,9 +20,9 @@
     "positions": {}
   },
   "indicators": {
-    "sma_short": 44662.55,
-    "sma_long": 44302.009999999995,
-    "rsi": 81.61052399823852
+    "sma_short": 44903.65,
+    "sma_long": 44495.94,
+    "rsi": 68.53015664571774
   },
   "decision": {
     "signal": "hold",
@@ -39,48 +39,48 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44986.2,
-      "closed_candle_at": "2026-12-17 01:30:00",
+      "price": 44775.1,
+      "closed_candle_at": "2026-12-17 02:00:00",
       "indicators": {
-        "sma_short": 44662.55,
-        "sma_long": 44302.009999999995,
-        "rsi": 81.61052399823852
+        "sma_short": 44903.65,
+        "sma_long": 44495.94,
+        "rsi": 68.53015664571774
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1390.57,
-      "closed_candle_at": "2026-12-17 01:30:00",
+      "price": 1387.82,
+      "closed_candle_at": "2026-12-17 02:00:00",
       "indicators": {
-        "sma_short": 1379.4499999999998,
-        "sma_long": 1367.747,
-        "rsi": 84.52880900386353
+        "sma_short": 1387.9875000000002,
+        "sma_long": 1374.778,
+        "rsi": 76.20172035756467
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2771,
-      "closed_candle_at": "2026-12-17 01:30:00",
+      "price": 2.2915,
+      "closed_candle_at": "2026-12-17 02:00:00",
       "indicators": {
-        "sma_short": 2.252075,
-        "sma_long": 2.25026,
-        "rsi": 68.49816849816843
+        "sma_short": 2.2714999999999996,
+        "sma_long": 2.25834,
+        "rsi": 70.19867549668878
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 154.3099,
-      "closed_candle_at": "2026-12-17 01:30:00",
+      "price": 154.382,
+      "closed_candle_at": "2026-12-17 02:00:00",
       "indicators": {
-        "sma_short": 152.261125,
-        "sma_long": 151.2851,
-        "rsi": 81.72535787578519
+        "sma_short": 153.79775,
+        "sma_long": 152.12696,
+        "rsi": 77.54366006269129
       }
     }
   },
@@ -111,35 +111,14 @@
     },
     "NEAR/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
       },
       "council": {
-        "evaluated": true,
-        "approved": false,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 3.0x average \u2014 flagged, watch for a real move."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"Robinhood joins crypto firms seeking US national bank charters\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"Robinhood joins crypto firms seeking US national bank charters\"). Blocked."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order blocked."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "TAO/USD": {
@@ -362,6 +341,10 @@
     },
     {
       "at": "2026-12-17T01:54:19.722116Z",
+      "equity": 10060.075925859865
+    },
+    {
+      "at": "2026-12-17T02:16:29.449659Z",
       "equity": 10060.075925859865
     }
   ]
