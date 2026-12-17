@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T01:16:21.802836Z",
+  "updated_at": "2026-12-17T02:08:43.819577Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44473.3,
-    "closed_candle_at": "2026-12-17 01:00:00",
+    "price": 44842.5,
+    "closed_candle_at": "2026-12-17 01:45:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,17 +16,17 @@
   "portfolio": {
     "cash": 5895.0465129572995,
     "position_qty": 0.0,
-    "equity": 10028.318435226898,
+    "equity": 10115.34008033059,
     "positions": {
       "NEAR/USD": {
         "qty": 791.2455880152855,
         "entry_price": 2.2232,
-        "value": 1769.3833839197816
+        "value": 1806.0971792036908
       },
       "TAO/USD": {
         "qty": 15.602236019036537,
         "entry_price": 146.424,
-        "value": 2363.888538349818
+        "value": 2414.1963881695997
       }
     }
   },
@@ -36,43 +36,22 @@
     "rsi": null
   },
   "decision": {
-    "signal": "buy",
-    "action": "blocked",
-    "reason": "The trade review blocked this buy. See Strategy for details."
+    "signal": "hold",
+    "action": "hold",
+    "reason": "No invalidated FVG retest on the last closed candle."
   },
   "council": {
-    "evaluated": true,
-    "approved": false,
-    "transcript": [
-      {
-        "bot": "Scout",
-        "text": "Volume 2.8x average \u2014 flagged, watch for a real move."
-      },
-      {
-        "bot": "News",
-        "text": "[rule-based] Risk headline in last 6h: \"Robinhood joins crypto firms seeking US national bank charters\""
-      },
-      {
-        "bot": "Sentiment",
-        "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-      },
-      {
-        "bot": "Skeptic",
-        "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"Robinhood joins crypto firms seeking US national bank charters\"). Blocked."
-      },
-      {
-        "bot": "Chief",
-        "text": "Order blocked."
-      }
-    ]
+    "evaluated": false,
+    "approved": null,
+    "transcript": []
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44473.3,
-      "closed_candle_at": "2026-12-17 01:00:00",
+      "price": 44842.5,
+      "closed_candle_at": "2026-12-17 01:45:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -83,8 +62,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1376.27,
-      "closed_candle_at": "2026-12-17 01:00:00",
+      "price": 1388.81,
+      "closed_candle_at": "2026-12-17 01:45:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -95,8 +74,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2362,
-      "closed_candle_at": "2026-12-17 01:00:00",
+      "price": 2.2826,
+      "closed_candle_at": "2026-12-17 01:45:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -107,8 +86,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 151.5096,
-      "closed_candle_at": "2026-12-17 01:00:00",
+      "price": 154.734,
+      "closed_candle_at": "2026-12-17 01:45:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -119,35 +98,14 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "No invalidated FVG retest on the last closed candle."
       },
       "council": {
-        "evaluated": true,
-        "approved": false,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 2.8x average \u2014 flagged, watch for a real move."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"Robinhood joins crypto firms seeking US national bank charters\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"Robinhood joins crypto firms seeking US national bank charters\"). Blocked."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order blocked."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "ETH/USD": {
@@ -379,6 +337,10 @@
     {
       "at": "2026-12-17T01:16:21.802836Z",
       "equity": 10028.318435226898
+    },
+    {
+      "at": "2026-12-17T02:08:43.819577Z",
+      "equity": 10115.34008033059
     }
   ]
 }
