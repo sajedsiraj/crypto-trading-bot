@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T22:16:09.275902Z",
+  "updated_at": "2026-12-17T23:16:14.010379Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45811.0,
-    "closed_candle_at": "2026-12-17 22:00:00",
+    "price": 45381.9,
+    "closed_candle_at": "2026-12-17 23:00:00",
     "indicators": {
-      "sma_short": 45885.524999999994,
-      "sma_long": 45937.57,
-      "rsi": 39.342235410484506
+      "sma_short": 45588.85,
+      "sma_long": 45791.78,
+      "rsi": 31.930254733687434
     }
   },
   "portfolio": {
     "cash": 7746.258462912096,
     "position_qty": 0.0,
-    "equity": 10030.91641164855,
+    "equity": 10008.528487422975,
     "positions": {
       "NEAR/USD": {
         "qty": 990.6161161758898,
         "entry_price": 2.3334,
-        "value": 2284.6579487364547
+        "value": 2262.2700245108795
       }
     }
   },
   "indicators": {
-    "sma_short": 45885.524999999994,
-    "sma_long": 45937.57,
-    "rsi": 39.342235410484506
+    "sma_short": 45588.85,
+    "sma_long": 45791.78,
+    "rsi": 31.930254733687434
   },
   "decision": {
     "signal": "hold",
@@ -45,48 +45,48 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45811.0,
-      "closed_candle_at": "2026-12-17 22:00:00",
+      "price": 45381.9,
+      "closed_candle_at": "2026-12-17 23:00:00",
       "indicators": {
-        "sma_short": 45885.524999999994,
-        "sma_long": 45937.57,
-        "rsi": 39.342235410484506
+        "sma_short": 45588.85,
+        "sma_long": 45791.78,
+        "rsi": 31.930254733687434
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1485.59,
-      "closed_candle_at": "2026-12-17 22:00:00",
+      "price": 1461.5,
+      "closed_candle_at": "2026-12-17 23:00:00",
       "indicators": {
-        "sma_short": 1488.035,
-        "sma_long": 1488.656,
-        "rsi": 49.64002879769651
+        "sma_short": 1470.0549999999998,
+        "sma_long": 1481.0169999999998,
+        "rsi": 19.664100769769163
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3063,
-      "closed_candle_at": "2026-12-17 22:00:00",
+      "price": 2.2837,
+      "closed_candle_at": "2026-12-17 23:00:00",
       "indicators": {
-        "sma_short": 2.302375,
-        "sma_long": 2.31528,
-        "rsi": 34.177215189873465
+        "sma_short": 2.293225,
+        "sma_long": 2.30291,
+        "rsi": 35.506607929515454
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 163.3935,
-      "closed_candle_at": "2026-12-17 22:00:00",
+      "price": 160.8071,
+      "closed_candle_at": "2026-12-17 23:00:00",
       "indicators": {
-        "sma_short": 163.2912,
-        "sma_long": 163.65997,
-        "rsi": 43.56319436628771
+        "sma_short": 162.2514,
+        "sma_long": 162.90259999999998,
+        "rsi": 29.64065788448046
       }
     }
   },
@@ -105,35 +105,14 @@
     },
     "ETH/USD": {
       "decision": {
-        "signal": "sell",
-        "action": "no_position",
-        "reason": "The bot received a sell signal with nothing to sell."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
       },
       "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.9x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Sell/exit signal \u2014 no veto needed."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "NEAR/USD": {
@@ -457,6 +436,10 @@
     {
       "at": "2026-12-17T22:16:09.275902Z",
       "equity": 10030.91641164855
+    },
+    {
+      "at": "2026-12-17T23:16:14.010379Z",
+      "equity": 10008.528487422975
     }
   ]
 }
