@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T17:16:47.424026Z",
+  "updated_at": "2026-12-18T18:16:27.027587Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45300.8,
-    "closed_candle_at": "2026-12-18 17:00:00",
+    "price": 45799.8,
+    "closed_candle_at": "2026-12-18 18:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,12 +16,12 @@
   "portfolio": {
     "cash": 7675.283199196087,
     "position_qty": 0.0,
-    "equity": 9967.302238318418,
+    "equity": 9988.684967356607,
     "positions": {
       "ETH/USD": {
         "qty": 1.5405424379098875,
         "entry_price": 1486.7,
-        "value": 2292.0190391223305
+        "value": 2313.40176816052
       }
     }
   },
@@ -41,7 +41,7 @@
     "transcript": [
       {
         "bot": "Scout",
-        "text": "Volume 0.6x average \u2014 nothing unusual."
+        "text": "Volume 0.5x average \u2014 nothing unusual."
       },
       {
         "bot": "News",
@@ -66,8 +66,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45300.8,
-      "closed_candle_at": "2026-12-18 17:00:00",
+      "price": 45799.8,
+      "closed_candle_at": "2026-12-18 18:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -78,8 +78,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1487.8,
-      "closed_candle_at": "2026-12-18 17:00:00",
+      "price": 1501.68,
+      "closed_candle_at": "2026-12-18 18:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -90,8 +90,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3199,
-      "closed_candle_at": "2026-12-18 17:00:00",
+      "price": 2.3379,
+      "closed_candle_at": "2026-12-18 18:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -102,8 +102,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 162.8108,
-      "closed_candle_at": "2026-12-18 17:00:00",
+      "price": 163.5184,
+      "closed_candle_at": "2026-12-18 18:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -124,7 +124,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.6x average \u2014 nothing unusual."
+            "text": "Volume 0.5x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -147,14 +147,35 @@
     },
     "ETH/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The trailing return is inside the no-trade deadband."
+        "signal": "buy",
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.5x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
       }
     },
     "NEAR/USD": {
@@ -169,7 +190,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 2.8x average \u2014 flagged, watch for a real move."
+            "text": "Volume 0.8x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -251,6 +272,10 @@
     {
       "at": "2026-12-18T17:16:47.424026Z",
       "equity": 9967.302238318418
+    },
+    {
+      "at": "2026-12-18T18:16:27.027587Z",
+      "equity": 9988.684967356607
     }
   ]
 }
