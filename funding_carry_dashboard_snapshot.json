@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T16:16:23.375197Z",
+  "updated_at": "2026-12-18T17:16:32.717706Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45201.0,
-    "closed_candle_at": "2026-12-18 16:00:00",
+    "price": 45316.0,
+    "closed_candle_at": "2026-12-18 17:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,9 +14,9 @@
     }
   },
   "portfolio": {
-    "cash": 7700.0,
+    "cash": 7694.813363898643,
     "position_qty": 0.050832946173757214,
-    "equity": 9997.7,
+    "equity": 9998.359152708625,
     "positions": {}
   },
   "indicators": {
@@ -25,9 +25,9 @@
     "rsi": null
   },
   "decision": {
-    "signal": "open",
-    "action": "opened",
-    "reason": "Funding z-score 2.31 is unusually elevated -- long spot, short perp to collect it."
+    "signal": "hold",
+    "action": "holding",
+    "reason": "Still collecting funding (z-score 1.53)."
   },
   "council": {
     "evaluated": false,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45201.0,
-      "closed_candle_at": "2026-12-18 16:00:00",
+      "price": 45316.0,
+      "closed_candle_at": "2026-12-18 17:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1488.23,
-      "closed_candle_at": "2026-12-18 16:00:00",
+      "price": 1488.94,
+      "closed_candle_at": "2026-12-18 17:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,9 +63,9 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "open",
-        "action": "opened",
-        "reason": "Funding z-score 2.31 is unusually elevated -- long spot, short perp to collect it."
+        "signal": "hold",
+        "action": "holding",
+        "reason": "Still collecting funding (z-score 1.53)."
       },
       "council": {
         "evaluated": false,
@@ -130,6 +130,10 @@
     {
       "at": "2026-12-18T16:16:23.375197Z",
       "equity": 9997.7
+    },
+    {
+      "at": "2026-12-18T17:16:32.717706Z",
+      "equity": 9998.359152708625
     }
   ]
 }
