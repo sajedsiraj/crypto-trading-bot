@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T18:47:31.076053Z",
+  "updated_at": "2026-12-18T19:16:14.672389Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45859.7,
-    "closed_candle_at": "2026-12-18 18:30:00",
+    "price": 45794.8,
+    "closed_candle_at": "2026-12-18 19:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,17 +16,17 @@
   "portfolio": {
     "cash": 5909.968063380987,
     "position_qty": 0.0,
-    "equity": 9991.268923580437,
+    "equity": 9975.400212427337,
     "positions": {
       "ETH/USD": {
         "qty": 1.5405424379098875,
         "entry_price": 1486.7,
-        "value": 2319.2250185758194
+        "value": 2308.410410661692
       },
       "TAO/USD": {
         "qty": 10.751123673624278,
         "entry_price": 164.034,
-        "value": 1762.0758416236308
+        "value": 1757.02173838466
       }
     }
   },
@@ -36,43 +36,22 @@
     "rsi": null
   },
   "decision": {
-    "signal": "sell",
-    "action": "no_position",
-    "reason": "The bot received a sell signal with nothing to sell."
+    "signal": "hold",
+    "action": "hold",
+    "reason": "The trailing return is inside the no-trade deadband."
   },
   "council": {
-    "evaluated": true,
-    "approved": true,
-    "transcript": [
-      {
-        "bot": "Scout",
-        "text": "Volume 0.6x average \u2014 nothing unusual."
-      },
-      {
-        "bot": "News",
-        "text": "[rule-based] No risk headlines in the last 6h."
-      },
-      {
-        "bot": "Sentiment",
-        "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-      },
-      {
-        "bot": "Skeptic",
-        "text": "Sell/exit signal \u2014 no veto needed."
-      },
-      {
-        "bot": "Chief",
-        "text": "Order approved."
-      }
-    ]
+    "evaluated": false,
+    "approved": null,
+    "transcript": []
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45859.7,
-      "closed_candle_at": "2026-12-18 18:30:00",
+      "price": 45794.8,
+      "closed_candle_at": "2026-12-18 19:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -83,8 +62,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1505.46,
-      "closed_candle_at": "2026-12-18 18:30:00",
+      "price": 1498.44,
+      "closed_candle_at": "2026-12-18 19:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -95,8 +74,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.337,
-      "closed_candle_at": "2026-12-18 18:30:00",
+      "price": 2.3429,
+      "closed_candle_at": "2026-12-18 19:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -107,8 +86,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 163.8969,
-      "closed_candle_at": "2026-12-18 18:30:00",
+      "price": 163.4268,
+      "closed_candle_at": "2026-12-18 19:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -119,35 +98,14 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "sell",
-        "action": "no_position",
-        "reason": "The bot received a sell signal with nothing to sell."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The trailing return is inside the no-trade deadband."
       },
       "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.6x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Sell/exit signal \u2014 no veto needed."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "ETH/USD": {
@@ -162,7 +120,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.5x average \u2014 nothing unusual."
+            "text": "Volume 0.9x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -197,35 +155,14 @@
     },
     "TAO/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "bought",
-        "reason": "The trailing return turned positive beyond the deadband."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The trailing return is inside the no-trade deadband."
       },
       "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.1x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     }
   },
@@ -285,6 +222,10 @@
     {
       "at": "2026-12-18T18:47:31.076053Z",
       "equity": 9991.268923580437
+    },
+    {
+      "at": "2026-12-18T19:16:14.672389Z",
+      "equity": 9975.400212427337
     }
   ]
 }
