@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T01:16:22.728024Z",
+  "updated_at": "2026-12-18T02:16:24.234217Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45255.5,
-    "closed_candle_at": "2026-12-18 01:00:00",
+    "price": 44866.8,
+    "closed_candle_at": "2026-12-18 02:00:00",
     "indicators": {
-      "sma_short": 45193.85,
-      "sma_long": 45178.41,
-      "rsi": 34.89646246764438
+      "sma_short": 45180.65,
+      "sma_long": 45151.45,
+      "rsi": 32.638445397317696
     }
   },
   "portfolio": {
@@ -20,123 +20,81 @@
     "positions": {}
   },
   "indicators": {
-    "sma_short": 45193.85,
-    "sma_long": 45178.41,
-    "rsi": 34.89646246764438
+    "sma_short": 45180.65,
+    "sma_long": 45151.45,
+    "rsi": 32.638445397317696
   },
   "decision": {
-    "signal": "buy",
-    "action": "blocked",
-    "reason": "The trade review blocked this buy. See Strategy for details."
+    "signal": "hold",
+    "action": "hold",
+    "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
   },
   "council": {
-    "evaluated": true,
-    "approved": false,
-    "transcript": [
-      {
-        "bot": "Scout",
-        "text": "Volume 0.4x average \u2014 nothing unusual."
-      },
-      {
-        "bot": "News",
-        "text": "[rule-based] Risk headline in last 6h: \"North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express\""
-      },
-      {
-        "bot": "Sentiment",
-        "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-      },
-      {
-        "bot": "Skeptic",
-        "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express\"). Blocked."
-      },
-      {
-        "bot": "Chief",
-        "text": "Order blocked."
-      }
-    ]
+    "evaluated": false,
+    "approved": null,
+    "transcript": []
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45255.5,
-      "closed_candle_at": "2026-12-18 01:00:00",
+      "price": 44866.8,
+      "closed_candle_at": "2026-12-18 02:00:00",
       "indicators": {
-        "sma_short": 45193.85,
-        "sma_long": 45178.41,
-        "rsi": 34.89646246764438
+        "sma_short": 45180.65,
+        "sma_long": 45151.45,
+        "rsi": 32.638445397317696
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1450.6,
-      "closed_candle_at": "2026-12-18 01:00:00",
+      "price": 1439.08,
+      "closed_candle_at": "2026-12-18 02:00:00",
       "indicators": {
-        "sma_short": 1448.5974999999999,
-        "sma_long": 1450.027,
-        "rsi": 26.407722362675273
+        "sma_short": 1448.1725,
+        "sma_long": 1447.35,
+        "rsi": 30.550753272412948
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.258,
-      "closed_candle_at": "2026-12-18 01:00:00",
+      "price": 2.2446,
+      "closed_candle_at": "2026-12-18 02:00:00",
       "indicators": {
-        "sma_short": 2.255575,
-        "sma_long": 2.2595099999999997,
-        "rsi": 36.83501683501667
+        "sma_short": 2.2563500000000003,
+        "sma_long": 2.25333,
+        "rsi": 30.618181818181895
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 161.1664,
-      "closed_candle_at": "2026-12-18 01:00:00",
+      "price": 160.1156,
+      "closed_candle_at": "2026-12-18 02:00:00",
       "indicators": {
-        "sma_short": 160.938575,
-        "sma_long": 160.63895,
-        "rsi": 36.59949649857628
+        "sma_short": 160.688725,
+        "sma_long": 160.63632,
+        "rsi": 37.433527622320774
       }
     }
   },
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
       },
       "council": {
-        "evaluated": true,
-        "approved": false,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.4x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express\"). Blocked."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order blocked."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "ETH/USD": {
@@ -487,6 +445,10 @@
     },
     {
       "at": "2026-12-18T01:16:22.728024Z",
+      "equity": 9984.395493847145
+    },
+    {
+      "at": "2026-12-18T02:16:24.234217Z",
       "equity": 9984.395493847145
     }
   ]
