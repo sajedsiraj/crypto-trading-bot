@@ -1,10 +1,11 @@
 name: CRT Trading Bot
 
 on:
-  schedule:
-    # Every 15 minutes, offset 6 minutes after the SMA/RSI bot's schedule
-    # (and 3 after IFVG's) so their git pushes to main rarely collide.
-    - cron: '8,23,38,53 * * * *'
+  # Retired: no independent study found backing FVG/order-block/CRT-style
+  # signals -- placebo-controlled tests found no edge over random levels
+  # (see config.yaml). The schedule trigger is removed so it no longer
+  # trades; workflow_dispatch is kept so it can still be run manually if
+  # ever needed.
   workflow_dispatch: {}    # lets you trigger a run manually from the Actions tab
 
 permissions:

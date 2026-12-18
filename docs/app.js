@@ -2,9 +2,9 @@ import { finite, utcDay, timestamp, accountMetrics, tradeMetrics, runnerHealth, 
 const pineSource="//@version=6\nstrategy(\"Roux | EUR/USD London retest\", overlay = true, initial_capital = 1000, currency = currency.AUD, pyramiding = 0, margin_long = 100, margin_short = 100, commission_type = strategy.commission.percent, commission_value = 0.004, process_orders_on_close = true, calc_on_every_tick = false, max_labels_count = 200)\n\n// Use standard 5-minute EUR/USD candles. Paste this file into a blank Pine strategy.\n// The Strategy Report logs simulated fills. It cannot send orders to a broker or Paper Trading.\n// To receive signals, create a TradingView alert using \"alert() function calls only\".\n// All times are London local. The script adjusts for British Summer Time.\n// Fills at the signal close are a modelling assumption. The 0.004% charge per side is\n// illustrative. Edit Properties to test different costs and slippage. Limits on position\n// size and planned risk are before commissions, slippage, spread and price gaps.\n\nfloat riskPct = input.float(0.5, \"Risk budget per trade (%)\", minval = 0.01, maxval = 2.0, step = 0.05, group = \"Trade plan\")\nfloat targetR = input.float(2.0, \"Target in risk units (R)\", minval = 0.5, maxval = 6, step = 0.25, group = \"Trade plan\")\nint maxAttempts = input.int(30, \"Maximum entries per London day\", minval = 1, maxval = 30, group = \"Trade plan\")\nint waitBars = input.int(6, \"Candles allowed for a retest\", minval = 1, maxval = 24, group = \"Trade plan\")\nfloat bufferPips = input.float(1.0, \"Stop beyond retest (pips)\", minval = 1, step = 1, group = \"Trade plan\")\nbool showPanel = input.bool(true, \"Show session summary\", group = \"Display\")\nbool showNotes = input.bool(true, \"Show entry plans\", group = \"Display\")\n\nif not (chart.is_standard and timeframe.isminutes and timeframe.multiplier == 5 and syminfo.basecurrency == \"EUR\" and syminfo.currency == \"USD\")\n    runtime.error(\"Open EUR/USD on a standard 5-minute candlestick chart.\")\n\nstring tz = \"Europe/London\"\nint londonDay = year(time, tz) * 10000 + month(time, tz) * 100 + dayofmonth(time, tz)\nint clock = hour(time, tz) * 60 + minute(time, tz)\nint weekday = dayofweek(time, tz)\nbool businessDay = weekday >= dayofweek.monday and weekday <= dayofweek.friday\nbool newDay = barstate.isfirst or londonDay != londonDay[1]\nbool building = businessDay and clock < 480\n// Entries are stamped at candle close. The last possible entry closes at 11:00.\nbool window = businessDay and clock >= 480 and clock < 660\nbool cutoff = clock >= 955\nfloat pip = 0.0001\nvar float top = na\nvar float bottom = na\nvar int bars = 0\nvar int entries = 0\nvar int pending = 0\nvar int breakIndex = na\nvar float activeStop = na\nvar float activeTarget = na\nvar float plannedRisk = na\nvar string status = \"Waiting\"\nbool buy = false\nbool sell = false\nbool upBreak = false\nbool downBreak = false\nbool justExited = ta.change(strategy.closedtrades) > 0\nif newDay\n    top := na\n    bottom := na\n    bars := 0\n    entries := 0\n    pending := 0\n    breakIndex := na\n    status := \"Waiting\"\nif building\n    top := na(top) ? high : math.max(high, top)\n    bottom := na(bottom) ? low : math.min(low, bottom)\n    bars += 1\nif justExited\n    activeStop := na\n    activeTarget := na\n    plannedRisk := na\nbool ready = bars == 96 and top > bottom\nbool holding = strategy.position_size != 0\nif holding and (cutoff or newDay)\n    strategy.close_all(comment = \"Session close\")\nif not window or not ready or holding or entries >= maxAttempts or justExited\n    pending := 0\n    breakIndex := na\n    status := not businessDay ? \"Weekend\" : holding ? (cutoff or newDay ? \"Closing\" : \"In trade\") : building ? \"Building range\" : not ready ? \"Incomplete range\" : entries >= maxAttempts ? \"Daily limit\" : not window ? \"Window closed\" : \"Trade closed\"\nelse if barstate.isconfirmed\n    int signal = 0\n    if pending == 0\n        status := \"Watching range\"\n        if close > top and close[1] <= top\n            pending := 1\n            upBreak := true\n            breakIndex := bar_index\n            status := \"Wait for high retest\"\n        else if close < bottom and close[1] >= bottom\n            pending := -1\n            downBreak := true\n            breakIndex := bar_index\n            status := \"Wait for low retest\"\n    else\n        bool failed = pending == 1 ? close <= top : close >= bottom\n        bool confirmed = pending == 1 ? low <= top and close > top and close > open : high >= bottom and close < bottom and close < open\n        if failed\n            pending := 0\n            status := \"Break failed\"\n        else if bar_index - breakIndex <= waitBars and confirmed\n            signal := pending\n            pending := 0\n        else if bar_index - breakIndex >= waitBars\n            pending := 0\n            status := \"Retest expired\"\n    if signal != 0\n        float stopPrice = math.round_to_mintick(signal == 1 ? low - bufferPips * pip : high + bufferPips * pip)\n        float distance = math.abs(close - stopPrice)\n        float riskPerUnit = strategy.convert_to_account(distance * syminfo.pointvalue)\n        float valuePerUnit = strategy.convert_to_account(close * syminfo.pointvalue)\n        float budget = strategy.equity * riskPct / 100.0\n        // Reserve 2% of equity as a buffer and cap notional exposure below equity.\n        float stepQty = math.max(1.0, syminfo.mincontract)\n        float units = riskPerUnit > 0 and valuePerUnit > 0 and budget > 0 ? math.floor(math.min(budget / riskPerUnit, strategy.equity * 0.98 / valuePerUnit) / stepQty) * stepQty : 0\n        if units >= stepQty\n            activeStop := stopPrice\n            activeTarget := math.round_to_mintick(close + signal * distance * targetR)\n            plannedRisk := units * riskPerUnit\n            buy := signal == 1\n            sell := signal == -1\n            entries += 1\n            string side = buy ? \"Long\" : \"Short\"\n            string plan = side + \" EUR/USD | \" + str.tostring(units, \"#.##\") + \" units\" + \"\\nEntry \" + str.tostring(close, format.mintick) + \" | Stop \" + str.tostring(activeStop, format.mintick) + \"\\nTarget \" + str.tostring(activeTarget, format.mintick) + \" | Risk \" + strategy.account_currency + \" \" + str.tostring(plannedRisk, \"#.##\")\n            if buy\n                strategy.entry(\"Long\", strategy.long, qty = units, comment = \"High retest\")\n                strategy.exit(\"Long exit\", \"Long\", stop = activeStop, limit = activeTarget, comment_profit = \"Target\", comment_loss = \"Stop\")\n            else\n                strategy.entry(\"Short\", strategy.short, qty = units, comment = \"Low retest\")\n                strategy.exit(\"Short exit\", \"Short\", stop = activeStop, limit = activeTarget, comment_profit = \"Target\", comment_loss = \"Stop\")\n            alert(\"SIMULATION | London retest | \" + plan, alert.freq_once_per_bar_close)\n            if showNotes\n                label.new(bar_index, buy ? low : high, plan, style = buy ? label.style_label_up : label.style_label_down, color = buy ? #086758 : #a13d39, textcolor = color.white, size = size.small)\n            status := side + \" signal\"\n        else\n            status := \"Check size / FX rate\"\n\nbool displayRange = businessDay and (building or ready) and clock < 960 and not newDay\nrangeHigh = plot(displayRange ? top : na, \"Range high\", color = #14ad9a, style = plot.style_linebr)\nrangeLow = plot(displayRange ? bottom : na, \"Range low\", color = #6787de, style = plot.style_linebr)\nfill(rangeHigh, rangeLow, color = building ? color.new(#7186cc, 89) : color.new(#7186cc, 96), fillgaps = false)\nplot(activeStop, \"Planned stop\", color = #ed6454, linewidth = 2, style = plot.style_linebr)\nplot(activeTarget, \"Planned target\", color = #15b78d, linewidth = 2, style = plot.style_linebr)\nplotshape(upBreak, title = \"High broken\", style = shape.triangleup, location = location.abovebar, color = #14ad9a, size = size.tiny)\nplotshape(downBreak, title = \"Low broken\", style = shape.triangledown, location = location.belowbar, color = #6787de, size = size.tiny)\n\nvar table desk = table.new(position.top_right, 2, 8, bgcolor = #112036, frame_color = #354966, frame_width = 1)\nrow(int i, string key, string val, color accent) =>\n    table.cell(desk, 0, i, key, text_color = #a8b9d4, text_halign = text.align_left, text_size = size.small)\n    table.cell(desk, 1, i, val, text_color = accent, text_halign = text.align_right, text_size = size.small)\nif barstate.islast and showPanel\n    row(0, \"ROUX  /  SIM\", \"EUR/USD   5m\", #63e2c5)\n    row(1, \"London\", str.format_time(time_close, \"HH:mm\", tz), color.white)\n    row(2, \"Setup\", status, #f2cd84)\n    row(3, \"Range\", ready ? str.tostring((top - bottom) / pip, \"#.#\") + \" pips\" : str.tostring(bars) + \" / 96 bars\", color.white)\n    row(4, \"Entries today\", str.tostring(entries) + \" / \" + str.tostring(maxAttempts), color.white)\n    row(5, \"Planned risk\", na(plannedRisk) ? \"\u2014\" : strategy.account_currency + \" \" + str.tostring(plannedRisk, \"#.##\"), color.white)\n    row(6, \"Closed trades\", str.tostring(strategy.closedtrades), color.white)\n    row(7, \"Net \" + strategy.account_currency, str.tostring(strategy.netprofit, \"#.##\"), strategy.netprofit >= 0 ? #63e2c5 : #ff8c86)\n";
 
 const fxOn=()=>document.body.classList.contains('fxtab');
-const fxPages={fxcompare:['Compare','Compare strategies','EUR/USD · Four independent paper accounts · AUD'],forex:['Overview','Forex overview','Closed trades in AUD · Perth time'],journal:['Journal','Trade journal','Record the setup, the outcome and what you learned.'],returns:['Calendar','P&L calendar','Daily results after fees · Perth dates'],planner:['Planner','Trade planner','Size a paper trade using the Roux EUR/USD rules.'],playbook:['Strategy','Strategy lab','Explore a setup and compare how it performed in your journal.']};
+const fxPages={fxcompare:['Compare','Compare strategies','EUR/USD · Five independent paper accounts · AUD'],forex:['Overview','Forex overview','Closed trades in AUD · Perth time'],journal:['Journal','Trade journal','Record the setup, the outcome and what you learned.'],returns:['Calendar','P&L calendar','Daily results after fees · Perth dates'],planner:['Planner','Trade planner','Size a paper trade using the Roux EUR/USD rules.'],playbook:['Strategy','Strategy lab','Explore a setup and compare how it performed in your journal.']};
 const fxKey='roux-trade-desk-v2', fxOld='roux-journal-v1', fxToday=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Australia/Perth'}), fxDate=(d,offset)=>new Date(Date.parse(d+'T12:00:00Z')+86400000*offset).toISOString().slice(0,10);
-const fxNames=['S/R','VWAP','Order zones','London retest'];
+const fxNames=['S/R','VWAP','Order zones','London retest','Session effect'];
 let fxBook={balance:1000,trades:[]},fxDemo=false,fxMode='forex',fxRange=30,fxMonth=fxToday().slice(0,7),fxDay='',fxFilter='All',fxSetup=3,fxText='',fxErr=false;
 const fxCash=(n,sign=false)=>(sign&&n>0?'+':'')+Number(n).toLocaleString('en-AU',{style:'currency',currency:'AUD'}),fxTone=n=>n>0?'positive':n<0?'negative':'',fxNet=t=>Math.round((t.gross-t.fees)*100)/100,fxSum=a=>Math.round(a.reduce((s,t)=>s+fxNet(t),0)*100)/100;
 function fxValid(o){
@@ -23,11 +23,12 @@ const fxBots={
  london:{name:'London retest',color:'#bdf3a6'},
  sr:{name:'S/R',color:'#87c0ff'},
  vwap:{name:'VWAP',color:'#e7aeff'},
- zones:{name:'Order zones',color:'#ffc581'}
+ zones:{name:'Order zones',color:'#ffc581'},
+ session:{name:'Session effect',color:'#6ee7ff'}
 };
 let fxKeyBot='london',fxRoot=null;
 const fxHidden=new Set();
-const fxLedger=k=>k==='london'?fxRoot:fxRoot?.peers?.[k];
+const fxLedger=k=>k==='london'?fxRoot:(fxRoot?.peers?.[k]||{trades:[],status:'Waiting for first run',entries:0,limit:30,position:null,start:fxRoot?.start||0});
 const fxStamp=t=>new Date(t*1000).toLocaleString('en-GB',{timeZone:'Australia/Perth',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
 function fxPick(k){
  fxAuto=Object.hasOwn(fxBots,k);fxDemo=k==='demo';
@@ -60,8 +61,8 @@ function fxCompare(){
   <div class="botcaption ${fxOffline||late?'fxwarning':''}">${fxOffline?'Refresh failed · Saved data':late?'Last saved check':'Checked'} ${fxStamp(fxRoot.checked)} AWST · Last candle closed ${fxStamp(fxRoot.last+300)} AWST</div>
  </article><div class="fxbcards">${cards}</div>
  <article class="panel fxpad"><h2>Shared paper trading rules</h2>
- <p>Kraken EUR/USD · Five-minute candles · Weekdays 08:00–11:00 London. Each bot can hold one position. The 30-entry cap resets at London midnight. Entries require a signal and exits use a separate candle, so the three-hour window allows at most 18 entries per bot.</p>
- <p>Each trade uses a 0.5% risk budget and a 98% position value cap. The target is twice the initial stop distance. Fees are 0.004% per side. These simulations omit bid–ask spreads and slippage. Drawdown measures the largest drop from a previous closed balance peak.</p></article>`
+ <p>Kraken EUR/USD · Five-minute candles. S/R, VWAP, Order zones and London retest trade Weekdays 08:00–11:00 London, one position each, with a 30-entry daily cap and at most 18 possible entries in the three-hour window. Session effect trades on a different, published-research schedule instead: short 07:00–13:00 UTC (European-only hours), long 13:00–21:00 UTC (US hours incl. the London/NY overlap), one position per session, closed at the session boundary rather than by signal.</p>
+ <p>Each trade uses a 0.5% risk budget and a 98% position value cap. The target is twice the initial stop distance (Session effect's is set far away instead, since its exit is the session close, not a target). Fees are 0.004% per side. These simulations omit bid–ask spreads and slippage. Drawdown measures the largest drop from a previous closed balance peak.</p></article>`
 }
 function fxOverlay(){
  const el=$('fxoverlay'),keys=Object.keys(fxBots).filter(k=>!fxHidden.has(k));
@@ -306,7 +307,7 @@ const pages = {
   overview: ['PAPER TRADING', 'Portfolio overview', 'Prices refresh every 5 minutes. Bot checks are scheduled every 15 minutes.'],
   performance: ['PAPER TRADING', 'Account performance', 'Daily returns use UTC. Chart times are local.'],
   trades: ['PAPER TRADING', 'Trade history', 'Order times are local. CSV exports use UTC.'],
-  compare: ['PAPER TRADING', 'Compare bots', 'Three strategies, the same markets and risk settings.'],
+  compare: ['PAPER TRADING', 'Compare bots', 'Five strategies, the same markets and risk settings — IFVG and CRT are retired and kept for reference.'],
   strategy: ['PAPER TRADING', 'Strategy & risk', 'These settings come from the bot’s configuration file.'],
   activity: ['PAPER TRADING', 'Bot activity', 'The bot is scheduled to run every 15 minutes on GitHub Actions.'],
 };
@@ -315,8 +316,9 @@ let calendarOffset = 0, selectedDay = null, marketSymbol = null;
 let data = {
   account: null, config: null, snapshot: null, llm: null, runs: [], quote: null, candles: [], marketAt: null, quotes: {},
   ifvgAccount: null, ifvgSnapshot: null, crtAccount: null, crtSnapshot: null,
+  momentumAccount: null, momentumSnapshot: null, fundingCarryAccount: null, fundingCarrySnapshot: null,
 };
-let sources = Object.fromEntries(['account', 'config', 'snapshot', 'llm', 'runs', 'market', 'ifvgAccount', 'ifvgSnapshot', 'crtAccount', 'crtSnapshot'].map(key => [key, { status: 'loading', at: null }]));
+let sources = Object.fromEntries(['account', 'config', 'snapshot', 'llm', 'runs', 'market', 'ifvgAccount', 'ifvgSnapshot', 'crtAccount', 'crtSnapshot', 'momentumAccount', 'momentumSnapshot', 'fundingCarryAccount', 'fundingCarrySnapshot'].map(key => [key, { status: 'loading', at: null }]));
 let metrics = null, stats = tradeMetrics(), history = [];
 
 function switchPage() {
@@ -601,24 +603,27 @@ function drawMultiChart(id, series) {
   el.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Equity for each bot, overlaid">${grid}${lines}${timeLabels}</svg>` +
     `<div class="compare-chart-legend">${withData.map(s => `<span><i class="legend-dot" style="background:${s.color}"></i>${esc(s.label)}</span>`).join('')}</div>`;
 }
-function botSummary(stateKey, snapshotKey, label, color) {
+function botSummary(stateKey, snapshotKey, label, color, retired = false) {
   const state = data[stateKey], snapshot = data[snapshotKey];
-  if (!state) return { label, color, available: false };
+  if (!state) return { label, color, retired, available: false };
   const m = accountMetrics(state, data.config, data.quotes[data.config?.symbol], snapshot, Date.now(), data.quotes);
   const t = tradeMetrics(state.trades, data.config?.taker_fee_pct);
   const h = equityHistory(state, snapshot, m);
-  return { label, color, available: true, metrics: m, stats: t, history: h };
+  return { label, color, retired, available: true, metrics: m, stats: t, history: h };
 }
 function renderCompare() {
   const bots = [
     botSummary('account', 'snapshot', 'SMA/RSI', '#c1f3ab'),
-    botSummary('ifvgAccount', 'ifvgSnapshot', 'IFVG', '#9fbded'),
-    botSummary('crtAccount', 'crtSnapshot', 'CRT', '#e7a197'),
+    botSummary('momentumAccount', 'momentumSnapshot', 'Momentum', '#f3d28a'),
+    botSummary('fundingCarryAccount', 'fundingCarrySnapshot', 'Funding carry', '#b79cf0'),
+    botSummary('ifvgAccount', 'ifvgSnapshot', 'IFVG', '#9fbded', true),
+    botSummary('crtAccount', 'crtSnapshot', 'CRT', '#e7a197', true),
   ];
   $('compare-cards').innerHTML = bots.map(b => {
-    if (!b.available) return `<article class="compare-card"><div class="compare-card-head"><i class="legend-dot" style="background:${b.color}"></i><h3>${esc(b.label)}</h3></div><p class="quiet-note">No data yet — waiting for its first scheduled run.</p></article>`;
+    const retiredTag = b.retired ? ' <span class="small-tag">Retired</span>' : '';
+    if (!b.available) return `<article class="compare-card"><div class="compare-card-head"><i class="legend-dot" style="background:${b.color}"></i><h3>${esc(b.label)}${retiredTag}</h3></div><p class="quiet-note">No data yet — waiting for its first scheduled run.</p></article>`;
     const m = b.metrics, t = b.stats;
-    return `<article class="compare-card"><div class="compare-card-head"><i class="legend-dot" style="background:${b.color}"></i><h3>${esc(b.label)}</h3></div>` +
+    return `<article class="compare-card"><div class="compare-card-head"><i class="legend-dot" style="background:${b.color}"></i><h3>${esc(b.label)}${retiredTag}</h3></div>` +
       `<div class="compare-stat"><span>Equity</span><strong>${esc(usd(m?.equity))}</strong></div>` +
       `<div class="compare-stat"><span>Total P&amp;L</span><strong class="${tone(m?.totalPnl)}">${esc(usd(m?.totalPnl))}${finite(m?.totalPct) !== null ? ` (${esc(pct(m.totalPct))})` : ''}</strong></div>` +
       `<div class="compare-stat"><span>Open positions</span><strong>${esc(m?.openPositions ?? 0)}</strong></div>` +
@@ -748,6 +753,10 @@ async function refresh(manual = false) {
     loadSource('ifvgSnapshot', RAW + 'ifvg_dashboard_snapshot.json', true, v => typeof v.updated_at === 'string'),
     loadSource('crtAccount', RAW + 'crt_state.json', true, v => finite(v.cash) !== null && Array.isArray(v.trades)),
     loadSource('crtSnapshot', RAW + 'crt_dashboard_snapshot.json', true, v => typeof v.updated_at === 'string'),
+    loadSource('momentumAccount', RAW + 'momentum_state.json', true, v => finite(v.cash) !== null && Array.isArray(v.trades)),
+    loadSource('momentumSnapshot', RAW + 'momentum_dashboard_snapshot.json', true, v => typeof v.updated_at === 'string'),
+    loadSource('fundingCarryAccount', RAW + 'funding_carry_state.json', true, v => finite(v.cash) !== null && Array.isArray(v.trades)),
+    loadSource('fundingCarrySnapshot', RAW + 'funding_carry_dashboard_snapshot.json', true, v => typeof v.updated_at === 'string'),
     (async () => {
       try { const response = await fetchJson(API + '/actions/workflows/paper-trade.yml/runs?per_page=10'); if (!Array.isArray(response.workflow_runs)) throw new Error('Invalid runs'); data.runs = response.workflow_runs; sources.runs = { status: 'ok', at: Date.now() }; }
       catch { sources.runs.status = data.runs.length ? 'cached' : 'error'; }

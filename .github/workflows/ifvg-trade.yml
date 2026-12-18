@@ -1,10 +1,11 @@
 name: IFVG Trading Bot
 
 on:
-  schedule:
-    # Every 15 minutes, offset 3 minutes after the SMA/RSI bot's schedule so
-    # their git pushes to main rarely land at the same moment.
-    - cron: '5,20,35,50 * * * *'
+  # Retired: no independent study found backing FVG/order-block-style
+  # signals, and its own live P&L was carried almost entirely by one
+  # outlier trade (see config.yaml). The schedule trigger is removed so it
+  # no longer trades; workflow_dispatch is kept so it can still be run
+  # manually if ever needed.
   workflow_dispatch: {}    # lets you trigger a run manually from the Actions tab
 
 permissions:

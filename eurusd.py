@@ -54,7 +54,17 @@ def exit_price(p, o, h, l, c, cutoff):
     return None, None
 
 
-NAMES = {"london": "London retest", "sr": "S/R", "vwap": "VWAP", "zones": "Order zones"}
+NAMES = {"london": "London retest", "sr": "S/R", "vwap": "VWAP", "zones": "Order zones",
+         # Short EUR/USD during European-only hours, long during US hours (incl. the
+         # London/NY overlap). Backed by Breedon & Ranaldo, "Intraday Patterns in FX
+         # Returns and Order Flow" (J. Money, Credit & Banking, 2013), independently
+         # replicated across G10 pairs by Krohn, Mueller & Whelan, "FX Premia Around
+         # the Clock" -- unlike the other three strategies here, this one has a
+         # published, peer-reviewed study behind it rather than retail chart-pattern
+         # folklore. Exact session clock boundaries below are a reasonable
+         # implementation choice (BIS/Bank-of-Canada documented session hours), not a
+         # re-verified replica of the paper's own boundary times.
+         "session": "Session effect"}
 
 
 def observe(s, key, candle, prev):
@@ -152,7 +162,8 @@ def step(s, ts, candle, aud):
         s["count"] += 1
     p = s["position"]
     if p:
-        price,reason = exit_price(p,o,h,l,c,minute>=955 or day!=p["day"])
+        cutoff = end>=p["exit_by"] if key=="session" else (minute>=955 or day!=p["day"])
+        price,reason = exit_price(p,o,h,l,c,cutoff)
         if price is None:
             s["status"]="Managing simulated position"
             return
@@ -166,10 +177,47 @@ def step(s, ts, candle, aud):
         s["balance"]=round(s["balance"]+round(gross-fee,2),2)
         s.update(position=None,status=reason+" · position closed")
         return
-    if at.weekday()>=5 or minute<480 or minute>=660 or s["entries"]>=MAX_ENTRIES:
+    if at.weekday()>=5 or s["entries"]>=MAX_ENTRIES:
         s["pending"]=None
-        s["status"]=("Weekend" if at.weekday()>=5 else "Building range" if minute<480 else
-                     "Entry window closed" if minute>=660 else "Daily entry limit reached")
+        s["status"]="Weekend" if at.weekday()>=5 else "Daily entry limit reached"
+        return
+    if key=="session":
+        # Session boundaries in UTC seconds-of-day. 07:00-13:00 = European-only
+        # hours (short bias); 13:00-21:00 = US hours incl. the London/NY overlap
+        # (long bias). One position per session window -- if stopped out mid-window
+        # it stays flat rather than re-entering, matching the paper's ~1-2
+        # trades/day design rather than turning it into a scalping rule.
+        day0 = ts - (ts % 86400)
+        sec = ts - day0
+        EU0, US0, US1 = 7*3600, 13*3600, 21*3600
+        if EU0 <= sec < US0:
+            side, exit_by, window = -1, day0+US0, day0+EU0
+        elif US0 <= sec < US1:
+            side, exit_by, window = 1, day0+US1, day0+US0
+        else:
+            s["status"] = "Outside EU/US session window"
+            return
+        if s.get("last_window") == window:
+            s["status"] = "Already traded this session"
+            return
+        stop = round(c - side*c*0.004, 5)  # ~40 pip backstop, not the primary exit
+        dist = abs(c-stop)
+        units = math.floor(min(s["balance"]*0.005*aud/dist, s["balance"]*0.98*aud/c))
+        if units < 1:
+            s["status"] = "Insufficient paper balance"
+            return
+        s["position"] = dict(side=side, time=end, day=day, entry=c, units=units, stop=stop,
+                              # Target set far away (50x stop distance) so it practically
+                              # never fires -- the real exit is the session boundary above.
+                              target=round(c+side*50*dist, 5), risk=round(units*dist/aud, 6),
+                              fee=units*c*FEE/aud, exit_by=exit_by)
+        s["last_window"] = window
+        s["entries"] += 1
+        s["status"] = "Simulated long open (US session)" if side==1 else "Simulated short open (EU session)"
+        return
+    if minute<480 or minute>=660:
+        s["pending"]=None
+        s["status"]="Building range" if minute<480 else "Entry window closed"
         return
     top,low = s["high"],s["low"]
     if s["count"]!=96 or (key=="london" and top<=low) or prev is None:

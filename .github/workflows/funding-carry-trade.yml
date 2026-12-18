@@ -1,0 +1,55 @@
+name: Funding Carry Trading Bot
+
+on:
+  schedule:
+    # Every 15 minutes, offset 12 minutes after the SMA/RSI bot's schedule.
+    # Kraken Futures funding settles hourly, but checking more often just
+    # keeps the mark-to-market (see bot/funding_carry_live.py) fresher and
+    # lets the bot react to a signal flip sooner -- it's a cheap, idempotent
+    # check either way.
+    - cron: '14,29,44,59 * * * *'
+  workflow_dispatch: {}    # lets you trigger a run manually from the Actions tab
+
+permissions:
+  contents: write   # needed to commit the updated funding_carry_state.json back
+
+concurrency:
+  group: funding-carry-trade
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - run: pip install -r requirements.txt
+
+      - name: Run one funding-carry paper-trading check
+        run: python main.py funding-carry --iterations 1
+
+      - name: Export config.json for the dashboard
+        run: python -m bot.export_config
+
+      - name: Commit updated portfolio state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in funding_carry_state.json funding_carry_dashboard_snapshot.json config.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          git diff --quiet --cached || git commit -m "Update funding-carry paper-trading state [bot]"
+          # The other bots also commit to main on their own schedules, so a
+          # push here can race theirs -- retry with a rebase instead of
+          # failing outright.
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            git fetch origin main
+            git rebase origin/main
+            sleep $((RANDOM % 8 + 2))
+          done
+          git push

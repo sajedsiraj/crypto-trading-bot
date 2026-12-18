@@ -1,4 +1,7 @@
+import json
 import time
+from urllib.request import urlopen
+
 import pandas as pd
 import ccxt
 
@@ -41,3 +44,31 @@ def fetch_history_days(exchange, symbol: str, timeframe: str, days: int) -> pd.D
     df = df.drop_duplicates(subset="timestamp").reset_index(drop=True)
     df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
     return df
+
+
+def fetch_kraken_futures_funding_history(perp_symbol: str, limit: int = 168) -> list[float]:
+    """Hourly `relativeFundingRate` history for a Kraken Futures perpetual
+    (e.g. 'PF_XBTUSD'), oldest first, the most recent `limit` settlements.
+    Public endpoint, no API key needed. Used by the funding-carry bot's
+    entry/exit z-score, not for order execution -- this project never
+    submits real orders anywhere."""
+    url = f"https://futures.kraken.com/derivatives/api/v4/historicalfundingrates?symbol={perp_symbol}"
+    with urlopen(url, timeout=20) as response:
+        doc = json.load(response)
+    if doc.get("result") != "success":
+        raise ValueError(f"Kraken Futures funding history error for {perp_symbol}: {doc}")
+    rates = [r["relativeFundingRate"] for r in doc["rates"]]
+    return rates[-limit:]
+
+
+def fetch_kraken_futures_mark_price(perp_symbol: str) -> float:
+    """Current mark price for a Kraken Futures perpetual, used to value and
+    mark-to-market the short leg of the funding-carry bot's simulated
+    position. Public endpoint, no API key needed."""
+    url = "https://futures.kraken.com/derivatives/api/v3/tickers"
+    with urlopen(url, timeout=20) as response:
+        doc = json.load(response)
+    for ticker in doc.get("tickers", []):
+        if ticker.get("symbol") == perp_symbol:
+            return float(ticker["markPrice"])
+    raise ValueError(f"{perp_symbol} not found in Kraken Futures tickers")

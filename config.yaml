@@ -39,7 +39,11 @@ live:
 # markets, risk settings, and council review. Neither touches `strategy:`
 # or `state_file:` above.
 ifvg:
-  enabled: true
+  enabled: false            # retired: no independent study found backing FVG/order-block-style
+                             # signals -- placebo-controlled tests found no edge over random levels,
+                             # and its own live P&L was carried almost entirely by one outlier trade.
+                             # Kept here (and its state/history files) so past results stay visible;
+                             # its workflow no longer runs.
   state_file: ifvg_state.json
   snapshot_file: ifvg_dashboard_snapshot.json
   lookback_candles: 200     # candles of history fetched/scanned per check, at the main `timeframe` above
@@ -47,12 +51,40 @@ ifvg:
   max_zone_age_candles: 96  # ignore FVGs formed longer ago than this (~24h at 15m candles)
 
 crt:
-  enabled: true
+  enabled: false            # retired: no independent study found backing FVG/order-block/CRT-style
+                             # signals -- placebo-controlled tests found no edge over random levels.
+                             # Kept here (and its state/history files) so past results stay visible;
+                             # its workflow no longer runs.
   state_file: crt_state.json
   snapshot_file: crt_dashboard_snapshot.json
   entry_timeframe: 5m       # finer candles used to time entries within each range candle above
   lookback_candles: 200     # candles of history fetched per check, at EACH of the two timeframes
   min_sweep_pct: 0.0005     # ignore sweeps smaller than this fraction of price (filters noise)
+
+# Replacing IFVG and CRT: two strategies chosen from an academic/quant-research
+# pass (see research_notes in the repo history) for having real, published
+# backing rather than ICT/SMC-style retail folklore.
+momentum:
+  enabled: true
+  state_file: momentum_state.json
+  snapshot_file: momentum_dashboard_snapshot.json
+  lookback_candles: 96      # ~24h of 15m candles -- matches Liu & Tsyvinski's
+                             # daily-frequency time-series momentum result
+  min_momentum_pct: 0.005   # 0.5% deadband so noise doesn't whipsaw the signal
+
+funding_carry:
+  enabled: true
+  state_file: funding_carry_state.json
+  snapshot_file: funding_carry_dashboard_snapshot.json
+  symbols:                  # BTC/ETH only -- the funding-carry research flagged
+    - BTC/USD                # thinner-liquidity coins (NEAR/TAO) as unsuitable
+    - ETH/USD                # for this strategy type regardless of signal quality
+  perp_symbols:              # Kraken Futures perpetual codes for the two symbols above
+    BTC/USD: PF_XBTUSD
+    ETH/USD: PF_ETHUSD
+  funding_window: 168        # hourly settlements the z-score is computed over (1 week)
+  entry_zscore: 2.0          # only enter when funding is unusually elevated, not just positive
+  exit_zscore: 0.5           # close once the edge has reverted most of the way back to normal
 
 # The "council": extra bots that review each Charts signal before it is
 # allowed to execute, live-paper mode only (not used in backtests, since we

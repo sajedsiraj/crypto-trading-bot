@@ -32,17 +32,31 @@
       "snapshot_file": "dashboard_snapshot.json",
       "description": "4/10 SMA crossover, RSI filter"
     },
+    "momentum": {
+      "label": "Momentum",
+      "state_file": "momentum_state.json",
+      "snapshot_file": "momentum_dashboard_snapshot.json",
+      "description": "Time-series momentum, 96-candle trailing return"
+    },
+    "funding_carry": {
+      "label": "Funding Carry",
+      "state_file": "funding_carry_state.json",
+      "snapshot_file": "funding_carry_dashboard_snapshot.json",
+      "description": "BTC/ETH perpetual funding-rate carry (long spot, short perp)"
+    },
     "ifvg": {
-      "label": "IFVG",
+      "label": "IFVG (retired)",
       "state_file": "ifvg_state.json",
       "snapshot_file": "ifvg_dashboard_snapshot.json",
-      "description": "Inverse Fair Value Gap retest, 15m candles"
+      "description": "Inverse Fair Value Gap retest, 15m candles -- retired, no longer trading",
+      "retired": true
     },
     "crt": {
-      "label": "CRT",
+      "label": "CRT (retired)",
       "state_file": "crt_state.json",
       "snapshot_file": "crt_dashboard_snapshot.json",
-      "description": "Candle Range Theory, 15m range / 5m entry"
+      "description": "Candle Range Theory, 15m range / 5m entry -- retired, no longer trading",
+      "retired": true
     }
   }
 }
