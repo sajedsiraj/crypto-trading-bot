@@ -1,5 +1,5 @@
 {
-  "cash": 10121.960548504352,
+  "cash": 7793.909622348351,
   "position_qty": 0.0,
   "entry_price": 0.0,
   "positions": {
@@ -12,8 +12,8 @@
       "entry_price": 0.0
     },
     "TAO/USD": {
-      "qty": 0.0,
-      "entry_price": 0.0
+      "qty": 14.51338107987083,
+      "entry_price": 160.2468
     }
   },
   "trades": [
@@ -96,6 +96,14 @@
       "qty": 791.2455880152855,
       "reason": "ifvg_retest",
       "symbol": "NEAR/USD"
+    },
+    {
+      "timestamp": "2026-12-18 06:00:00",
+      "side": "buy",
+      "price": 160.2468,
+      "qty": 14.51338107987083,
+      "reason": "ifvg_retest",
+      "symbol": "TAO/USD"
     }
   ],
   "day_date": "2026-12-18",
