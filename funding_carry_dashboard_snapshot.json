@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-18T07:21:25.558231Z",
+  "market": {
+    "exchange": "kraken",
+    "symbol": "BTC/USD",
+    "timeframe": "15m",
+    "price": 44801.0,
+    "closed_candle_at": "2026-12-18 07:00:00",
+    "indicators": {
+      "sma_short": null,
+      "sma_long": null,
+      "rsi": null
+    }
+  },
+  "portfolio": {
+    "cash": 10000,
+    "position_qty": 0.0,
+    "equity": 10000.0,
+    "positions": {}
+  },
+  "indicators": {
+    "sma_short": null,
+    "sma_long": null,
+    "rsi": null
+  },
+  "decision": {
+    "signal": "hold",
+    "action": "hold",
+    "reason": "Funding is within its normal range (no elevated z-score)."
+  },
+  "council": {
+    "evaluated": false,
+    "approved": null,
+    "transcript": []
+  },
+  "markets": {
+    "BTC/USD": {
+      "exchange": "kraken",
+      "symbol": "BTC/USD",
+      "timeframe": "15m",
+      "price": 44801.0,
+      "closed_candle_at": "2026-12-18 07:00:00",
+      "indicators": {
+        "sma_short": null,
+        "sma_long": null,
+        "rsi": null
+      }
+    },
+    "ETH/USD": {
+      "exchange": "kraken",
+      "symbol": "ETH/USD",
+      "timeframe": "15m",
+      "price": 1428.37,
+      "closed_candle_at": "2026-12-18 07:00:00",
+      "indicators": {
+        "sma_short": null,
+        "sma_long": null,
+        "rsi": null
+      }
+    }
+  },
+  "decisions": {
+    "BTC/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "Funding is within its normal range (no elevated z-score)."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    },
+    "ETH/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "Funding is within its normal range (no elevated z-score)."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    }
+  },
+  "equity_history": [
+    {
+      "at": "2026-12-18T07:21:25.558231Z",
+      "equity": 10000.0
+    }
+  ]
+}
