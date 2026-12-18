@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T02:16:18.187924Z",
+  "updated_at": "2026-12-18T02:44:51.730569Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44921.5,
-    "closed_candle_at": "2026-12-18 02:10:00",
+    "price": 44319.4,
+    "closed_candle_at": "2026-12-18 02:35:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,9 +14,9 @@
     }
   },
   "portfolio": {
-    "cash": 7666.685428175426,
-    "position_qty": 0.04987494730174236,
-    "equity": 9907.142873390645,
+    "cash": 9874.902739880821,
+    "position_qty": 0.0,
+    "equity": 9874.902739880821,
     "positions": {}
   },
   "indicators": {
@@ -26,8 +26,8 @@
   },
   "decision": {
     "signal": "hold",
-    "action": "hold",
-    "reason": "No swept-and-reclaimed range on the last closed candle."
+    "action": "stop_loss",
+    "reason": "The price hit the stop loss. No swept-and-reclaimed range on the last closed candle."
   },
   "council": {
     "evaluated": false,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44921.5,
-      "closed_candle_at": "2026-12-18 02:10:00",
+      "price": 44319.4,
+      "closed_candle_at": "2026-12-18 02:35:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1439.76,
-      "closed_candle_at": "2026-12-18 02:10:00",
+      "price": 1415.69,
+      "closed_candle_at": "2026-12-18 02:35:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,8 +63,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2466,
-      "closed_candle_at": "2026-12-18 02:10:00",
+      "price": 2.2249,
+      "closed_candle_at": "2026-12-18 02:35:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -75,8 +75,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 160.1156,
-      "closed_candle_at": "2026-12-18 02:10:00",
+      "price": 158.4538,
+      "closed_candle_at": "2026-12-18 02:35:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -88,8 +88,8 @@
     "BTC/USD": {
       "decision": {
         "signal": "hold",
-        "action": "hold",
-        "reason": "No swept-and-reclaimed range on the last closed candle."
+        "action": "stop_loss",
+        "reason": "The price hit the stop loss. No swept-and-reclaimed range on the last closed candle."
       },
       "council": {
         "evaluated": false,
@@ -434,6 +434,10 @@
     {
       "at": "2026-12-18T02:16:18.187924Z",
       "equity": 9907.142873390645
+    },
+    {
+      "at": "2026-12-18T02:44:51.730569Z",
+      "equity": 9874.902739880821
     }
   ]
 }
