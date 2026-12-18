@@ -1,5 +1,5 @@
 {
-  "cash": 6317.368937519276,
+  "cash": 8195.499788155572,
   "position_qty": 0.0,
   "entry_price": 0.0,
   "positions": {
@@ -12,8 +12,8 @@
       "entry_price": 0.0
     },
     "ETH/USD": {
-      "qty": 1.3200098729833412,
-      "entry_price": 1428.11
+      "qty": 0.0,
+      "entry_price": 0.0
     }
   },
   "trades": [
@@ -77,6 +77,14 @@
       "timestamp": "2026-12-18 08:30:00",
       "side": "buy",
       "price": 1428.11,
+      "qty": 1.3200098729833412,
+      "reason": "signal",
+      "symbol": "ETH/USD"
+    },
+    {
+      "timestamp": "2026-12-18 10:00:00",
+      "side": "sell",
+      "price": 1424.24,
       "qty": 1.3200098729833412,
       "reason": "signal",
       "symbol": "ETH/USD"
