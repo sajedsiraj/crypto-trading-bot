@@ -1,5 +1,5 @@
 {
-  "cash": 8204.375243531527,
+  "cash": 6317.368937519276,
   "position_qty": 0.0,
   "entry_price": 0.0,
   "positions": {
@@ -10,6 +10,10 @@
     "NEAR/USD": {
       "qty": 0.0,
       "entry_price": 0.0
+    },
+    "ETH/USD": {
+      "qty": 1.3200098729833412,
+      "entry_price": 1428.11
     }
   },
   "trades": [
@@ -68,6 +72,14 @@
       "qty": 1014.1525806203343,
       "reason": "signal",
       "symbol": "NEAR/USD"
+    },
+    {
+      "timestamp": "2026-12-18 08:30:00",
+      "side": "buy",
+      "price": 1428.11,
+      "qty": 1.3200098729833412,
+      "reason": "signal",
+      "symbol": "ETH/USD"
     }
   ],
   "day_date": "2026-12-18",
