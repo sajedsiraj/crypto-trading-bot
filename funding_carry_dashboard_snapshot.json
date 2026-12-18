@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T19:16:06.371794Z",
+  "updated_at": "2026-12-18T20:16:30.495136Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45803.7,
-    "closed_candle_at": "2026-12-18 19:00:00",
+    "price": 45597.8,
+    "closed_candle_at": "2026-12-18 20:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -25,9 +25,9 @@
     "rsi": null
   },
   "decision": {
-    "signal": "close",
-    "action": "closed",
-    "reason": "Funding z-score 0.36 reverted (or flipped sign) -- closing the carry position."
+    "signal": "hold",
+    "action": "hold",
+    "reason": "Funding is within its normal range (no elevated z-score)."
   },
   "council": {
     "evaluated": false,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45803.7,
-      "closed_candle_at": "2026-12-18 19:00:00",
+      "price": 45597.8,
+      "closed_candle_at": "2026-12-18 20:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1498.89,
-      "closed_candle_at": "2026-12-18 19:00:00",
+      "price": 1497.82,
+      "closed_candle_at": "2026-12-18 20:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,9 +63,9 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "close",
-        "action": "closed",
-        "reason": "Funding z-score 0.36 reverted (or flipped sign) -- closing the carry position."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "Funding is within its normal range (no elevated z-score)."
       },
       "council": {
         "evaluated": false,
@@ -75,9 +75,9 @@
     },
     "ETH/USD": {
       "decision": {
-        "signal": "close",
-        "action": "closed",
-        "reason": "Funding z-score 0.22 reverted (or flipped sign) -- closing the carry position."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "Funding is within its normal range (no elevated z-score)."
       },
       "council": {
         "evaluated": false,
@@ -145,6 +145,10 @@
     },
     {
       "at": "2026-12-18T19:16:06.371794Z",
+      "equity": 9992.905205448977
+    },
+    {
+      "at": "2026-12-18T20:16:30.495136Z",
       "equity": 9992.905205448977
     }
   ]
