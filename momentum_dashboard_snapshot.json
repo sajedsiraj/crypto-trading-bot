@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-18T07:21:30.251855Z",
+  "market": {
+    "exchange": "kraken",
+    "symbol": "BTC/USD",
+    "timeframe": "15m",
+    "price": 44801.0,
+    "closed_candle_at": "2026-12-18 07:00:00",
+    "indicators": {
+      "sma_short": null,
+      "sma_long": null,
+      "rsi": null
+    }
+  },
+  "portfolio": {
+    "cash": 5929.0,
+    "position_qty": 0.0,
+    "equity": 9993.777726876517,
+    "positions": {
+      "ETH/USD": {
+        "qty": 1.6068618743574858,
+        "entry_price": 1429.93,
+        "value": 2295.193295476002
+      },
+      "TAO/USD": {
+        "qty": 11.0726292995544,
+        "entry_price": 159.784,
+        "value": 1769.584431400516
+      }
+    }
+  },
+  "indicators": {
+    "sma_short": null,
+    "sma_long": null,
+    "rsi": null
+  },
+  "decision": {
+    "signal": "sell",
+    "action": "no_position",
+    "reason": "The bot received a sell signal with nothing to sell."
+  },
+  "council": {
+    "evaluated": true,
+    "approved": true,
+    "transcript": [
+      {
+        "bot": "Scout",
+        "text": "Volume 0.3x average \u2014 nothing unusual."
+      },
+      {
+        "bot": "News",
+        "text": "[rule-based] No risk headlines in the last 6h."
+      },
+      {
+        "bot": "Sentiment",
+        "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+      },
+      {
+        "bot": "Skeptic",
+        "text": "Sell/exit signal \u2014 no veto needed."
+      },
+      {
+        "bot": "Chief",
+        "text": "Order approved."
+      }
+    ]
+  },
+  "markets": {
+    "BTC/USD": {
+      "exchange": "kraken",
+      "symbol": "BTC/USD",
+      "timeframe": "15m",
+      "price": 44801.0,
+      "closed_candle_at": "2026-12-18 07:00:00",
+      "indicators": {
+        "sma_short": null,
+        "sma_long": null,
+        "rsi": null
+      }
+    },
+    "ETH/USD": {
+      "exchange": "kraken",
+      "symbol": "ETH/USD",
+      "timeframe": "15m",
+      "price": 1428.37,
+      "closed_candle_at": "2026-12-18 07:00:00",
+      "indicators": {
+        "sma_short": null,
+        "sma_long": null,
+        "rsi": null
+      }
+    },
+    "NEAR/USD": {
+      "exchange": "kraken",
+      "symbol": "NEAR/USD",
+      "timeframe": "15m",
+      "price": 2.2656,
+      "closed_candle_at": "2026-12-18 07:00:00",
+      "indicators": {
+        "sma_short": null,
+        "sma_long": null,
+        "rsi": null
+      }
+    },
+    "TAO/USD": {
+      "exchange": "kraken",
+      "symbol": "TAO/USD",
+      "timeframe": "15m",
+      "price": 159.8161,
+      "closed_candle_at": "2026-12-18 07:00:00",
+      "indicators": {
+        "sma_short": null,
+        "sma_long": null,
+        "rsi": null
+      }
+    }
+  },
+  "decisions": {
+    "BTC/USD": {
+      "decision": {
+        "signal": "sell",
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
+      },
+      "council": {
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.3x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Sell/exit signal \u2014 no veto needed."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
+      }
+    },
+    "ETH/USD": {
+      "decision": {
+        "signal": "buy",
+        "action": "bought",
+        "reason": "The trailing return turned positive beyond the deadband."
+      },
+      "council": {
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.4x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
+      }
+    },
+    "NEAR/USD": {
+      "decision": {
+        "signal": "sell",
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
+      },
+      "council": {
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 1.3x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Sell/exit signal \u2014 no veto needed."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
+      }
+    },
+    "TAO/USD": {
+      "decision": {
+        "signal": "buy",
+        "action": "bought",
+        "reason": "The trailing return turned positive beyond the deadband."
+      },
+      "council": {
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 1.4x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
+      }
+    }
+  },
+  "equity_history": [
+    {
+      "at": "2026-12-18T07:21:30.251855Z",
+      "equity": 9993.777726876517
+    }
+  ]
+}
