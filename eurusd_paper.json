@@ -13,7 +13,7 @@
   "count": 88,
   "price": 1.07271,
   "audusd": 0.64725,
-  "checked": 1797578453,
+  "checked": 1797578479,
   "limit": 30,
   "peers": {
     "sr": {
@@ -136,7 +136,7 @@
       "price": 1.07271,
       "audusd": 0.64725,
       "limit": 30,
-      "checked": 1797578453
+      "checked": 1797578479
     },
     "vwap": {
       "start": 1797321203,
@@ -185,7 +185,7 @@
       "price": 1.07271,
       "audusd": 0.64725,
       "limit": 30,
-      "checked": 1797578453
+      "checked": 1797578479
     },
     "zones": {
       "start": 1797321203,
@@ -330,7 +330,7 @@
       "price": 1.07271,
       "audusd": 0.64725,
       "limit": 30,
-      "checked": 1797578453
+      "checked": 1797578479
     },
     "session": {
       "start": 1797578453,
@@ -441,7 +441,7 @@
       "audusd": 0.64725,
       "last_window": 1797577200,
       "limit": 30,
-      "checked": 1797578453
+      "checked": 1797578479
     }
   },
   "key": "london",
