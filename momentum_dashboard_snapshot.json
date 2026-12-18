@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T22:29:55.256829Z",
+  "updated_at": "2026-12-18T23:16:36.655635Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45755.0,
-    "closed_candle_at": "2026-12-18 22:00:00",
+    "price": 45633.0,
+    "closed_candle_at": "2026-12-18 23:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,19 +14,24 @@
     }
   },
   "portfolio": {
-    "cash": 6275.499761568565,
-    "position_qty": 0.0,
-    "equity": 9972.621158925476,
+    "cash": 3720.7438086340026,
+    "position_qty": 0.031567160053671675,
+    "equity": 9966.799321125534,
     "positions": {
       "ETH/USD": {
         "qty": 1.5405424379098875,
         "entry_price": 1486.7,
-        "value": 2334.3685507404734
+        "value": 2335.1696328081866
+      },
+      "TAO/USD": {
+        "qty": 6.7646395736914435,
+        "entry_price": 164.1299,
+        "value": 1111.3450474988756
       },
       "NEAR/USD": {
         "qty": 580.6608064325021,
         "entry_price": 2.3386,
-        "value": 1362.7528466164392
+        "value": 1359.0366174552712
       }
     }
   },
@@ -37,16 +42,16 @@
   },
   "decision": {
     "signal": "buy",
-    "action": "blocked",
-    "reason": "The trade review blocked this buy. See Strategy for details."
+    "action": "bought",
+    "reason": "The trailing return turned positive beyond the deadband."
   },
   "council": {
     "evaluated": true,
-    "approved": false,
+    "approved": true,
     "transcript": [
       {
         "bot": "Scout",
-        "text": "Volume 0.4x average \u2014 nothing unusual."
+        "text": "Volume 0.2x average \u2014 nothing unusual."
       },
       {
         "bot": "News",
@@ -58,11 +63,11 @@
       },
       {
         "bot": "Skeptic",
-        "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+        "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
       },
       {
         "bot": "Chief",
-        "text": "Order blocked."
+        "text": "Order approved."
       }
     ]
   },
@@ -71,8 +76,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45755.0,
-      "closed_candle_at": "2026-12-18 22:00:00",
+      "price": 45633.0,
+      "closed_candle_at": "2026-12-18 23:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -83,8 +88,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1515.29,
-      "closed_candle_at": "2026-12-18 22:00:00",
+      "price": 1515.81,
+      "closed_candle_at": "2026-12-18 23:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -95,8 +100,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3469,
-      "closed_candle_at": "2026-12-18 22:00:00",
+      "price": 2.3405,
+      "closed_candle_at": "2026-12-18 23:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -107,8 +112,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 164.1032,
-      "closed_candle_at": "2026-12-18 22:00:00",
+      "price": 164.2874,
+      "closed_candle_at": "2026-12-18 23:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -120,16 +125,16 @@
     "BTC/USD": {
       "decision": {
         "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "action": "bought",
+        "reason": "The trailing return turned positive beyond the deadband."
       },
       "council": {
         "evaluated": true,
-        "approved": false,
+        "approved": true,
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.4x average \u2014 nothing unusual."
+            "text": "Volume 0.2x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -141,11 +146,11 @@
           },
           {
             "bot": "Skeptic",
-            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
           },
           {
             "bot": "Chief",
-            "text": "Order blocked."
+            "text": "Order approved."
           }
         ]
       }
@@ -162,7 +167,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.7x average \u2014 nothing unusual."
+            "text": "Volume 0.2x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -186,16 +191,16 @@
     "NEAR/USD": {
       "decision": {
         "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
       },
       "council": {
         "evaluated": true,
-        "approved": false,
+        "approved": true,
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.3x average \u2014 nothing unusual."
+            "text": "Volume 0.1x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -207,11 +212,11 @@
           },
           {
             "bot": "Skeptic",
-            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
           },
           {
             "bot": "Chief",
-            "text": "Order blocked."
+            "text": "Order approved."
           }
         ]
       }
@@ -219,16 +224,16 @@
     "TAO/USD": {
       "decision": {
         "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "action": "bought",
+        "reason": "The trailing return turned positive beyond the deadband."
       },
       "council": {
         "evaluated": true,
-        "approved": false,
+        "approved": true,
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.8x average \u2014 nothing unusual."
+            "text": "Volume 0.2x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -240,11 +245,11 @@
           },
           {
             "bot": "Skeptic",
-            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
           },
           {
             "bot": "Chief",
-            "text": "Order blocked."
+            "text": "Order approved."
           }
         ]
       }
@@ -322,6 +327,10 @@
     {
       "at": "2026-12-18T22:29:55.256829Z",
       "equity": 9972.621158925476
+    },
+    {
+      "at": "2026-12-18T23:16:36.655635Z",
+      "equity": 9966.799321125534
     }
   ]
 }
