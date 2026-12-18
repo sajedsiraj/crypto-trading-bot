@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T03:16:24.426354Z",
+  "updated_at": "2026-12-18T04:16:49.783381Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44427.1,
-    "closed_candle_at": "2026-12-18 03:00:00",
+    "price": 44660.4,
+    "closed_candle_at": "2026-12-18 04:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44427.1,
-      "closed_candle_at": "2026-12-18 03:00:00",
+      "price": 44660.4,
+      "closed_candle_at": "2026-12-18 04:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1418.08,
-      "closed_candle_at": "2026-12-18 03:00:00",
+      "price": 1425.53,
+      "closed_candle_at": "2026-12-18 04:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,8 +63,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2375,
-      "closed_candle_at": "2026-12-18 03:00:00",
+      "price": 2.246,
+      "closed_candle_at": "2026-12-18 04:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -75,8 +75,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 158.6957,
-      "closed_candle_at": "2026-12-18 03:00:00",
+      "price": 159.1939,
+      "closed_candle_at": "2026-12-18 04:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -99,101 +99,38 @@
     },
     "ETH/USD": {
       "decision": {
-        "signal": "sell",
-        "action": "no_position",
-        "reason": "The bot received a sell signal with nothing to sell."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "No invalidated FVG retest on the last closed candle."
       },
       "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.5x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Sell/exit signal \u2014 no veto needed."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "NEAR/USD": {
       "decision": {
-        "signal": "sell",
-        "action": "sold",
-        "reason": "A bearish IFVG retest held at $2.24-$2.25."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "No invalidated FVG retest on the last closed candle."
       },
       "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.2x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Sell/exit signal \u2014 no veto needed."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "TAO/USD": {
       "decision": {
-        "signal": "sell",
-        "action": "no_position",
-        "reason": "The bot received a sell signal with nothing to sell."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "No invalidated FVG retest on the last closed candle."
       },
       "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 1.6x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"North Korean hackers\u2019 record $8B haul, AI IPOs could hit crypto: Asia Express\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 8 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Sell/exit signal \u2014 no veto needed."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     }
   },
@@ -508,6 +445,10 @@
     },
     {
       "at": "2026-12-18T03:16:24.426354Z",
+      "equity": 10121.960548504352
+    },
+    {
+      "at": "2026-12-18T04:16:49.783381Z",
       "equity": 10121.960548504352
     }
   ]
