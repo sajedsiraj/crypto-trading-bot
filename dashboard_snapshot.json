@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T21:16:23.778353Z",
+  "updated_at": "2026-12-18T22:16:19.960326Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45531.3,
-    "closed_candle_at": "2026-12-18 21:00:00",
+    "price": 45918.6,
+    "closed_candle_at": "2026-12-18 22:00:00",
     "indicators": {
-      "sma_short": 45568.15,
-      "sma_long": 45647.14,
-      "rsi": 43.19661458333314
+      "sma_short": 45794.075,
+      "sma_long": 45677.58,
+      "rsi": 51.127252792434774
     }
   },
   "portfolio": {
     "cash": 6310.53483687979,
     "position_qty": 0.0,
-    "equity": 10058.00600642468,
+    "equity": 10116.582111608997,
     "positions": {
       "TAO/USD": {
         "qty": 11.023422655044401,
         "entry_price": 160.2468,
-        "value": 1792.8803261998555
+        "value": 1811.3313310398687
       },
       "ETH/USD": {
         "qty": 1.3082849802511591,
         "entry_price": 1439.35,
-        "value": 1954.5908433450343
+        "value": 1994.7159436893373
       }
     }
   },
   "indicators": {
-    "sma_short": 45568.15,
-    "sma_long": 45647.14,
-    "rsi": 43.19661458333314
+    "sma_short": 45794.075,
+    "sma_long": 45677.58,
+    "rsi": 51.127252792434774
   },
   "decision": {
     "signal": "hold",
@@ -50,48 +50,48 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45531.3,
-      "closed_candle_at": "2026-12-18 21:00:00",
+      "price": 45918.6,
+      "closed_candle_at": "2026-12-18 22:00:00",
       "indicators": {
-        "sma_short": 45568.15,
-        "sma_long": 45647.14,
-        "rsi": 43.19661458333314
+        "sma_short": 45794.075,
+        "sma_long": 45677.58,
+        "rsi": 51.127252792434774
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1494.01,
-      "closed_candle_at": "2026-12-18 21:00:00",
+      "price": 1524.68,
+      "closed_candle_at": "2026-12-18 22:00:00",
       "indicators": {
-        "sma_short": 1496.1025,
-        "sma_long": 1497.2069999999999,
-        "rsi": 45.02476361999097
+        "sma_short": 1513.4825,
+        "sma_long": 1503.2679999999998,
+        "rsi": 64.99628252788077
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3295,
-      "closed_candle_at": "2026-12-18 21:00:00",
+      "price": 2.3629,
+      "closed_candle_at": "2026-12-18 22:00:00",
       "indicators": {
-        "sma_short": 2.333825,
-        "sma_long": 2.33705,
-        "rsi": 48.753894080997014
+        "sma_short": 2.3463249999999998,
+        "sma_long": 2.34074,
+        "rsi": 60.942100098135505
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 162.6428,
-      "closed_candle_at": "2026-12-18 21:00:00",
+      "price": 164.3166,
+      "closed_candle_at": "2026-12-18 22:00:00",
       "indicators": {
-        "sma_short": 163.064275,
-        "sma_long": 162.62172999999999,
-        "rsi": 41.05696088045156
+        "sma_short": 163.76794999999998,
+        "sma_long": 162.94219,
+        "rsi": 51.04691994471215
       }
     }
   },
@@ -122,29 +122,17 @@
     },
     "NEAR/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
-      },
-      "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
-      }
-    },
-    "TAO/USD": {
-      "decision": {
         "signal": "buy",
-        "action": "already_positioned",
-        "reason": "The bot buys only when there\u2019s no open position."
+        "action": "blocked",
+        "reason": "The trade review blocked this buy. See Strategy for details."
       },
       "council": {
         "evaluated": true,
-        "approved": true,
+        "approved": false,
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 1.1x average \u2014 nothing unusual."
+            "text": "Volume 0.3x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -156,13 +144,25 @@
           },
           {
             "bot": "Skeptic",
-            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
           },
           {
             "bot": "Chief",
-            "text": "Order approved."
+            "text": "Order blocked."
           }
         ]
+      }
+    },
+    "TAO/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     }
   },
@@ -570,6 +570,10 @@
     {
       "at": "2026-12-18T21:16:23.778353Z",
       "equity": 10058.00600642468
+    },
+    {
+      "at": "2026-12-18T22:16:19.960326Z",
+      "equity": 10116.582111608997
     }
   ]
 }
