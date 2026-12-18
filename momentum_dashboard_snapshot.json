@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T20:16:22.912102Z",
+  "updated_at": "2026-12-18T21:16:35.487248Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45606.7,
-    "closed_candle_at": "2026-12-18 20:00:00",
+    "price": 45526.0,
+    "closed_candle_at": "2026-12-18 21:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,17 +16,17 @@
   "portfolio": {
     "cash": 6275.499761568565,
     "position_qty": 0.0,
-    "equity": 9942.746512422385,
+    "equity": 9929.503836449143,
     "positions": {
       "ETH/USD": {
         "qty": 1.5405424379098875,
         "entry_price": 1486.7,
-        "value": 2307.4552743501877
+        "value": 2301.3547262960647
       },
       "NEAR/USD": {
         "qty": 580.6608064325021,
         "entry_price": 2.3386,
-        "value": 1359.7914765036335
+        "value": 1352.6493485845135
       }
     }
   },
@@ -46,7 +46,7 @@
     "transcript": [
       {
         "bot": "Scout",
-        "text": "Volume 0.4x average \u2014 nothing unusual."
+        "text": "Volume 0.6x average \u2014 nothing unusual."
       },
       {
         "bot": "News",
@@ -71,8 +71,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45606.7,
-      "closed_candle_at": "2026-12-18 20:00:00",
+      "price": 45526.0,
+      "closed_candle_at": "2026-12-18 21:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -83,8 +83,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1497.82,
-      "closed_candle_at": "2026-12-18 20:00:00",
+      "price": 1493.86,
+      "closed_candle_at": "2026-12-18 21:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -95,8 +95,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3418,
-      "closed_candle_at": "2026-12-18 20:00:00",
+      "price": 2.3295,
+      "closed_candle_at": "2026-12-18 21:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -107,8 +107,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 161.8702,
-      "closed_candle_at": "2026-12-18 20:00:00",
+      "price": 162.584,
+      "closed_candle_at": "2026-12-18 21:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -129,7 +129,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.4x average \u2014 nothing unusual."
+            "text": "Volume 0.6x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -152,42 +152,21 @@
     },
     "ETH/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The trailing return is inside the no-trade deadband."
       },
       "council": {
-        "evaluated": true,
-        "approved": false,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 1.0x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order blocked."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "NEAR/USD": {
       "decision": {
         "signal": "buy",
-        "action": "bought",
-        "reason": "The trailing return turned positive beyond the deadband."
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
       },
       "council": {
         "evaluated": true,
@@ -195,7 +174,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.8x average \u2014 nothing unusual."
+            "text": "Volume 0.9x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -218,35 +197,14 @@
     },
     "TAO/USD": {
       "decision": {
-        "signal": "sell",
-        "action": "sold",
-        "reason": "The trailing return turned negative beyond the deadband."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The trailing return is inside the no-trade deadband."
       },
       "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 2.1x average \u2014 flagged, watch for a real move."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Sell/exit signal \u2014 no veto needed."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     }
   },
@@ -314,6 +272,10 @@
     {
       "at": "2026-12-18T20:16:22.912102Z",
       "equity": 9942.746512422385
+    },
+    {
+      "at": "2026-12-18T21:16:35.487248Z",
+      "equity": 9929.503836449143
     }
   ]
 }
