@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T01:38:26.807164Z",
+  "updated_at": "2026-12-19T02:16:27.081929Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 47032.7,
-    "closed_candle_at": "2026-12-19 01:15:00",
+    "price": 47105.2,
+    "closed_candle_at": "2026-12-19 02:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,22 +16,22 @@
   "portfolio": {
     "cash": 3720.7438086340026,
     "position_qty": 0.031567160053671675,
-    "equity": 10164.33345691325,
+    "equity": 10182.709848538809,
     "positions": {
       "ETH/USD": {
         "qty": 1.5405424379098875,
         "entry_price": 1486.7,
-        "value": 2408.4994528526972
+        "value": 2411.303240089693
       },
       "TAO/USD": {
         "qty": 6.7646395736914435,
         "entry_price": 164.1299,
-        "value": 1147.8152488325184
+        "value": 1146.9311104402368
       },
       "NEAR/USD": {
         "qty": 580.6608064325021,
         "entry_price": 2.3386,
-        "value": 1402.586177937709
+        "value": 1416.754301614662
       }
     }
   },
@@ -51,7 +51,7 @@
     "transcript": [
       {
         "bot": "Scout",
-        "text": "Volume 3.3x average \u2014 flagged, watch for a real move."
+        "text": "Volume 0.6x average \u2014 nothing unusual."
       },
       {
         "bot": "News",
@@ -76,8 +76,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 47032.7,
-      "closed_candle_at": "2026-12-19 01:15:00",
+      "price": 47105.2,
+      "closed_candle_at": "2026-12-19 02:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -88,8 +88,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1563.41,
-      "closed_candle_at": "2026-12-19 01:15:00",
+      "price": 1565.23,
+      "closed_candle_at": "2026-12-19 02:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -100,8 +100,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.4155,
-      "closed_candle_at": "2026-12-19 01:15:00",
+      "price": 2.4399,
+      "closed_candle_at": "2026-12-19 02:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -112,8 +112,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 169.6787,
-      "closed_candle_at": "2026-12-19 01:15:00",
+      "price": 169.548,
+      "closed_candle_at": "2026-12-19 02:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -134,7 +134,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 3.3x average \u2014 flagged, watch for a real move."
+            "text": "Volume 0.6x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -158,16 +158,16 @@
     "ETH/USD": {
       "decision": {
         "signal": "buy",
-        "action": "already_positioned",
-        "reason": "The bot buys only when there\u2019s no open position."
+        "action": "blocked",
+        "reason": "The trade review blocked this buy. See Strategy for details."
       },
       "council": {
         "evaluated": true,
-        "approved": true,
+        "approved": false,
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 1.7x average \u2014 nothing unusual."
+            "text": "Volume 0.4x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -179,11 +179,11 @@
           },
           {
             "bot": "Skeptic",
-            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
           },
           {
             "bot": "Chief",
-            "text": "Order approved."
+            "text": "Order blocked."
           }
         ]
       }
@@ -200,7 +200,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 2.5x average \u2014 flagged, watch for a real move."
+            "text": "Volume 1.1x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -233,7 +233,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 2.7x average \u2014 flagged, watch for a real move."
+            "text": "Volume 0.5x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -343,6 +343,10 @@
     {
       "at": "2026-12-19T01:38:26.807164Z",
       "equity": 10164.33345691325
+    },
+    {
+      "at": "2026-12-19T02:16:27.081929Z",
+      "equity": 10182.709848538809
     }
   ]
 }
