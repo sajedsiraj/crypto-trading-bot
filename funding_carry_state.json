@@ -1,5 +1,5 @@
 {
-  "cash": 5940.433866371527,
+  "cash": 5945.8759088591605,
   "position_qty": 0.04874334372259621,
   "entry_price": 47105.3,
   "positions": {
@@ -69,19 +69,26 @@
       "pnl_pct": -0.0709479455102337
     }
   ],
+  "meta": {
+    "benchmark": {
+      "symbol": "BTC/USD",
+      "start": "2026-12-18T07:21:25.558231",
+      "start_price": 44771.0
+    }
+  },
   "carry": {
     "BTC/USD": {
       "perp_entry": 47117.19803079191,
-      "last_perp_pnl": 6.588653915999267,
-      "funding_collected": 0.13417267734686192,
-      "last_checked_at": 1797653771.0945559,
+      "last_perp_pnl": 9.774656030704648,
+      "funding_collected": 0.15790334657026894,
+      "last_checked_at": 1797655433.1143787,
       "entry_zscore": 4.640079055714566
     },
     "ETH/USD": {
       "perp_entry": 1565.66309547427,
-      "last_perp_pnl": 8.824650486717038,
-      "funding_collected": 0.09289298076562905,
-      "last_checked_at": 1797653771.0945559,
+      "last_perp_pnl": 11.033405092067058,
+      "funding_collected": 0.11644807912053232,
+      "last_checked_at": 1797655433.1143787,
       "entry_zscore": 3.338186336079771
     }
   }
