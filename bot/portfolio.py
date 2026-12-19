@@ -33,6 +33,10 @@ class PaperPortfolio:
     daily_history: list = field(default_factory=list)
     positions: dict = field(default_factory=dict)
     primary_symbol: str = "BTC/USD"
+    # Free-form per-bot bookkeeping that must survive between runs (e.g. the
+    # BTC buy-and-hold benchmark start, or the momentum bot's last daily
+    # rebalance date). Persisted as-is.
+    meta: dict = field(default_factory=dict)
 
     def _get_qty_entry(self, symbol: str):
         if symbol == self.primary_symbol:
@@ -98,6 +102,39 @@ class PaperPortfolio:
         self.trades.append(Trade(str(timestamp), "sell", price, qty, reason, symbol))
         self._set_qty_entry(symbol, 0.0, 0.0)
 
+    def buy_value(self, timestamp, price: float, spend: float, reason: str = "rebalance", symbol: str = None):
+        """Spend `spend` USD (fee included) on `symbol`, adding to any open
+        position at a quantity-weighted average entry price. Used by bots
+        that size positions to a target weight instead of a fixed % of cash."""
+        symbol = symbol or self.primary_symbol
+        spend = min(spend, self.cash)
+        if spend <= 0 or price <= 0:
+            return
+        fee = spend * self.taker_fee_pct
+        new_qty = (spend - fee) / price
+        qty, entry = self._get_qty_entry(symbol)
+        total_qty = qty + new_qty
+        avg_entry = (qty * entry + new_qty * price) / total_qty
+        self.cash -= spend
+        self._set_qty_entry(symbol, total_qty, avg_entry)
+        self.trades.append(Trade(str(timestamp), "buy", price, new_qty, reason, symbol))
+
+    def sell_qty(self, timestamp, price: float, qty_to_sell: float, reason: str = "rebalance", symbol: str = None):
+        """Sell part (or all) of an open position; the entry price of what
+        remains is unchanged."""
+        symbol = symbol or self.primary_symbol
+        qty, entry = self._get_qty_entry(symbol)
+        qty_to_sell = min(qty_to_sell, qty)
+        if qty_to_sell <= 0:
+            return
+        if qty - qty_to_sell < qty * 1e-9:
+            qty_to_sell = qty
+        proceeds = qty_to_sell * price
+        self.cash += proceeds - proceeds * self.taker_fee_pct
+        self.trades.append(Trade(str(timestamp), "sell", price, qty_to_sell, reason, symbol))
+        remaining = qty - qty_to_sell
+        self._set_qty_entry(symbol, remaining, entry if remaining > 0 else 0.0)
+
     def check_stop_loss(self, timestamp, price: float, symbol: str = None):
         symbol = symbol or self.primary_symbol
         qty, entry_price = self._get_qty_entry(symbol)
@@ -130,6 +167,7 @@ class PaperPortfolio:
             "day_date": self.day_date,
             "day_start_equity": self.day_start_equity,
             "daily_history": self.daily_history,
+            "meta": self.meta,
         }
 
     @classmethod
@@ -142,4 +180,5 @@ class PaperPortfolio:
         p.day_date = data.get("day_date", "")
         p.day_start_equity = data.get("day_start_equity", 0.0)
         p.daily_history = data.get("daily_history", [])
+        p.meta = data.get("meta", {}) or {}
         return p

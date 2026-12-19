@@ -36,6 +36,7 @@ from .data import (
 from .funding_carry_strategy import generate_signal
 from .portfolio import PaperPortfolio
 from .dashboard import write_snapshot
+from .benchmark import ensure_benchmark
 
 
 def _load(state_path: Path, cfg: dict, primary_symbol: str):
@@ -145,6 +146,7 @@ def run_live_funding_carry(cfg: dict, max_iterations: int | None = None):
     poll_seconds = cfg["live"]["poll_seconds"]
 
     portfolio, carry = _load(state_path, cfg, primary_symbol)
+    ensure_benchmark(portfolio, exchange, Path(s["snapshot_file"]))
 
     iterations = 0
     while max_iterations is None or iterations < max_iterations:

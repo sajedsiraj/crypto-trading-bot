@@ -7,6 +7,7 @@ from .strategy import add_indicators, generate_signal
 from .portfolio import PaperPortfolio
 from .council import run_council, print_transcript
 from .dashboard import write_snapshot
+from .benchmark import ensure_benchmark
 
 
 def load_or_init_portfolio(state_path: Path, cfg: dict, primary_symbol: str) -> PaperPortfolio:
@@ -58,7 +59,10 @@ def _decide_and_trade(symbol, df, portfolio, cfg, prices, last_seen_ts, council_
             entry_price = latest_closed["close"]
             stop_price = entry_price * (1 - r["stop_loss_pct"])
             resistance = df["high"].iloc[:-1].tail(20).max()
-            target_price = max(resistance, entry_price * (1 + r["stop_loss_pct"] * r["min_risk_reward"]))
+            # The real nearby target: recent resistance. (It used to be floored at
+            # entry + stop*min_risk_reward, which made the reward/risk check
+            # impossible to fail.)
+            target_price = resistance
 
             approved = True
             if council_enabled:
@@ -116,6 +120,7 @@ def run_live_paper(cfg: dict, max_iterations: int | None = None):
     poll_seconds = cfg["live"]["poll_seconds"]
 
     portfolio = load_or_init_portfolio(state_path, cfg, primary_symbol)
+    ensure_benchmark(portfolio, exchange, state_path.with_name("dashboard_snapshot.json"))
     last_seen_ts: dict = {}
 
     iterations = 0

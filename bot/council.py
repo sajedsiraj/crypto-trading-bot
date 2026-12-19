@@ -104,7 +104,7 @@ def skeptic_review(
     risk = entry_price - stop_price
     reward = target_price - entry_price
     rr = reward / risk if risk > 0 else 0
-    if rr < min_risk_reward:
+    if min_risk_reward and rr < min_risk_reward:
         return (
             BotMessage("Skeptic", f"Against. Risk:reward is {rr:.2f}:1, below the {min_risk_reward:.1f}:1 minimum. Blocked."),
             False,

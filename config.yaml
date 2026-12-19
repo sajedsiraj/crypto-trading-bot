@@ -23,7 +23,9 @@ risk:
                              # instead of the first signal eating the whole balance
   stop_loss_pct: 0.03       # sell if price falls this much below entry
   taker_fee_pct: 0.001      # simulated exchange fee per trade (0.1%)
-  min_risk_reward: 1.2      # Skeptic blocks a buy if reward/risk is below this
+  min_risk_reward: 0        # 0 = off. Research found a reward/risk gate adds no edge on its
+                             # own (and the old version could never fail); the true ratio
+                             # (target = recent resistance) is still shown to the council.
   max_daily_loss_pct: 0.05  # Skeptic blocks new buys once today's drawdown exceeds this
 
 backtest:
@@ -68,9 +70,15 @@ momentum:
   enabled: true
   state_file: momentum_state.json
   snapshot_file: momentum_dashboard_snapshot.json
-  lookback_candles: 96      # ~24h of 15m candles -- matches Liu & Tsyvinski's
-                             # daily-frequency time-series momentum result
-  min_momentum_pct: 0.005   # 0.5% deadband so noise doesn't whipsaw the signal
+  # v2: true daily time-series momentum (see bot/momentum_strategy.py).
+  timeframe: 1d              # closed daily candles; rebalanced once per UTC day
+  lookbacks_days: [20, 50, 100, 200]   # trend score = share of lookbacks with a positive return
+  vol_window_days: 30        # realized-volatility window for sizing
+  target_portfolio_vol: 0.25 # annualized; weight_i = score * (0.25 / vol_i) / N
+  max_weight_per_symbol: 0.5
+  rebalance_buffer: 0.25     # only trade when a position is >25% away from its target
+  min_trade_usd: 25          # skip tiny rebalances (fees)
+  stop_vol_multiple: 3.0     # wide protective stop: 3 daily std devs below entry
 
 funding_carry:
   enabled: true

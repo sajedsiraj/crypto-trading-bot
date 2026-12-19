@@ -17,7 +17,7 @@
   "position_size_pct": 0.23,
   "stop_loss_pct": 0.03,
   "taker_fee_pct": 0.001,
-  "min_risk_reward": 1.2,
+  "min_risk_reward": 0,
   "max_daily_loss_pct": 0.05,
   "council_enabled": true,
   "news_lookback_hours": 6,
@@ -36,7 +36,7 @@
       "label": "Momentum",
       "state_file": "momentum_state.json",
       "snapshot_file": "momentum_dashboard_snapshot.json",
-      "description": "Time-series momentum, 96-candle trailing return"
+      "description": "Daily time-series momentum, 20/50/100/200-day lookbacks, volatility-sized to 25% target"
     },
     "funding_carry": {
       "label": "Funding Carry",

@@ -609,7 +609,14 @@ function botSummary(stateKey, snapshotKey, label, color, retired = false) {
   const m = accountMetrics(state, data.config, data.quotes[data.config?.symbol], snapshot, Date.now(), data.quotes);
   const t = tradeMetrics(state.trades, data.config?.taker_fee_pct);
   const h = equityHistory(state, snapshot, m);
-  return { label, color, retired, available: true, metrics: m, stats: t, history: h };
+  // Benchmark: BTC bought when this bot started and held (recorded by bot/benchmark.py).
+  const bench = state.meta?.benchmark, btcNow = data.quotes['BTC/USD']?.price;
+  const btcHoldPct = finite(bench?.start_price) > 0 && finite(btcNow) > 0 ? (btcNow / bench.start_price - 1) * 100 : null;
+  // Same P&L, with every simulated order charged 0.8% instead of the configured fee.
+  const fee = finite(data.config?.taker_fee_pct) ?? 0.001;
+  const traded = (state.trades || []).reduce((sum, x) => sum + (finite(x.qty) > 0 && finite(x.price) > 0 ? x.qty * x.price : 0), 0);
+  const highFeePnl = finite(m?.totalPnl) !== null ? m.totalPnl - traded * Math.max(0, 0.008 - fee) : null;
+  return { label, color, retired, available: true, metrics: m, stats: t, history: h, btcHoldPct, highFeePnl };
 }
 function renderCompare() {
   const bots = [
@@ -628,7 +635,9 @@ function renderCompare() {
       `<div class="compare-stat"><span>Total P&amp;L</span><strong class="${tone(m?.totalPnl)}">${esc(usd(m?.totalPnl))}${finite(m?.totalPct) !== null ? ` (${esc(pct(m.totalPct))})` : ''}</strong></div>` +
       `<div class="compare-stat"><span>Open positions</span><strong>${esc(m?.openPositions ?? 0)}</strong></div>` +
       `<div class="compare-stat"><span>Closed trades</span><strong>${esc(t.closed)}</strong></div>` +
-      `<div class="compare-stat"><span>Win rate</span><strong>${t.winRate === null ? PLACEHOLDER : esc(`${t.winRate.toFixed(1)}%`)}</strong></div></article>`;
+      `<div class="compare-stat"><span>Win rate</span><strong>${t.winRate === null ? PLACEHOLDER : esc(`${t.winRate.toFixed(1)}%`)}</strong></div>` +
+      `<div class="compare-stat"><span title="What simply buying BTC when this bot started and holding it would have returned">BTC buy &amp; hold, same period</span><strong class="${tone(b.btcHoldPct)}">${b.btcHoldPct === null ? PLACEHOLDER : esc(pct(b.btcHoldPct))}</strong></div>` +
+      `<div class="compare-stat"><span title="Kraken reportedly raised entry-tier taker fees to 0.8% in July 2026 (unconfirmed). This re-prices every simulated order at that fee.">P&amp;L if fees were 0.8%</span><strong class="${tone(b.highFeePnl)}">${b.highFeePnl === null ? PLACEHOLDER : esc(usd(b.highFeePnl))}</strong></div></article>`;
   }).join('');
   drawMultiChart('compare-chart', bots.filter(b => b.available).map(b => ({ label: b.label, color: b.color, points: b.history })));
 }
@@ -637,7 +646,7 @@ function settings(id, rows) { $(id).innerHTML = rows.map(([name, value, detail])
 function renderStrategy() {
   const c = data.config;
   if (!c) { $('signal-config').innerHTML = empty('Settings unavailable', 'Refresh to try again.', 'strategy'); $('risk-config').innerHTML = ''; return; }
-  const ratio = n => finite(n) !== null ? `${n}:1` : PLACEHOLDER;
+  const ratio = n => finite(n) === null ? PLACEHOLDER : n > 0 ? `${n}:1` : 'Off';
   const markets = symbolList();
   $('strategy-tags').innerHTML = [...markets, `${c.timeframe} candles`, c.exchange, c.council_enabled ? 'Review on' : 'Review off'].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join('');
   settings('signal-config', [['Markets', markets.join(', '), `Exchange: ${c.exchange} · one shared cash pool`], ['Fast / slow moving average', `${c.sma_short} / ${c.sma_long}`, 'Number of candles in each average'], ['RSI period', c.rsi_period, 'Candles used to calculate RSI'], ['RSI limits', `< ${c.rsi_buy_max} / > ${c.rsi_sell_min}`, 'Buy below the first value, sell above the second'], ['Candle length', c.timeframe, 'Uses the last closed candle']]);

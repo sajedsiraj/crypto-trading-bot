@@ -42,7 +42,8 @@ def flatten(cfg: dict) -> dict:
             "momentum": {
                 "label": "Momentum", "state_file": cfg["momentum"]["state_file"],
                 "snapshot_file": cfg["momentum"]["snapshot_file"],
-                "description": f"Time-series momentum, {cfg['momentum']['lookback_candles']}-candle trailing return",
+                "description": "Daily time-series momentum, " + "/".join(str(d) for d in cfg['momentum']['lookbacks_days'])
+                + f"-day lookbacks, volatility-sized to {cfg['momentum']['target_portfolio_vol']:.0%} target",
             },
             "funding_carry": {
                 "label": "Funding Carry", "state_file": cfg["funding_carry"]["state_file"],

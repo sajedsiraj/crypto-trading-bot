@@ -2,11 +2,10 @@ name: Momentum Trading Bot
 
 on:
   schedule:
-    # Every 15 minutes, offset 9 minutes after the SMA/RSI bot's schedule so
-    # their git pushes to main rarely land at the same moment. The signal
-    # itself only looks at the last *closed* daily window (see
-    # bot/momentum_strategy.py), so this just needs to run often enough to
-    # catch a fresh 15m candle close.
+    # Every 15 minutes, offset from the other bots so their git pushes to
+    # main rarely collide. Each run checks the wide protective stops; the
+    # first run after 00:00 UTC does the once-a-day rebalance on closed
+    # daily candles (see bot/momentum_live.py).
     - cron: '11,26,41,56 * * * *'
   workflow_dispatch: {}    # lets you trigger a run manually from the Actions tab
 
