@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T03:16:24.685279Z",
+  "updated_at": "2026-12-19T04:15:58.529790Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 46761.2,
-    "closed_candle_at": "2026-12-19 03:00:00",
+    "price": 46976.8,
+    "closed_candle_at": "2026-12-19 04:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,22 +16,22 @@
   "portfolio": {
     "cash": 3720.7438086340026,
     "position_qty": 0.031567160053671675,
-    "equity": 10151.038173406296,
+    "equity": 10167.154717195315,
     "positions": {
       "ETH/USD": {
         "qty": 1.5405424379098875,
         "entry_price": 1486.7,
-        "value": 2396.837546597719
+        "value": 2399.8107935028856
       },
       "TAO/USD": {
         "qty": 6.7646395736914435,
         "entry_price": 164.1299,
-        "value": 1148.6554170675709
+        "value": 1151.2185390020425
       },
       "NEAR/USD": {
         "qty": 580.6608064325021,
         "entry_price": 2.3386,
-        "value": 1408.6831164052503
+        "value": 1412.4574116470615
       }
     }
   },
@@ -42,20 +42,20 @@
   },
   "decision": {
     "signal": "buy",
-    "action": "blocked",
-    "reason": "The trade review blocked this buy. See Strategy for details."
+    "action": "already_positioned",
+    "reason": "The bot buys only when there\u2019s no open position."
   },
   "council": {
     "evaluated": true,
-    "approved": false,
+    "approved": true,
     "transcript": [
       {
         "bot": "Scout",
-        "text": "Volume 0.9x average \u2014 nothing unusual."
+        "text": "Volume 0.1x average \u2014 nothing unusual."
       },
       {
         "bot": "News",
-        "text": "[rule-based] No risk headlines in the last 6h."
+        "text": "No headlines in the last 6h."
       },
       {
         "bot": "Sentiment",
@@ -63,11 +63,11 @@
       },
       {
         "bot": "Skeptic",
-        "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+        "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
       },
       {
         "bot": "Chief",
-        "text": "Order blocked."
+        "text": "Order approved."
       }
     ]
   },
@@ -76,8 +76,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 46761.2,
-      "closed_candle_at": "2026-12-19 03:00:00",
+      "price": 46976.8,
+      "closed_candle_at": "2026-12-19 04:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -88,8 +88,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1555.84,
-      "closed_candle_at": "2026-12-19 03:00:00",
+      "price": 1557.77,
+      "closed_candle_at": "2026-12-19 04:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -100,8 +100,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.426,
-      "closed_candle_at": "2026-12-19 03:00:00",
+      "price": 2.4325,
+      "closed_candle_at": "2026-12-19 04:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -112,8 +112,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 169.8029,
-      "closed_candle_at": "2026-12-19 03:00:00",
+      "price": 170.1818,
+      "closed_candle_at": "2026-12-19 04:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -125,6 +125,105 @@
     "BTC/USD": {
       "decision": {
         "signal": "buy",
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
+      },
+      "council": {
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.1x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "No headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 12 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
+      }
+    },
+    "ETH/USD": {
+      "decision": {
+        "signal": "buy",
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
+      },
+      "council": {
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.5x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "No headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 12 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
+      }
+    },
+    "NEAR/USD": {
+      "decision": {
+        "signal": "buy",
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
+      },
+      "council": {
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.3x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "No headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 12 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
+      }
+    },
+    "TAO/USD": {
+      "decision": {
+        "signal": "buy",
         "action": "blocked",
         "reason": "The trade review blocked this buy. See Strategy for details."
       },
@@ -134,11 +233,11 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.9x average \u2014 nothing unusual."
+            "text": "Volume 0.0x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
+            "text": "No headlines in the last 6h."
           },
           {
             "bot": "Sentiment",
@@ -151,105 +250,6 @@
           {
             "bot": "Chief",
             "text": "Order blocked."
-          }
-        ]
-      }
-    },
-    "ETH/USD": {
-      "decision": {
-        "signal": "buy",
-        "action": "already_positioned",
-        "reason": "The bot buys only when there\u2019s no open position."
-      },
-      "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.4x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 12 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
-      }
-    },
-    "NEAR/USD": {
-      "decision": {
-        "signal": "buy",
-        "action": "already_positioned",
-        "reason": "The bot buys only when there\u2019s no open position."
-      },
-      "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 2.1x average \u2014 flagged, watch for a real move."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 12 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
-      }
-    },
-    "TAO/USD": {
-      "decision": {
-        "signal": "buy",
-        "action": "already_positioned",
-        "reason": "The bot buys only when there\u2019s no open position."
-      },
-      "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.6x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 12 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
           }
         ]
       }
@@ -351,6 +351,10 @@
     {
       "at": "2026-12-19T03:16:24.685279Z",
       "equity": 10151.038173406296
+    },
+    {
+      "at": "2026-12-19T04:15:58.529790Z",
+      "equity": 10167.154717195315
     }
   ]
 }
