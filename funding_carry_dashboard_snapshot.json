@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T04:43:56.988548Z",
+  "updated_at": "2026-12-19T05:16:44.295962Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 46921.3,
-    "closed_candle_at": "2026-12-19 04:15:00",
+    "price": 46859.4,
+    "closed_candle_at": "2026-12-19 05:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,14 +14,14 @@
     }
   },
   "portfolio": {
-    "cash": 5945.8759088591605,
+    "cash": 5951.029512478906,
     "position_qty": 0.04874334372259621,
-    "equity": 9991.615686695292,
+    "equity": 9990.12429376025,
     "positions": {
       "ETH/USD": {
         "qty": 1.1301506474639176,
         "entry_price": 1564.37,
-        "value": 1758.6387240250767
+        "value": 1755.0109404467178
       }
     }
   },
@@ -33,7 +33,7 @@
   "decision": {
     "signal": "hold",
     "action": "holding",
-    "reason": "Still collecting funding (z-score 2.92)."
+    "reason": "Still collecting funding (z-score 2.71)."
   },
   "council": {
     "evaluated": false,
@@ -45,8 +45,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 46921.3,
-      "closed_candle_at": "2026-12-19 04:15:00",
+      "price": 46859.4,
+      "closed_candle_at": "2026-12-19 05:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -57,8 +57,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1556.11,
-      "closed_candle_at": "2026-12-19 04:15:00",
+      "price": 1552.9,
+      "closed_candle_at": "2026-12-19 05:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -71,7 +71,7 @@
       "decision": {
         "signal": "hold",
         "action": "holding",
-        "reason": "Still collecting funding (z-score 2.92)."
+        "reason": "Still collecting funding (z-score 2.71)."
       },
       "council": {
         "evaluated": false,
@@ -83,7 +83,7 @@
       "decision": {
         "signal": "hold",
         "action": "holding",
-        "reason": "Still collecting funding (z-score 2.49)."
+        "reason": "Still collecting funding (z-score 2.22)."
       },
       "council": {
         "evaluated": false,
@@ -200,6 +200,10 @@
     {
       "at": "2026-12-19T04:43:56.988548Z",
       "equity": 9991.615686695292
+    },
+    {
+      "at": "2026-12-19T05:16:44.295962Z",
+      "equity": 9990.12429376025
     }
   ]
 }
