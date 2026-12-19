@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T02:16:22.505715Z",
+  "updated_at": "2026-12-19T03:16:22.522659Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 47105.3,
-    "closed_candle_at": "2026-12-19 02:00:00",
+    "price": 46761.2,
+    "closed_candle_at": "2026-12-19 03:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,14 +14,14 @@
     }
   },
   "portfolio": {
-    "cash": 5924.793496310698,
+    "cash": 5951.902364328032,
     "position_qty": 0.04874334372259621,
-    "equity": 9988.83709373984,
+    "equity": 9989.329765042814,
     "positions": {
       "ETH/USD": {
         "qty": 1.1301506474639176,
         "entry_price": 1564.37,
-        "value": 1767.9737683731287
+        "value": 1758.130156233718
       }
     }
   },
@@ -31,9 +31,9 @@
     "rsi": null
   },
   "decision": {
-    "signal": "open",
-    "action": "opened",
-    "reason": "Funding z-score 4.64 is unusually elevated -- long spot, short perp to collect it."
+    "signal": "hold",
+    "action": "holding",
+    "reason": "Still collecting funding (z-score 4.97)."
   },
   "council": {
     "evaluated": false,
@@ -45,8 +45,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 47105.3,
-      "closed_candle_at": "2026-12-19 02:00:00",
+      "price": 46761.2,
+      "closed_candle_at": "2026-12-19 03:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -57,8 +57,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1564.37,
-      "closed_candle_at": "2026-12-19 02:00:00",
+      "price": 1555.66,
+      "closed_candle_at": "2026-12-19 03:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -69,9 +69,9 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "open",
-        "action": "opened",
-        "reason": "Funding z-score 4.64 is unusually elevated -- long spot, short perp to collect it."
+        "signal": "hold",
+        "action": "holding",
+        "reason": "Still collecting funding (z-score 4.97)."
       },
       "council": {
         "evaluated": false,
@@ -81,9 +81,9 @@
     },
     "ETH/USD": {
       "decision": {
-        "signal": "open",
-        "action": "opened",
-        "reason": "Funding z-score 3.34 is unusually elevated -- long spot, short perp to collect it."
+        "signal": "hold",
+        "action": "holding",
+        "reason": "Still collecting funding (z-score 2.05)."
       },
       "council": {
         "evaluated": false,
@@ -188,6 +188,10 @@
     {
       "at": "2026-12-19T02:16:22.505715Z",
       "equity": 9988.83709373984
+    },
+    {
+      "at": "2026-12-19T03:16:22.522659Z",
+      "equity": 9989.329765042814
     }
   ]
 }
