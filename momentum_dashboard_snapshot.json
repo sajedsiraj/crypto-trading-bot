@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T01:16:54.415314Z",
+  "updated_at": "2026-12-19T01:38:26.807164Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 46240.0,
-    "closed_candle_at": "2026-12-19 01:00:00",
+    "price": 47032.7,
+    "closed_candle_at": "2026-12-19 01:15:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,22 +16,22 @@
   "portfolio": {
     "cash": 3720.7438086340026,
     "position_qty": 0.031567160053671675,
-    "equity": 10087.851567684584,
+    "equity": 10164.33345691325,
     "positions": {
       "ETH/USD": {
         "qty": 1.5405424379098875,
         "entry_price": 1486.7,
-        "value": 2377.8118474895323
+        "value": 2408.4994528526972
       },
       "TAO/USD": {
         "qty": 6.7646395736914435,
         "entry_price": 164.1299,
-        "value": 1141.618838983017
+        "value": 1147.8152488325184
       },
       "NEAR/USD": {
         "qty": 580.6608064325021,
         "entry_price": 2.3386,
-        "value": 1388.0115916962532
+        "value": 1402.586177937709
       }
     }
   },
@@ -42,16 +42,16 @@
   },
   "decision": {
     "signal": "buy",
-    "action": "blocked",
-    "reason": "The trade review blocked this buy. See Strategy for details."
+    "action": "already_positioned",
+    "reason": "The bot buys only when there\u2019s no open position."
   },
   "council": {
     "evaluated": true,
-    "approved": false,
+    "approved": true,
     "transcript": [
       {
         "bot": "Scout",
-        "text": "Volume 3.5x average \u2014 flagged, watch for a real move."
+        "text": "Volume 3.3x average \u2014 flagged, watch for a real move."
       },
       {
         "bot": "News",
@@ -63,11 +63,11 @@
       },
       {
         "bot": "Skeptic",
-        "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+        "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
       },
       {
         "bot": "Chief",
-        "text": "Order blocked."
+        "text": "Order approved."
       }
     ]
   },
@@ -76,8 +76,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 46240.0,
-      "closed_candle_at": "2026-12-19 01:00:00",
+      "price": 47032.7,
+      "closed_candle_at": "2026-12-19 01:15:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -88,8 +88,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1543.49,
-      "closed_candle_at": "2026-12-19 01:00:00",
+      "price": 1563.41,
+      "closed_candle_at": "2026-12-19 01:15:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -100,8 +100,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.3904,
-      "closed_candle_at": "2026-12-19 01:00:00",
+      "price": 2.4155,
+      "closed_candle_at": "2026-12-19 01:15:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -112,8 +112,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 168.7627,
-      "closed_candle_at": "2026-12-19 01:00:00",
+      "price": 169.6787,
+      "closed_candle_at": "2026-12-19 01:15:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -125,16 +125,16 @@
     "BTC/USD": {
       "decision": {
         "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
       },
       "council": {
         "evaluated": true,
-        "approved": false,
+        "approved": true,
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 3.5x average \u2014 flagged, watch for a real move."
+            "text": "Volume 3.3x average \u2014 flagged, watch for a real move."
           },
           {
             "bot": "News",
@@ -146,11 +146,11 @@
           },
           {
             "bot": "Skeptic",
-            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
           },
           {
             "bot": "Chief",
-            "text": "Order blocked."
+            "text": "Order approved."
           }
         ]
       }
@@ -158,16 +158,16 @@
     "ETH/USD": {
       "decision": {
         "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
       },
       "council": {
         "evaluated": true,
-        "approved": false,
+        "approved": true,
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 1.1x average \u2014 nothing unusual."
+            "text": "Volume 1.7x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -179,11 +179,11 @@
           },
           {
             "bot": "Skeptic",
-            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
           },
           {
             "bot": "Chief",
-            "text": "Order blocked."
+            "text": "Order approved."
           }
         ]
       }
@@ -200,7 +200,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.8x average \u2014 nothing unusual."
+            "text": "Volume 2.5x average \u2014 flagged, watch for a real move."
           },
           {
             "bot": "News",
@@ -224,16 +224,16 @@
     "TAO/USD": {
       "decision": {
         "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "action": "already_positioned",
+        "reason": "The bot buys only when there\u2019s no open position."
       },
       "council": {
         "evaluated": true,
-        "approved": false,
+        "approved": true,
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.3x average \u2014 nothing unusual."
+            "text": "Volume 2.7x average \u2014 flagged, watch for a real move."
           },
           {
             "bot": "News",
@@ -245,11 +245,11 @@
           },
           {
             "bot": "Skeptic",
-            "text": "Against. Risk:reward is 1.20:1, below the 1.2:1 minimum. Blocked."
+            "text": "[rule-based] Approved. Risk:reward 1.20:1, no blockers."
           },
           {
             "bot": "Chief",
-            "text": "Order blocked."
+            "text": "Order approved."
           }
         ]
       }
@@ -339,6 +339,10 @@
     {
       "at": "2026-12-19T01:16:54.415314Z",
       "equity": 10087.851567684584
+    },
+    {
+      "at": "2026-12-19T01:38:26.807164Z",
+      "equity": 10164.33345691325
     }
   ]
 }
