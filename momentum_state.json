@@ -1,19 +1,19 @@
 {
-  "cash": 3720.7438086340026,
-  "position_qty": 0.031567160053671675,
-  "entry_price": 45677.9,
+  "cash": 10162.84209028353,
+  "position_qty": 0.0,
+  "entry_price": 0.0,
   "positions": {
     "ETH/USD": {
-      "qty": 1.5405424379098875,
-      "entry_price": 1486.7
+      "qty": 0.0,
+      "entry_price": 0.0
     },
     "TAO/USD": {
-      "qty": 6.7646395736914435,
-      "entry_price": 164.1299
+      "qty": 0.0,
+      "entry_price": 0.0
     },
     "NEAR/USD": {
-      "qty": 580.6608064325021,
-      "entry_price": 2.3386
+      "qty": 0.0,
+      "entry_price": 0.0
     }
   },
   "trades": [
@@ -96,6 +96,38 @@
       "qty": 6.7646395736914435,
       "reason": "momentum",
       "symbol": "TAO/USD"
+    },
+    {
+      "timestamp": "2026-12-19 04:44:13",
+      "side": "sell",
+      "price": 46909.1,
+      "qty": 0.031567160053671675,
+      "reason": "momentum_rebalance",
+      "symbol": "BTC/USD"
+    },
+    {
+      "timestamp": "2026-12-19 04:44:13",
+      "side": "sell",
+      "price": 1555.65,
+      "qty": 1.5405424379098875,
+      "reason": "momentum_rebalance",
+      "symbol": "ETH/USD"
+    },
+    {
+      "timestamp": "2026-12-19 04:44:13",
+      "side": "sell",
+      "price": 2.4364,
+      "qty": 580.6608064325021,
+      "reason": "momentum_rebalance",
+      "symbol": "NEAR/USD"
+    },
+    {
+      "timestamp": "2026-12-19 04:44:13",
+      "side": "sell",
+      "price": 170.9615,
+      "qty": 6.7646395736914435,
+      "reason": "momentum_rebalance",
+      "symbol": "TAO/USD"
     }
   ],
   "day_date": "2026-12-19",
@@ -108,5 +140,20 @@
       "pnl": -0.9574420124845346,
       "pnl_pct": -0.009574420124845346
     }
-  ]
+  ],
+  "meta": {
+    "benchmark": {
+      "symbol": "BTC/USD",
+      "start": "2026-12-18T07:00:00",
+      "start_price": 44786.6
+    },
+    "stopped_today": {},
+    "last_rebalance_date": "2026-12-19",
+    "target_weights": {
+      "BTC/USD": 0.0,
+      "ETH/USD": 0.0,
+      "NEAR/USD": 0.0,
+      "TAO/USD": 0.0
+    }
+  }
 }
