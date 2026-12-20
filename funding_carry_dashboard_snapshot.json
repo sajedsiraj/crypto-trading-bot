@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T02:16:18.655137Z",
+  "updated_at": "2026-12-20T02:26:53.897471Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 46712.4,
+    "price": 46679.1,
     "closed_candle_at": "2026-12-20 02:00:00",
     "indicators": {
       "sma_short": null,
@@ -14,14 +14,14 @@
     }
   },
   "portfolio": {
-    "cash": 5958.626651911448,
+    "cash": 5963.608796936113,
     "position_qty": 0.04874334372259621,
-    "equity": 9993.426744310127,
+    "equity": 9993.51960061766,
     "positions": {
       "ETH/USD": {
         "qty": 1.1301506474639176,
         "entry_price": 1564.37,
-        "value": 1757.881523091276
+        "value": 1754.6153877201052
       }
     }
   },
@@ -45,7 +45,7 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 46712.4,
+      "price": 46679.1,
       "closed_candle_at": "2026-12-20 02:00:00",
       "indicators": {
         "sma_short": null,
@@ -57,7 +57,7 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1555.44,
+      "price": 1552.55,
       "closed_candle_at": "2026-12-20 02:00:00",
       "indicators": {
         "sma_short": null,
@@ -302,8 +302,8 @@
       "equity": 9992.018931463801
     },
     {
-      "at": "2026-12-20T02:16:18.655137Z",
-      "equity": 9993.426744310127
+      "at": "2026-12-20T02:26:53.897471Z",
+      "equity": 9993.51960061766
     }
   ]
 }
