@@ -1,28 +1,34 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T00:48:45.495453Z",
+  "updated_at": "2026-12-20T01:16:44.958977Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 46952.2,
-    "closed_candle_at": "2026-12-20 00:30:00",
+    "price": 46960.1,
+    "closed_candle_at": "2026-12-20 01:00:00",
     "indicators": {
-      "sma_short": 46943.5,
-      "sma_long": 47044.509999999995,
-      "rsi": 37.31228340392754
+      "sma_short": 46945.875,
+      "sma_long": 47010.31,
+      "rsi": 38.813006164631624
     }
   },
   "portfolio": {
-    "cash": 8873.522266848724,
+    "cash": 6832.612145473518,
     "position_qty": 0.03076921552814525,
-    "equity": 10318.204628169306,
-    "positions": {}
+    "equity": 10312.786930238268,
+    "positions": {
+      "ETH/USD": {
+        "qty": 1.3021095727822045,
+        "entry_price": 1565.82,
+        "value": 2035.249346641497
+      }
+    }
   },
   "indicators": {
-    "sma_short": 46943.5,
-    "sma_long": 47044.509999999995,
-    "rsi": 37.31228340392754
+    "sma_short": 46945.875,
+    "sma_long": 47010.31,
+    "rsi": 38.813006164631624
   },
   "decision": {
     "signal": "hold",
@@ -39,48 +45,48 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 46952.2,
-      "closed_candle_at": "2026-12-20 00:30:00",
+      "price": 46960.1,
+      "closed_candle_at": "2026-12-20 01:00:00",
       "indicators": {
-        "sma_short": 46943.5,
-        "sma_long": 47044.509999999995,
-        "rsi": 37.31228340392754
+        "sma_short": 46945.875,
+        "sma_long": 47010.31,
+        "rsi": 38.813006164631624
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1562.43,
-      "closed_candle_at": "2026-12-20 00:30:00",
+      "price": 1563.04,
+      "closed_candle_at": "2026-12-20 01:00:00",
       "indicators": {
-        "sma_short": 1561.29,
-        "sma_long": 1561.511,
-        "rsi": 61.170701808152074
+        "sma_short": 1562.8425,
+        "sma_long": 1562.239,
+        "rsi": 57.45085605580229
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.4361,
-      "closed_candle_at": "2026-12-20 00:30:00",
+      "price": 2.4282,
+      "closed_candle_at": "2026-12-20 01:00:00",
       "indicators": {
-        "sma_short": 2.429225,
-        "sma_long": 2.4331400000000003,
-        "rsi": 65.85365853658533
+        "sma_short": 2.4328250000000002,
+        "sma_long": 2.43297,
+        "rsi": 54.520166898469995
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 178.6777,
-      "closed_candle_at": "2026-12-20 00:30:00",
+      "price": 178.8248,
+      "closed_candle_at": "2026-12-20 01:00:00",
       "indicators": {
-        "sma_short": 178.9301,
-        "sma_long": 179.02736,
-        "rsi": 56.61740809420966
+        "sma_short": 178.97615000000002,
+        "sma_long": 178.8981,
+        "rsi": 46.87986003110419
       }
     }
   },
@@ -99,9 +105,9 @@
     },
     "ETH/USD": {
       "decision": {
-        "signal": "sell",
-        "action": "sold",
-        "reason": "The moving averages crossed down and RSI was above the sell threshold."
+        "signal": "buy",
+        "action": "bought",
+        "reason": "The moving averages crossed up and RSI was below the buy threshold."
       },
       "council": {
         "evaluated": true,
@@ -109,7 +115,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.3x average \u2014 nothing unusual."
+            "text": "Volume 0.1x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -121,7 +127,7 @@
           },
           {
             "bot": "Skeptic",
-            "text": "Sell/exit signal \u2014 no veto needed."
+            "text": "[rule-based] Approved. Risk:reward 0.00:1, no blockers."
           },
           {
             "bot": "Chief",
@@ -699,6 +705,10 @@
     {
       "at": "2026-12-20T00:48:45.495453Z",
       "equity": 10318.204628169306
+    },
+    {
+      "at": "2026-12-20T01:16:44.958977Z",
+      "equity": 10312.786930238268
     }
   ]
 }
