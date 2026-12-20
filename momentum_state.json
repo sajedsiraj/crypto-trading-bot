@@ -130,8 +130,8 @@
       "symbol": "TAO/USD"
     }
   ],
-  "day_date": "2026-12-19",
-  "day_start_equity": 9999.042557987515,
+  "day_date": "2026-12-20",
+  "day_start_equity": 10162.84209028353,
   "daily_history": [
     {
       "date": "2026-12-18",
@@ -139,6 +139,13 @@
       "end_equity": 9999.042557987515,
       "pnl": -0.9574420124845346,
       "pnl_pct": -0.009574420124845346
+    },
+    {
+      "date": "2026-12-19",
+      "start_equity": 9999.042557987515,
+      "end_equity": 10162.84209028353,
+      "pnl": 163.79953229601415,
+      "pnl_pct": 1.6381521665308496
     }
   ],
   "meta": {
@@ -148,7 +155,7 @@
       "start_price": 44786.6
     },
     "stopped_today": {},
-    "last_rebalance_date": "2026-12-19",
+    "last_rebalance_date": "2026-12-20",
     "target_weights": {
       "BTC/USD": 0.0,
       "ETH/USD": 0.0,
