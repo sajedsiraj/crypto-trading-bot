@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T05:16:43.478870Z",
+  "updated_at": "2026-12-20T06:16:17.745830Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 46298.6,
-    "closed_candle_at": "2026-12-20 05:00:00",
+    "price": 46575.2,
+    "closed_candle_at": "2026-12-20 06:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,16 +14,10 @@
     }
   },
   "portfolio": {
-    "cash": 5994.922376061883,
-    "position_qty": 0.04874334372259621,
-    "equity": 9993.526936647113,
-    "positions": {
-      "ETH/USD": {
-        "qty": 1.1301506474639176,
-        "entry_price": 1564.37,
-        "value": 1741.8559869102376
-      }
-    }
+    "cash": 9988.268449448342,
+    "position_qty": 0.0,
+    "equity": 9988.268449448342,
+    "positions": {}
   },
   "indicators": {
     "sma_short": null,
@@ -31,9 +25,9 @@
     "rsi": null
   },
   "decision": {
-    "signal": "hold",
-    "action": "holding",
-    "reason": "Still collecting funding (z-score 0.93)."
+    "signal": "close",
+    "action": "closed",
+    "reason": "Funding z-score 0.50 reverted (or flipped sign) -- closing the carry position."
   },
   "council": {
     "evaluated": false,
@@ -45,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 46298.6,
-      "closed_candle_at": "2026-12-20 05:00:00",
+      "price": 46575.2,
+      "closed_candle_at": "2026-12-20 06:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -57,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1541.26,
-      "closed_candle_at": "2026-12-20 05:00:00",
+      "price": 1549.0,
+      "closed_candle_at": "2026-12-20 06:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -69,9 +63,9 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "holding",
-        "reason": "Still collecting funding (z-score 0.93)."
+        "signal": "close",
+        "action": "closed",
+        "reason": "Funding z-score 0.50 reverted (or flipped sign) -- closing the carry position."
       },
       "council": {
         "evaluated": false,
@@ -81,9 +75,9 @@
     },
     "ETH/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "holding",
-        "reason": "Still collecting funding (z-score 0.63)."
+        "signal": "close",
+        "action": "closed",
+        "reason": "Funding z-score 0.15 reverted (or flipped sign) -- closing the carry position."
       },
       "council": {
         "evaluated": false,
@@ -316,6 +310,10 @@
     {
       "at": "2026-12-20T05:16:43.478870Z",
       "equity": 9993.526936647113
+    },
+    {
+      "at": "2026-12-20T06:16:17.745830Z",
+      "equity": 9988.268449448342
     }
   ]
 }
