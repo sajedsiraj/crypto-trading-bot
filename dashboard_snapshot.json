@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T22:16:14.716457Z",
+  "updated_at": "2026-12-21T23:16:27.550135Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44964.6,
-    "closed_candle_at": "2026-12-21 22:00:00",
+    "price": 45035.6,
+    "closed_candle_at": "2026-12-21 23:00:00",
     "indicators": {
-      "sma_short": 44848.25,
-      "sma_long": 44758.19,
-      "rsi": 57.888962036427685
+      "sma_short": 45012.5,
+      "sma_long": 44896.35,
+      "rsi": 58.50991114149018
     }
   },
   "portfolio": {
     "cash": 6036.245535864527,
     "position_qty": 0.0,
-    "equity": 10135.185626671873,
+    "equity": 10133.546776564574,
     "positions": {
       "TAO/USD": {
         "qty": 13.858356584480253,
         "entry_price": 168.7979,
-        "value": 2307.5397106895643
+        "value": 2306.360364544225
       },
       "ETH/USD": {
         "qty": 1.209220952524744,
         "entry_price": 1489.58,
-        "value": 1791.4003801177819
+        "value": 1790.9408761558225
       }
     }
   },
   "indicators": {
-    "sma_short": 44848.25,
-    "sma_long": 44758.19,
-    "rsi": 57.888962036427685
+    "sma_short": 45012.5,
+    "sma_long": 44896.35,
+    "rsi": 58.50991114149018
   },
   "decision": {
     "signal": "hold",
@@ -50,48 +50,48 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44964.6,
-      "closed_candle_at": "2026-12-21 22:00:00",
+      "price": 45035.6,
+      "closed_candle_at": "2026-12-21 23:00:00",
       "indicators": {
-        "sma_short": 44848.25,
-        "sma_long": 44758.19,
-        "rsi": 57.888962036427685
+        "sma_short": 45012.5,
+        "sma_long": 44896.35,
+        "rsi": 58.50991114149018
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1481.45,
-      "closed_candle_at": "2026-12-21 22:00:00",
+      "price": 1481.07,
+      "closed_candle_at": "2026-12-21 23:00:00",
       "indicators": {
-        "sma_short": 1474.455,
-        "sma_long": 1472.125,
-        "rsi": 48.70745368375696
+        "sma_short": 1482.8175,
+        "sma_long": 1477.25,
+        "rsi": 52.09302325581394
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.1733,
-      "closed_candle_at": "2026-12-21 22:00:00",
+      "price": 2.1768,
+      "closed_candle_at": "2026-12-21 23:00:00",
       "indicators": {
-        "sma_short": 2.1658,
-        "sma_long": 2.1657,
-        "rsi": 43.12696747114393
+        "sma_short": 2.174375,
+        "sma_long": 2.16905,
+        "rsi": 55.981941309255134
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 166.5089,
-      "closed_candle_at": "2026-12-21 22:00:00",
+      "price": 166.4238,
+      "closed_candle_at": "2026-12-21 23:00:00",
       "indicators": {
-        "sma_short": 166.3148,
-        "sma_long": 165.44165,
-        "rsi": 51.06391545042792
+        "sma_short": 166.71437500000002,
+        "sma_long": 166.27159,
+        "rsi": 56.004704901435304
       }
     }
   },
@@ -122,35 +122,14 @@
     },
     "NEAR/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
       },
       "council": {
-        "evaluated": true,
-        "approved": false,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.9x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"US Congress passes bill to ban prediction market bets on war, death\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 14 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"US Congress passes bill to ban prediction market bets on war, death\"). Blocked."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order blocked."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "TAO/USD": {
@@ -918,6 +897,10 @@
     {
       "at": "2026-12-21T22:16:14.716457Z",
       "equity": 10135.185626671873
+    },
+    {
+      "at": "2026-12-21T23:16:27.550135Z",
+      "equity": 10133.546776564574
     }
   ]
 }
