@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T16:16:25.957908Z",
+  "updated_at": "2026-12-21T17:16:13.846175Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45131.2,
-    "closed_candle_at": "2026-12-21 16:00:00",
+    "price": 45064.3,
+    "closed_candle_at": "2026-12-21 17:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,9 +14,9 @@
     }
   },
   "portfolio": {
-    "cash": 7690.966706075224,
+    "cash": 7694.676889216745,
     "position_qty": 0.0508518373459989,
-    "equity": 9985.97114770497,
+    "equity": 9986.279342928043,
     "positions": {}
   },
   "indicators": {
@@ -25,9 +25,9 @@
     "rsi": null
   },
   "decision": {
-    "signal": "open",
-    "action": "opened",
-    "reason": "Funding z-score 2.04 is unusually elevated -- long spot, short perp to collect it."
+    "signal": "hold",
+    "action": "holding",
+    "reason": "Still collecting funding (z-score 1.93)."
   },
   "council": {
     "evaluated": false,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45131.2,
-      "closed_candle_at": "2026-12-21 16:00:00",
+      "price": 45064.3,
+      "closed_candle_at": "2026-12-21 17:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1477.1,
-      "closed_candle_at": "2026-12-21 16:00:00",
+      "price": 1478.74,
+      "closed_candle_at": "2026-12-21 17:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,9 +63,9 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "open",
-        "action": "opened",
-        "reason": "Funding z-score 2.04 is unusually elevated -- long spot, short perp to collect it."
+        "signal": "hold",
+        "action": "holding",
+        "reason": "Still collecting funding (z-score 1.93)."
       },
       "council": {
         "evaluated": false,
@@ -466,6 +466,10 @@
     {
       "at": "2026-12-21T16:16:25.957908Z",
       "equity": 9985.97114770497
+    },
+    {
+      "at": "2026-12-21T17:16:13.846175Z",
+      "equity": 9986.279342928043
     }
   ]
 }
