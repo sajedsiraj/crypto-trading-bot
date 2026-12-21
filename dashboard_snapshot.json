@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T13:15:10.006010Z",
+  "updated_at": "2026-12-21T13:16:16.661423Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45073.4,
+    "price": 45075.8,
     "closed_candle_at": "2026-12-21 13:00:00",
     "indicators": {
       "sma_short": 45038.525,
@@ -16,17 +16,17 @@
   "portfolio": {
     "cash": 6036.245535864527,
     "position_qty": 0.0,
-    "equity": 10156.061570451104,
+    "equity": 10151.64384902873,
     "positions": {
       "TAO/USD": {
         "qty": 13.858356584480253,
         "entry_price": 168.7979,
-        "value": 2321.1361443345977
+        "value": 2317.0811891979783
       },
       "ETH/USD": {
         "qty": 1.209220952524744,
         "entry_price": 1489.58,
-        "value": 1798.6798902519809
+        "value": 1798.3171239662236
       }
     }
   },
@@ -50,7 +50,7 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45073.4,
+      "price": 45075.8,
       "closed_candle_at": "2026-12-21 13:00:00",
       "indicators": {
         "sma_short": 45038.525,
@@ -62,7 +62,7 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1487.47,
+      "price": 1487.17,
       "closed_candle_at": "2026-12-21 13:00:00",
       "indicators": {
         "sma_short": 1488.6525,
@@ -74,7 +74,7 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2469,
+      "price": 2.247,
       "closed_candle_at": "2026-12-21 13:00:00",
       "indicators": {
         "sma_short": 2.2521,
@@ -86,7 +86,7 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 167.49,
+      "price": 167.1974,
       "closed_candle_at": "2026-12-21 13:00:00",
       "indicators": {
         "sma_short": 167.86442499999998,
@@ -855,8 +855,8 @@
       "equity": 10160.256524078119
     },
     {
-      "at": "2026-12-21T13:15:10.006010Z",
-      "equity": 10156.061570451104
+      "at": "2026-12-21T13:16:16.661423Z",
+      "equity": 10151.64384902873
     }
   ]
 }
