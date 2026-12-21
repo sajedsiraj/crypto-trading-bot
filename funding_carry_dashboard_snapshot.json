@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T22:16:14.179208Z",
+  "updated_at": "2026-12-21T23:16:23.414719Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44964.6,
-    "closed_candle_at": "2026-12-21 22:00:00",
+    "price": 45035.6,
+    "closed_candle_at": "2026-12-21 23:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -25,9 +25,9 @@
     "rsi": null
   },
   "decision": {
-    "signal": "close",
-    "action": "closed",
-    "reason": "Funding z-score -0.33 reverted (or flipped sign) -- closing the carry position."
+    "signal": "hold",
+    "action": "hold",
+    "reason": "Funding is within its normal range (no elevated z-score)."
   },
   "council": {
     "evaluated": false,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44964.6,
-      "closed_candle_at": "2026-12-21 22:00:00",
+      "price": 45035.6,
+      "closed_candle_at": "2026-12-21 23:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1481.45,
-      "closed_candle_at": "2026-12-21 22:00:00",
+      "price": 1480.62,
+      "closed_candle_at": "2026-12-21 23:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,9 +63,9 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "close",
-        "action": "closed",
-        "reason": "Funding z-score -0.33 reverted (or flipped sign) -- closing the carry position."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "Funding is within its normal range (no elevated z-score)."
       },
       "council": {
         "evaluated": false,
@@ -493,6 +493,10 @@
     },
     {
       "at": "2026-12-21T22:16:14.179208Z",
+      "equity": 9984.564680218504
+    },
+    {
+      "at": "2026-12-21T23:16:23.414719Z",
       "equity": 9984.564680218504
     }
   ]
