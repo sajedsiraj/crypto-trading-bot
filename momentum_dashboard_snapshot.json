@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T00:16:09.042689Z",
+  "updated_at": "2026-12-22T01:16:15.709303Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 44947.9,
+    "price": 44917.4,
     "closed_candle_at": "2026-12-21 00:00:00",
     "indicators": {
       "sma_short": null,
@@ -27,7 +27,7 @@
   "decision": {
     "signal": "hold",
     "action": "hold",
-    "reason": "Trend is up on 0% of the 20/50/100/200-day lookbacks; staying in cash."
+    "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 0.0%)."
   },
   "council": {
     "evaluated": false,
@@ -39,7 +39,7 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 44947.9,
+      "price": 44917.4,
       "closed_candle_at": "2026-12-21 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -51,7 +51,7 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1482.19,
+      "price": 1481.59,
       "closed_candle_at": "2026-12-21 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -63,7 +63,7 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.1679,
+      "price": 2.1557,
       "closed_candle_at": "2026-12-21 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -75,7 +75,7 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 166.2248,
+      "price": 166.72,
       "closed_candle_at": "2026-12-21 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -89,7 +89,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 0% of the 20/50/100/200-day lookbacks; staying in cash."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 0.0%)."
       },
       "council": {
         "evaluated": false,
@@ -101,7 +101,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 0% of the 20/50/100/200-day lookbacks; staying in cash."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 0.0%)."
       },
       "council": {
         "evaluated": false,
@@ -113,7 +113,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 0% of the 20/50/100/200-day lookbacks; staying in cash."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 0.0%)."
       },
       "council": {
         "evaluated": false,
@@ -125,7 +125,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 0% of the 20/50/100/200-day lookbacks; staying in cash."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 0.0%)."
       },
       "council": {
         "evaluated": false,
@@ -549,6 +549,10 @@
     },
     {
       "at": "2026-12-22T00:16:09.042689Z",
+      "equity": 10162.84209028353
+    },
+    {
+      "at": "2026-12-22T01:16:15.709303Z",
       "equity": 10162.84209028353
     }
   ]
