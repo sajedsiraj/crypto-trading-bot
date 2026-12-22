@@ -1,11 +1,11 @@
 {
-  "cash": 8298.043362553024,
+  "cash": 6389.493389165828,
   "position_qty": 0.0,
   "entry_price": 0.0,
   "positions": {
     "TAO/USD": {
-      "qty": 0.0,
-      "entry_price": 0.0
+      "qty": 11.539093979985914,
+      "entry_price": 165.2332
     },
     "NEAR/USD": {
       "qty": 0.0,
@@ -231,6 +231,14 @@
       "price": 163.3716,
       "qty": 13.858356584480253,
       "reason": "stop_loss",
+      "symbol": "TAO/USD"
+    },
+    {
+      "timestamp": "2026-12-22 08:00:00",
+      "side": "buy",
+      "price": 165.2332,
+      "qty": 11.539093979985914,
+      "reason": "signal",
       "symbol": "TAO/USD"
     }
   ],
