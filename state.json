@@ -1,5 +1,5 @@
 {
-  "cash": 6389.493389165828,
+  "cash": 8165.83840009083,
   "position_qty": 0.0,
   "entry_price": 0.0,
   "positions": {
@@ -12,8 +12,8 @@
       "entry_price": 0.0
     },
     "ETH/USD": {
-      "qty": 1.209220952524744,
-      "entry_price": 1489.58
+      "qty": 0.0,
+      "entry_price": 0.0
     }
   },
   "trades": [
@@ -240,6 +240,14 @@
       "qty": 11.539093979985914,
       "reason": "signal",
       "symbol": "TAO/USD"
+    },
+    {
+      "timestamp": "2026-12-22 12:00:00",
+      "side": "sell",
+      "price": 1470.47,
+      "qty": 1.209220952524744,
+      "reason": "signal",
+      "symbol": "ETH/USD"
     }
   ],
   "day_date": "2026-12-22",
