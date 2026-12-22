@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T03:16:24.444269Z",
+  "updated_at": "2026-12-22T04:16:20.774225Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45654.1,
-    "closed_candle_at": "2026-12-22 03:00:00",
+    "price": 45791.6,
+    "closed_candle_at": "2026-12-22 04:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,9 +14,9 @@
     }
   },
   "portfolio": {
-    "cash": 7657.808002566497,
-    "position_qty": 0.050934327675734,
-    "equity": 9983.168891707224,
+    "cash": 9980.679048891267,
+    "position_qty": 0.0,
+    "equity": 9980.679048891267,
     "positions": {}
   },
   "indicators": {
@@ -25,9 +25,9 @@
     "rsi": null
   },
   "decision": {
-    "signal": "hold",
-    "action": "holding",
-    "reason": "Still collecting funding (z-score 2.01)."
+    "signal": "close",
+    "action": "closed",
+    "reason": "Funding z-score 0.27 reverted (or flipped sign) -- closing the carry position."
   },
   "council": {
     "evaluated": false,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45654.1,
-      "closed_candle_at": "2026-12-22 03:00:00",
+      "price": 45791.6,
+      "closed_candle_at": "2026-12-22 04:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1509.97,
-      "closed_candle_at": "2026-12-22 03:00:00",
+      "price": 1504.84,
+      "closed_candle_at": "2026-12-22 04:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,9 +63,9 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "holding",
-        "reason": "Still collecting funding (z-score 2.01)."
+        "signal": "close",
+        "action": "closed",
+        "reason": "Funding z-score 0.27 reverted (or flipped sign) -- closing the carry position."
       },
       "council": {
         "evaluated": false,
@@ -518,6 +518,10 @@
     {
       "at": "2026-12-22T03:16:24.444269Z",
       "equity": 9983.168891707224
+    },
+    {
+      "at": "2026-12-22T04:16:20.774225Z",
+      "equity": 9980.679048891267
     }
   ]
 }
