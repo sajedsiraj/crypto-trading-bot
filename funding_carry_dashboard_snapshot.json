@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T20:16:37.390249Z",
+  "updated_at": "2026-12-22T21:17:37.073699Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 45430.9,
-    "closed_candle_at": "2026-12-22 20:00:00",
+    "price": 47254.7,
+    "closed_candle_at": "2026-12-22 21:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,9 +14,9 @@
     }
   },
   "portfolio": {
-    "cash": 9980.679048891267,
-    "position_qty": 0.0,
-    "equity": 9980.679048891267,
+    "cash": 7685.122867646275,
+    "position_qty": 0.04852978910169246,
+    "equity": 9978.383492710022,
     "positions": {}
   },
   "indicators": {
@@ -25,9 +25,9 @@
     "rsi": null
   },
   "decision": {
-    "signal": "hold",
-    "action": "hold",
-    "reason": "Funding is within its normal range (no elevated z-score)."
+    "signal": "open",
+    "action": "opened",
+    "reason": "Funding z-score 2.08 is unusually elevated -- long spot, short perp to collect it."
   },
   "council": {
     "evaluated": false,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 45430.9,
-      "closed_candle_at": "2026-12-22 20:00:00",
+      "price": 47254.7,
+      "closed_candle_at": "2026-12-22 21:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1478.63,
-      "closed_candle_at": "2026-12-22 20:00:00",
+      "price": 1527.2,
+      "closed_candle_at": "2026-12-22 21:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,9 +63,9 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "Funding is within its normal range (no elevated z-score)."
+        "signal": "open",
+        "action": "opened",
+        "reason": "Funding z-score 2.08 is unusually elevated -- long spot, short perp to collect it."
       },
       "council": {
         "evaluated": false,
@@ -598,6 +598,10 @@
     {
       "at": "2026-12-22T20:16:37.390249Z",
       "equity": 9980.679048891267
+    },
+    {
+      "at": "2026-12-22T21:17:37.073699Z",
+      "equity": 9978.383492710022
     }
   ]
 }
