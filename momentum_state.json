@@ -1,5 +1,5 @@
 {
-  "cash": 10162.84209028353,
+  "cash": 9999.53606097713,
   "position_qty": 0.0,
   "entry_price": 0.0,
   "positions": {
@@ -12,8 +12,8 @@
       "entry_price": 0.0
     },
     "NEAR/USD": {
-      "qty": 0.0,
-      "entry_price": 0.0
+      "qty": 73.23699195416222,
+      "entry_price": 2.2276
     }
   },
   "trades": [
@@ -128,9 +128,17 @@
       "qty": 6.7646395736914435,
       "reason": "momentum_rebalance",
       "symbol": "TAO/USD"
+    },
+    {
+      "timestamp": "2026-12-23 00:16:40",
+      "side": "buy",
+      "price": 2.2276,
+      "qty": 73.23699195416222,
+      "reason": "momentum_rebalance",
+      "symbol": "NEAR/USD"
     }
   ],
-  "day_date": "2026-12-22",
+  "day_date": "2026-12-23",
   "day_start_equity": 10162.84209028353,
   "daily_history": [
     {
@@ -160,6 +168,13 @@
       "end_equity": 10162.84209028353,
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-22",
+      "start_equity": 10162.84209028353,
+      "end_equity": 10162.84209028353,
+      "pnl": 0.0,
+      "pnl_pct": 0.0
     }
   ],
   "meta": {
@@ -169,11 +184,11 @@
       "start_price": 44786.6
     },
     "stopped_today": {},
-    "last_rebalance_date": "2026-12-22",
+    "last_rebalance_date": "2026-12-23",
     "target_weights": {
       "BTC/USD": 0.0,
       "ETH/USD": 0.0,
-      "NEAR/USD": 0.0,
+      "NEAR/USD": 0.01606893306573478,
       "TAO/USD": 0.0
     }
   }

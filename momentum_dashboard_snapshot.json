@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T23:16:22.770641Z",
+  "updated_at": "2026-12-23T00:16:40.200102Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 48391.0,
-    "closed_candle_at": "2026-12-21 00:00:00",
+    "price": 47804.3,
+    "closed_candle_at": "2026-12-22 00:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,10 +14,16 @@
     }
   },
   "portfolio": {
-    "cash": 10162.84209028353,
+    "cash": 9999.53606097713,
     "position_qty": 0.0,
-    "equity": 10162.84209028353,
-    "positions": {}
+    "equity": 10162.678784254222,
+    "positions": {
+      "NEAR/USD": {
+        "qty": 73.23699195416222,
+        "entry_price": 2.2276,
+        "value": 163.14272327709176
+      }
+    }
   },
   "indicators": {
     "sma_short": null,
@@ -27,7 +33,7 @@
   "decision": {
     "signal": "hold",
     "action": "hold",
-    "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 0.0%)."
+    "reason": "Trend is up on 0% of the 20/50/100/200-day lookbacks; staying in cash."
   },
   "council": {
     "evaluated": false,
@@ -39,8 +45,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 48391.0,
-      "closed_candle_at": "2026-12-21 00:00:00",
+      "price": 47804.3,
+      "closed_candle_at": "2026-12-22 00:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +57,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1558.16,
-      "closed_candle_at": "2026-12-21 00:00:00",
+      "price": 1537.91,
+      "closed_candle_at": "2026-12-22 00:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -63,8 +69,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2554,
-      "closed_candle_at": "2026-12-21 00:00:00",
+      "price": 2.2276,
+      "closed_candle_at": "2026-12-22 00:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -75,8 +81,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 168.9463,
-      "closed_candle_at": "2026-12-21 00:00:00",
+      "price": 165.8266,
+      "closed_candle_at": "2026-12-22 00:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -89,7 +95,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 0.0%)."
+        "reason": "Trend is up on 0% of the 20/50/100/200-day lookbacks; staying in cash."
       },
       "council": {
         "evaluated": false,
@@ -101,7 +107,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 0.0%)."
+        "reason": "Trend is up on 0% of the 20/50/100/200-day lookbacks; staying in cash."
       },
       "council": {
         "evaluated": false,
@@ -111,9 +117,9 @@
     },
     "NEAR/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 0.0%)."
+        "signal": "buy",
+        "action": "bought",
+        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; target weight 1.6% of equity."
       },
       "council": {
         "evaluated": false,
@@ -125,7 +131,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 0.0%)."
+        "reason": "Trend is up on 0% of the 20/50/100/200-day lookbacks; staying in cash."
       },
       "council": {
         "evaluated": false,
@@ -658,6 +664,10 @@
     {
       "at": "2026-12-22T23:16:22.770641Z",
       "equity": 10162.84209028353
+    },
+    {
+      "at": "2026-12-23T00:16:40.200102Z",
+      "equity": 10162.678784254222
     }
   ]
 }
