@@ -1,7 +1,7 @@
 {
-  "cash": 7680.830667483496,
-  "position_qty": 0.04852978910169246,
-  "entry_price": 47254.7,
+  "cash": 9976.327984359385,
+  "position_qty": 0.0,
+  "entry_price": 0.0,
   "positions": {
     "ETH/USD": {
       "qty": 0.0,
@@ -112,6 +112,14 @@
       "qty": 0.04852978910169246,
       "reason": "funding_elevated",
       "symbol": "BTC/USD"
+    },
+    {
+      "timestamp": "2026-12-23 02:00:00",
+      "side": "sell",
+      "price": 46949.2,
+      "qty": 0.04852978910169246,
+      "reason": "funding_reverted",
+      "symbol": "BTC/USD"
     }
   ],
   "day_date": "2026-12-23",
@@ -160,13 +168,5 @@
       "start_price": 44771.0
     }
   },
-  "carry": {
-    "BTC/USD": {
-      "perp_entry": 47249.8450601208,
-      "last_perp_pnl": -4.545848271622504,
-      "funding_collected": 0.2536481088430083,
-      "last_checked_at": 1797988581.8638337,
-      "entry_zscore": 2.075172808649931
-    }
-  }
+  "carry": {}
 }
