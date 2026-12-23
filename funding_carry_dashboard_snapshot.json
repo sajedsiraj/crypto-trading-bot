@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T23:16:23.833200Z",
+  "updated_at": "2026-12-23T00:10:39.461250Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 48371.0,
-    "closed_candle_at": "2026-12-22 23:00:00",
+    "price": 47763.2,
+    "closed_candle_at": "2026-12-22 23:45:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,9 +14,9 @@
     }
   },
   "portfolio": {
-    "cash": 7630.516249083232,
+    "cash": 7660.322866912878,
     "position_qty": 0.04852978910169246,
-    "equity": 9977.950677721197,
+    "equity": 9978.260889734836,
     "positions": {}
   },
   "indicators": {
@@ -27,7 +27,7 @@
   "decision": {
     "signal": "hold",
     "action": "holding",
-    "reason": "Still collecting funding (z-score 3.62)."
+    "reason": "Still collecting funding (z-score 0.55)."
   },
   "council": {
     "evaluated": false,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 48371.0,
-      "closed_candle_at": "2026-12-22 23:00:00",
+      "price": 47763.2,
+      "closed_candle_at": "2026-12-22 23:45:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1557.16,
-      "closed_candle_at": "2026-12-22 23:00:00",
+      "price": 1539.5,
+      "closed_candle_at": "2026-12-22 23:45:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -65,7 +65,7 @@
       "decision": {
         "signal": "hold",
         "action": "holding",
-        "reason": "Still collecting funding (z-score 3.62)."
+        "reason": "Still collecting funding (z-score 0.55)."
       },
       "council": {
         "evaluated": false,
@@ -610,6 +610,10 @@
     {
       "at": "2026-12-22T23:16:23.833200Z",
       "equity": 9977.950677721197
+    },
+    {
+      "at": "2026-12-23T00:10:39.461250Z",
+      "equity": 9978.260889734836
     }
   ]
 }
