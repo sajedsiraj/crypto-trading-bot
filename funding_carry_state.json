@@ -1,5 +1,5 @@
 {
-  "cash": 7658.477157193236,
+  "cash": 7680.830667483496,
   "position_qty": 0.04852978910169246,
   "entry_price": 47254.7,
   "positions": {
@@ -163,9 +163,9 @@
   "carry": {
     "BTC/USD": {
       "perp_entry": 47249.8450601208,
-      "last_perp_pnl": -26.863309628589935,
-      "funding_collected": 0.2175991755500787,
-      "last_checked_at": 1797984992.0739295,
+      "last_perp_pnl": -4.545848271622504,
+      "funding_collected": 0.2536481088430083,
+      "last_checked_at": 1797988581.8638337,
       "entry_zscore": 2.075172808649931
     }
   }
