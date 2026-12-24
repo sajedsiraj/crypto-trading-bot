@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T21:16:07.300409Z",
+  "updated_at": "2026-12-24T21:39:02.903210Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 48505.7,
-    "closed_candle_at": "2026-12-24 21:00:00",
+    "price": 48419.9,
+    "closed_candle_at": "2026-12-24 21:15:00",
     "indicators": {
-      "sma_short": 48450.225,
-      "sma_long": 48418.189999999995,
-      "rsi": 19.709914563878428
+      "sma_short": 48488.59999999999,
+      "sma_long": 48399.71000000001,
+      "rsi": 20.915032679738673
     }
   },
   "portfolio": {
@@ -20,123 +20,81 @@
     "positions": {}
   },
   "indicators": {
-    "sma_short": 48450.225,
-    "sma_long": 48418.189999999995,
-    "rsi": 19.709914563878428
+    "sma_short": 48488.59999999999,
+    "sma_long": 48399.71000000001,
+    "rsi": 20.915032679738673
   },
   "decision": {
-    "signal": "buy",
-    "action": "blocked",
-    "reason": "The trade review blocked this buy. See Strategy for details."
+    "signal": "hold",
+    "action": "hold",
+    "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
   },
   "council": {
-    "evaluated": true,
-    "approved": false,
-    "transcript": [
-      {
-        "bot": "Scout",
-        "text": "Volume 0.3x average \u2014 nothing unusual."
-      },
-      {
-        "bot": "News",
-        "text": "[rule-based] Risk headline in last 6h: \"AI advances put banks\u2019 quantum security plans on a 2027 fast track: Danny Ryan\""
-      },
-      {
-        "bot": "Sentiment",
-        "text": "Fear & Greed = 13 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-      },
-      {
-        "bot": "Skeptic",
-        "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"AI advances put banks\u2019 quantum security plans on a 2027 fast track: Danny Ryan\"). Blocked."
-      },
-      {
-        "bot": "Chief",
-        "text": "Order blocked."
-      }
-    ]
+    "evaluated": false,
+    "approved": null,
+    "transcript": []
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 48505.7,
-      "closed_candle_at": "2026-12-24 21:00:00",
+      "price": 48419.9,
+      "closed_candle_at": "2026-12-24 21:15:00",
       "indicators": {
-        "sma_short": 48450.225,
-        "sma_long": 48418.189999999995,
-        "rsi": 19.709914563878428
+        "sma_short": 48488.59999999999,
+        "sma_long": 48399.71000000001,
+        "rsi": 20.915032679738673
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1546.52,
-      "closed_candle_at": "2026-12-24 21:00:00",
+      "price": 1544.72,
+      "closed_candle_at": "2026-12-24 21:15:00",
       "indicators": {
-        "sma_short": 1542.9375,
-        "sma_long": 1538.856,
-        "rsi": 26.39235855988251
+        "sma_short": 1545.0974999999999,
+        "sma_long": 1538.969,
+        "rsi": 29.14638104511522
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.1912,
-      "closed_candle_at": "2026-12-24 21:00:00",
+      "price": 2.1875,
+      "closed_candle_at": "2026-12-24 21:15:00",
       "indicators": {
-        "sma_short": 2.1910000000000003,
-        "sma_long": 2.18729,
-        "rsi": 27.286135693215343
+        "sma_short": 2.1931000000000003,
+        "sma_long": 2.18658,
+        "rsi": 30.113636363636274
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 167.5989,
-      "closed_candle_at": "2026-12-24 21:00:00",
+      "price": 167.0805,
+      "closed_candle_at": "2026-12-24 21:15:00",
       "indicators": {
-        "sma_short": 167.155375,
-        "sma_long": 166.734,
-        "rsi": 28.364093232822157
+        "sma_short": 167.33462500000002,
+        "sma_long": 166.75968000000003,
+        "rsi": 29.953790547650712
       }
     }
   },
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
       },
       "council": {
-        "evaluated": true,
-        "approved": false,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.3x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"AI advances put banks\u2019 quantum security plans on a 2027 fast track: Danny Ryan\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 13 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"AI advances put banks\u2019 quantum security plans on a 2027 fast track: Danny Ryan\"). Blocked."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order blocked."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "ETH/USD": {
@@ -153,35 +111,14 @@
     },
     "NEAR/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
       },
       "council": {
-        "evaluated": true,
-        "approved": false,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.2x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"AI advances put banks\u2019 quantum security plans on a 2027 fast track: Danny Ryan\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 13 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"AI advances put banks\u2019 quantum security plans on a 2027 fast track: Danny Ryan\"). Blocked."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order blocked."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "TAO/USD": {
@@ -1264,6 +1201,10 @@
     },
     {
       "at": "2026-12-24T21:16:07.300409Z",
+      "equity": 10425.735721663856
+    },
+    {
+      "at": "2026-12-24T21:39:02.903210Z",
       "equity": 10425.735721663856
     }
   ]
