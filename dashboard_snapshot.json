@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T15:16:19.321863Z",
+  "updated_at": "2026-12-24T16:16:23.395933Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 49374.5,
-    "closed_candle_at": "2026-12-24 15:00:00",
+    "price": 49738.0,
+    "closed_candle_at": "2026-12-24 16:00:00",
     "indicators": {
-      "sma_short": 48900.7,
-      "sma_long": 48684.22,
-      "rsi": 85.35029004908537
+      "sma_short": 49468.25,
+      "sma_long": 49054.93,
+      "rsi": 71.47068790240591
     }
   },
   "portfolio": {
     "cash": 8729.888362053587,
     "position_qty": 0.03451416933382366,
-    "equity": 10434.008215826463,
+    "equity": 10446.554116379308,
     "positions": {}
   },
   "indicators": {
-    "sma_short": 48900.7,
-    "sma_long": 48684.22,
-    "rsi": 85.35029004908537
+    "sma_short": 49468.25,
+    "sma_long": 49054.93,
+    "rsi": 71.47068790240591
   },
   "decision": {
     "signal": "hold",
@@ -39,48 +39,48 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 49374.5,
-      "closed_candle_at": "2026-12-24 15:00:00",
+      "price": 49738.0,
+      "closed_candle_at": "2026-12-24 16:00:00",
       "indicators": {
-        "sma_short": 48900.7,
-        "sma_long": 48684.22,
-        "rsi": 85.35029004908537
+        "sma_short": 49468.25,
+        "sma_long": 49054.93,
+        "rsi": 71.47068790240591
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1582.0,
-      "closed_candle_at": "2026-12-24 15:00:00",
+      "price": 1585.02,
+      "closed_candle_at": "2026-12-24 16:00:00",
       "indicators": {
-        "sma_short": 1574.7475000000002,
-        "sma_long": 1570.828,
-        "rsi": 80.08898776418226
+        "sma_short": 1582.6125,
+        "sma_long": 1576.657,
+        "rsi": 59.99532928538057
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2618,
-      "closed_candle_at": "2026-12-24 15:00:00",
+      "price": 2.2597,
+      "closed_candle_at": "2026-12-24 16:00:00",
       "indicators": {
-        "sma_short": 2.247275,
-        "sma_long": 2.24695,
-        "rsi": 60.13024602026045
+        "sma_short": 2.2605,
+        "sma_long": 2.25101,
+        "rsi": 54.01785714285714
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 170.8672,
-      "closed_candle_at": "2026-12-24 15:00:00",
+      "price": 171.0155,
+      "closed_candle_at": "2026-12-24 16:00:00",
       "indicators": {
-        "sma_short": 170.73805,
-        "sma_long": 169.96435000000002,
-        "rsi": 68.78546411146604
+        "sma_short": 170.906375,
+        "sma_long": 170.56954000000002,
+        "rsi": 55.35035370834657
       }
     }
   },
@@ -111,35 +111,14 @@
     },
     "NEAR/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
       },
       "council": {
-        "evaluated": true,
-        "approved": false,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 5.6x average \u2014 flagged, watch for a real move."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"Russia\u2019s largest bank Sberbank rolls out crypto trading\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 13 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"Russia\u2019s largest bank Sberbank rolls out crypto trading\"). Blocked."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order blocked."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "TAO/USD": {
@@ -1195,6 +1174,10 @@
     {
       "at": "2026-12-24T15:16:19.321863Z",
       "equity": 10434.008215826463
+    },
+    {
+      "at": "2026-12-24T16:16:23.395933Z",
+      "equity": 10446.554116379308
     }
   ]
 }
