@@ -1,139 +1,142 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T01:16:23.348130Z",
+  "updated_at": "2026-12-24T02:16:13.820586Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 47137.6,
-    "closed_candle_at": "2026-12-24 01:00:00",
+    "price": 47199.5,
+    "closed_candle_at": "2026-12-24 02:00:00",
     "indicators": {
-      "sma_short": 47033.475000000006,
-      "sma_long": 47015.060000000005,
-      "rsi": 61.81037008104703
+      "sma_short": 47083.549999999996,
+      "sma_long": 47043.979999999996,
+      "rsi": 57.94786466999474
     }
   },
   "portfolio": {
     "cash": 5448.888620505954,
     "position_qty": 0.03451416933382366,
-    "equity": 10313.023676766777,
+    "equity": 10332.699330288446,
     "positions": {
       "TAO/USD": {
         "qty": 8.496033330618738,
         "entry_price": 162.5398,
-        "value": 1436.5883286509911
+        "value": 1447.2236631742596
       },
       "ETH/USD": {
         "qty": 1.1781385523268495,
         "entry_price": 1522.26,
-        "value": 1800.631619219787
+        "value": 1807.5355111364224
       }
     }
   },
   "indicators": {
-    "sma_short": 47033.475000000006,
-    "sma_long": 47015.060000000005,
-    "rsi": 61.81037008104703
+    "sma_short": 47083.549999999996,
+    "sma_long": 47043.979999999996,
+    "rsi": 57.94786466999474
   },
   "decision": {
-    "signal": "buy",
-    "action": "bought",
-    "reason": "The moving averages crossed up and RSI was below the buy threshold."
+    "signal": "hold",
+    "action": "hold",
+    "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
   },
   "council": {
-    "evaluated": true,
-    "approved": true,
-    "transcript": [
-      {
-        "bot": "Scout",
-        "text": "Volume 0.9x average \u2014 nothing unusual."
-      },
-      {
-        "bot": "News",
-        "text": "[rule-based] No risk headlines in the last 6h."
-      },
-      {
-        "bot": "Sentiment",
-        "text": "Fear & Greed = 13 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-      },
-      {
-        "bot": "Skeptic",
-        "text": "[rule-based] Approved. Risk:reward 0.14:1, no blockers."
-      },
-      {
-        "bot": "Chief",
-        "text": "Order approved."
-      }
-    ]
+    "evaluated": false,
+    "approved": null,
+    "transcript": []
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 47137.6,
-      "closed_candle_at": "2026-12-24 01:00:00",
+      "price": 47199.5,
+      "closed_candle_at": "2026-12-24 02:00:00",
       "indicators": {
-        "sma_short": 47033.475000000006,
-        "sma_long": 47015.060000000005,
-        "rsi": 61.81037008104703
+        "sma_short": 47083.549999999996,
+        "sma_long": 47043.979999999996,
+        "rsi": 57.94786466999474
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1528.37,
-      "closed_candle_at": "2026-12-24 01:00:00",
+      "price": 1534.23,
+      "closed_candle_at": "2026-12-24 02:00:00",
       "indicators": {
-        "sma_short": 1527.17,
-        "sma_long": 1524.191,
-        "rsi": 60.91160220994478
+        "sma_short": 1529.1775,
+        "sma_long": 1527.54,
+        "rsi": 66.22920084368394
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.1991,
-      "closed_candle_at": "2026-12-24 01:00:00",
+      "price": 2.2089,
+      "closed_candle_at": "2026-12-24 02:00:00",
       "indicators": {
-        "sma_short": 2.1982,
-        "sma_long": 2.20223,
-        "rsi": 55.52238805970137
+        "sma_short": 2.202875,
+        "sma_long": 2.20145,
+        "rsi": 49.55223880597021
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 169.0893,
-      "closed_candle_at": "2026-12-24 01:00:00",
+      "price": 170.3411,
+      "closed_candle_at": "2026-12-24 02:00:00",
       "indicators": {
-        "sma_short": 168.8742,
-        "sma_long": 168.45132999999998,
-        "rsi": 56.44945384450619
+        "sma_short": 169.48035,
+        "sma_long": 169.03381,
+        "rsi": 64.95970657214886
       }
     }
   },
   "decisions": {
     "BTC/USD": {
       "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    },
+    "ETH/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    },
+    "NEAR/USD": {
+      "decision": {
         "signal": "buy",
-        "action": "bought",
-        "reason": "The moving averages crossed up and RSI was below the buy threshold."
+        "action": "blocked",
+        "reason": "The trade review blocked this buy. See Strategy for details."
       },
       "council": {
         "evaluated": true,
-        "approved": true,
+        "approved": false,
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 0.9x average \u2014 nothing unusual."
+            "text": "Volume 0.1x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
+            "text": "[rule-based] Risk headline in last 6h: \"Evernode to shut down and relaunch after hack, warns against buying EVR\""
           },
           {
             "bot": "Sentiment",
@@ -141,37 +144,13 @@
           },
           {
             "bot": "Skeptic",
-            "text": "[rule-based] Approved. Risk:reward 0.14:1, no blockers."
+            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"Evernode to shut down and relaunch after hack, warns against buying EVR\"). Blocked."
           },
           {
             "bot": "Chief",
-            "text": "Order approved."
+            "text": "Order blocked."
           }
         ]
-      }
-    },
-    "ETH/USD": {
-      "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
-      },
-      "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
-      }
-    },
-    "NEAR/USD": {
-      "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
-      },
-      "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
       }
     },
     "TAO/USD": {
@@ -1167,6 +1146,10 @@
     {
       "at": "2026-12-24T01:16:23.348130Z",
       "equity": 10313.023676766777
+    },
+    {
+      "at": "2026-12-24T02:16:13.820586Z",
+      "equity": 10332.699330288446
     }
   ]
 }
