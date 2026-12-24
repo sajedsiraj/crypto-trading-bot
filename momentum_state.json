@@ -138,8 +138,8 @@
       "symbol": "NEAR/USD"
     }
   ],
-  "day_date": "2026-12-23",
-  "day_start_equity": 10162.84209028353,
+  "day_date": "2026-12-24",
+  "day_start_equity": 10160.759975065022,
   "daily_history": [
     {
       "date": "2026-12-18",
@@ -175,6 +175,13 @@
       "end_equity": 10162.84209028353,
       "pnl": 0.0,
       "pnl_pct": 0.0
+    },
+    {
+      "date": "2026-12-23",
+      "start_equity": 10162.84209028353,
+      "end_equity": 10160.759975065022,
+      "pnl": -2.0821152185071696,
+      "pnl_pct": -0.02048752898067593
     }
   ],
   "meta": {
@@ -184,11 +191,11 @@
       "start_price": 44786.6
     },
     "stopped_today": {},
-    "last_rebalance_date": "2026-12-23",
+    "last_rebalance_date": "2026-12-24",
     "target_weights": {
       "BTC/USD": 0.0,
       "ETH/USD": 0.0,
-      "NEAR/USD": 0.01606893306573478,
+      "NEAR/USD": 0.0160810504334334,
       "TAO/USD": 0.0
     }
   }
