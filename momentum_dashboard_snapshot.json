@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T17:16:26.184688Z",
+  "updated_at": "2026-12-25T18:16:09.394791Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 49396.3,
+    "price": 49370.3,
     "closed_candle_at": "2026-12-24 00:00:00",
     "indicators": {
       "sma_short": null,
@@ -16,22 +16,22 @@
   "portfolio": {
     "cash": 9445.376776865878,
     "position_qty": 0.0035830939325968945,
-    "equity": 10164.886754955227,
+    "equity": 10164.438124234184,
     "positions": {
       "ETH/USD": {
         "qty": 0.13212756548426782,
         "entry_price": 1557.46,
-        "value": 207.18527160891583
+        "value": 207.57240537578474
       },
       "TAO/USD": {
         "qty": 1.0222906531280302,
         "entry_price": 167.9815,
-        "value": 172.89347550336376
+        "value": 172.02636857138054
       },
       "NEAR/USD": {
         "qty": 73.23699195416222,
         "entry_price": 2.2276,
-        "value": 162.4396481543318
+        "value": 162.56415104065388
       }
     }
   },
@@ -55,7 +55,7 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 49396.3,
+      "price": 49370.3,
       "closed_candle_at": "2026-12-24 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -67,7 +67,7 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1568.07,
+      "price": 1571.0,
       "closed_candle_at": "2026-12-24 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -79,7 +79,7 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.218,
+      "price": 2.2197,
       "closed_candle_at": "2026-12-24 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -91,7 +91,7 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 169.1236,
+      "price": 168.2754,
       "closed_candle_at": "2026-12-24 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -982,6 +982,10 @@
     {
       "at": "2026-12-25T17:16:26.184688Z",
       "equity": 10164.886754955227
+    },
+    {
+      "at": "2026-12-25T18:16:09.394791Z",
+      "equity": 10164.438124234184
     }
   ]
 }
