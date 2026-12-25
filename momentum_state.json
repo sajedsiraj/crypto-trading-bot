@@ -1,15 +1,15 @@
 {
-  "cash": 9999.53606097713,
-  "position_qty": 0.0,
-  "entry_price": 0.0,
+  "cash": 9445.376776865878,
+  "position_qty": 0.0035830939325968945,
+  "entry_price": 49146.3,
   "positions": {
     "ETH/USD": {
-      "qty": 0.0,
-      "entry_price": 0.0
+      "qty": 0.13212756548426782,
+      "entry_price": 1557.46
     },
     "TAO/USD": {
-      "qty": 0.0,
-      "entry_price": 0.0
+      "qty": 1.0222906531280302,
+      "entry_price": 167.9815
     },
     "NEAR/USD": {
       "qty": 73.23699195416222,
@@ -136,10 +136,34 @@
       "qty": 73.23699195416222,
       "reason": "momentum_rebalance",
       "symbol": "NEAR/USD"
+    },
+    {
+      "timestamp": "2026-12-25 00:16:15",
+      "side": "buy",
+      "price": 49146.3,
+      "qty": 0.0035830939325968945,
+      "reason": "momentum_rebalance",
+      "symbol": "BTC/USD"
+    },
+    {
+      "timestamp": "2026-12-25 00:16:15",
+      "side": "buy",
+      "price": 1557.46,
+      "qty": 0.13212756548426782,
+      "reason": "momentum_rebalance",
+      "symbol": "ETH/USD"
+    },
+    {
+      "timestamp": "2026-12-25 00:16:15",
+      "side": "buy",
+      "price": 167.9815,
+      "qty": 1.0222906531280302,
+      "reason": "momentum_rebalance",
+      "symbol": "TAO/USD"
     }
   ],
-  "day_date": "2026-12-24",
-  "day_start_equity": 10160.759975065022,
+  "day_date": "2026-12-25",
+  "day_start_equity": 10163.403830474568,
   "daily_history": [
     {
       "date": "2026-12-18",
@@ -182,6 +206,13 @@
       "end_equity": 10160.759975065022,
       "pnl": -2.0821152185071696,
       "pnl_pct": -0.02048752898067593
+    },
+    {
+      "date": "2026-12-24",
+      "start_equity": 10160.759975065022,
+      "end_equity": 10163.403830474568,
+      "pnl": 2.643855409545722,
+      "pnl_pct": 0.026020252579864758
     }
   ],
   "meta": {
@@ -191,12 +222,12 @@
       "start_price": 44786.6
     },
     "stopped_today": {},
-    "last_rebalance_date": "2026-12-24",
+    "last_rebalance_date": "2026-12-25",
     "target_weights": {
-      "BTC/USD": 0.0,
-      "ETH/USD": 0.0,
-      "NEAR/USD": 0.0160810504334334,
-      "TAO/USD": 0.0
+      "BTC/USD": 0.01734380374540101,
+      "ETH/USD": 0.020267755858426415,
+      "NEAR/USD": 0.0160801293082773,
+      "TAO/USD": 0.016913409919633516
     }
   }
 }
