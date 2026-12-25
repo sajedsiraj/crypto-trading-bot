@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T16:16:15.245151Z",
+  "updated_at": "2026-12-25T16:27:39.053721Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 49429.2,
+    "price": 49371.4,
     "closed_candle_at": "2026-12-25 16:00:00",
     "indicators": {
       "sma_short": 49319.45,
@@ -16,12 +16,12 @@
   "portfolio": {
     "cash": 6173.203558365623,
     "position_qty": 0.048305753899822584,
-    "equity": 10358.025879086912,
+    "equity": 10351.6732548093,
     "positions": {
       "NEAR/USD": {
         "qty": 809.2162959546912,
         "entry_price": 2.2764,
-        "value": 1797.1075500561783
+        "value": 1793.5469983539776
       }
     }
   },
@@ -45,7 +45,7 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 49429.2,
+      "price": 49371.4,
       "closed_candle_at": "2026-12-25 16:00:00",
       "indicators": {
         "sma_short": 49319.45,
@@ -57,7 +57,7 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1575.36,
+      "price": 1575.22,
       "closed_candle_at": "2026-12-25 16:00:00",
       "indicators": {
         "sma_short": 1570.0024999999998,
@@ -69,7 +69,7 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2208,
+      "price": 2.2164,
       "closed_candle_at": "2026-12-25 16:00:00",
       "indicators": {
         "sma_short": 2.2141,
@@ -81,7 +81,7 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 169.1299,
+      "price": 169.2763,
       "closed_candle_at": "2026-12-25 16:00:00",
       "indicators": {
         "sma_short": 168.367025,
@@ -1294,8 +1294,8 @@
       "equity": 10343.235134017012
     },
     {
-      "at": "2026-12-25T16:16:15.245151Z",
-      "equity": 10358.025879086912
+      "at": "2026-12-25T16:27:39.053721Z",
+      "equity": 10351.6732548093
     }
   ]
 }
