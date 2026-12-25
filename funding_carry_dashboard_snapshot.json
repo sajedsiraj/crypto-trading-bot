@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T10:58:16.470010Z",
+  "updated_at": "2026-12-25T11:16:21.040388Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 50474.8,
-    "closed_candle_at": "2026-12-25 10:30:00",
+    "price": 50205.4,
+    "closed_candle_at": "2026-12-25 11:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -39,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 50474.8,
-      "closed_candle_at": "2026-12-25 10:30:00",
+      "price": 50205.4,
+      "closed_candle_at": "2026-12-25 11:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -51,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1614.05,
-      "closed_candle_at": "2026-12-25 10:30:00",
+      "price": 1605.44,
+      "closed_candle_at": "2026-12-25 11:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -881,6 +881,10 @@
     },
     {
       "at": "2026-12-25T10:58:16.470010Z",
+      "equity": 9976.327984359385
+    },
+    {
+      "at": "2026-12-25T11:16:21.040388Z",
       "equity": 9976.327984359385
     }
   ]
