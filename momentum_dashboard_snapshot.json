@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T00:16:15.095534Z",
+  "updated_at": "2026-12-25T00:54:27.115997Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 49146.3,
+    "price": 49317.8,
     "closed_candle_at": "2026-12-24 00:00:00",
     "indicators": {
       "sma_short": null,
@@ -16,22 +16,22 @@
   "portfolio": {
     "cash": 9445.376776865878,
     "position_qty": 0.0035830939325968945,
-    "equity": 10162.849671190457,
+    "equity": 10164.985919059753,
     "positions": {
       "ETH/USD": {
         "qty": 0.13212756548426782,
         "entry_price": 1557.46,
-        "value": 205.78339813912777
+        "value": 206.03444051354785
       },
       "TAO/USD": {
         "qty": 1.0222906531280302,
         "entry_price": 167.9815,
-        "value": 171.72591734842624
+        "value": 171.612443085929
       },
       "NEAR/USD": {
         "qty": 73.23699195416222,
         "entry_price": 2.2276,
-        "value": 163.86776949743796
+        "value": 165.25194864537164
       }
     }
   },
@@ -41,9 +41,9 @@
     "rsi": null
   },
   "decision": {
-    "signal": "buy",
-    "action": "bought",
-    "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; target weight 1.7% of equity."
+    "signal": "hold",
+    "action": "hold",
+    "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.7%)."
   },
   "council": {
     "evaluated": false,
@@ -55,7 +55,7 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 49146.3,
+      "price": 49317.8,
       "closed_candle_at": "2026-12-24 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -67,7 +67,7 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1557.46,
+      "price": 1559.36,
       "closed_candle_at": "2026-12-24 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -79,7 +79,7 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2375,
+      "price": 2.2564,
       "closed_candle_at": "2026-12-24 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -91,7 +91,7 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 167.9815,
+      "price": 167.8705,
       "closed_candle_at": "2026-12-24 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -103,9 +103,9 @@
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "bought",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; target weight 1.7% of equity."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.7%)."
       },
       "council": {
         "evaluated": false,
@@ -115,9 +115,9 @@
     },
     "ETH/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "bought",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; target weight 2.0% of equity."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 2.0%)."
       },
       "council": {
         "evaluated": false,
@@ -129,7 +129,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.6% target weight."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.6%)."
       },
       "council": {
         "evaluated": false,
@@ -139,9 +139,9 @@
     },
     "TAO/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "bought",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; target weight 1.7% of equity."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.7%)."
       },
       "council": {
         "evaluated": false,
@@ -902,6 +902,10 @@
     {
       "at": "2026-12-25T00:16:15.095534Z",
       "equity": 10162.849671190457
+    },
+    {
+      "at": "2026-12-25T00:54:27.115997Z",
+      "equity": 10164.985919059753
     }
   ]
 }
