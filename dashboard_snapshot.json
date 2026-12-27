@@ -1,118 +1,181 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T19:16:24.975070Z",
+  "updated_at": "2026-12-27T20:16:09.656234Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 50113.0,
-    "closed_candle_at": "2026-12-27 19:00:00",
+    "price": 50057.3,
+    "closed_candle_at": "2026-12-27 20:00:00",
     "indicators": {
-      "sma_short": 50143.625,
-      "sma_long": 50046.15,
-      "rsi": 64.49983159312922
+      "sma_short": 50138.075,
+      "sma_long": 50145.85,
+      "rsi": 59.87807912415984
     }
   },
   "portfolio": {
     "cash": 8750.110648082176,
     "position_qty": 0.0,
-    "equity": 10320.03608034904,
+    "equity": 10317.301723593482,
     "positions": {
       "TAO/USD": {
         "qty": 8.395323167202479,
         "entry_price": 186.0325,
-        "value": 1569.9254322668635
+        "value": 1567.1910755113056
       }
     }
   },
   "indicators": {
-    "sma_short": 50143.625,
-    "sma_long": 50046.15,
-    "rsi": 64.49983159312922
+    "sma_short": 50138.075,
+    "sma_long": 50145.85,
+    "rsi": 59.87807912415984
   },
   "decision": {
-    "signal": "hold",
-    "action": "hold",
-    "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+    "signal": "sell",
+    "action": "no_position",
+    "reason": "The bot received a sell signal with nothing to sell."
   },
   "council": {
-    "evaluated": false,
-    "approved": null,
-    "transcript": []
+    "evaluated": true,
+    "approved": true,
+    "transcript": [
+      {
+        "bot": "Scout",
+        "text": "Volume 1.4x average \u2014 nothing unusual."
+      },
+      {
+        "bot": "News",
+        "text": "[rule-based] No risk headlines in the last 6h."
+      },
+      {
+        "bot": "Sentiment",
+        "text": "Fear & Greed = 16 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+      },
+      {
+        "bot": "Skeptic",
+        "text": "Sell/exit signal \u2014 no veto needed."
+      },
+      {
+        "bot": "Chief",
+        "text": "Order approved."
+      }
+    ]
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 50113.0,
-      "closed_candle_at": "2026-12-27 19:00:00",
+      "price": 50057.3,
+      "closed_candle_at": "2026-12-27 20:00:00",
       "indicators": {
-        "sma_short": 50143.625,
-        "sma_long": 50046.15,
-        "rsi": 64.49983159312922
+        "sma_short": 50138.075,
+        "sma_long": 50145.85,
+        "rsi": 59.87807912415984
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1607.43,
-      "closed_candle_at": "2026-12-27 19:00:00",
+      "price": 1604.09,
+      "closed_candle_at": "2026-12-27 20:00:00",
       "indicators": {
-        "sma_short": 1606.3175,
-        "sma_long": 1602.517,
-        "rsi": 71.54811715481223
+        "sma_short": 1606.59,
+        "sma_long": 1606.8449999999998,
+        "rsi": 66.76602086438172
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2298,
-      "closed_candle_at": "2026-12-27 19:00:00",
+      "price": 2.2307,
+      "closed_candle_at": "2026-12-27 20:00:00",
       "indicators": {
-        "sma_short": 2.23205,
-        "sma_long": 2.22121,
-        "rsi": 63.1663974151858
+        "sma_short": 2.23865,
+        "sma_long": 2.2364,
+        "rsi": 64.82889733840295
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 187.0,
-      "closed_candle_at": "2026-12-27 19:00:00",
+      "price": 186.6743,
+      "closed_candle_at": "2026-12-27 20:00:00",
       "indicators": {
-        "sma_short": 186.83785,
-        "sma_long": 185.76613,
-        "rsi": 64.41956905230293
+        "sma_short": 187.40147499999998,
+        "sma_long": 186.68767,
+        "rsi": 54.34688210047977
       }
     }
   },
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+        "signal": "sell",
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 1.4x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 16 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Sell/exit signal \u2014 no veto needed."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
       }
     },
     "ETH/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+        "signal": "sell",
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.7x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] No risk headlines in the last 6h."
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 16 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Sell/exit signal \u2014 no veto needed."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
       }
     },
     "NEAR/USD": {
@@ -1524,6 +1587,10 @@
     {
       "at": "2026-12-27T19:16:24.975070Z",
       "equity": 10320.03608034904
+    },
+    {
+      "at": "2026-12-27T20:16:09.656234Z",
+      "equity": 10317.301723593482
     }
   ]
 }
