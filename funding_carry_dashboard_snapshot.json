@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T07:16:31.267611Z",
+  "updated_at": "2026-12-28T08:06:43.504465Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 47912.4,
-    "closed_candle_at": "2026-12-28 07:00:00",
+    "price": 47939.4,
+    "closed_candle_at": "2026-12-28 07:45:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -14,16 +14,10 @@
     }
   },
   "portfolio": {
-    "cash": 7710.709471060463,
+    "cash": 9971.704902843772,
     "position_qty": 0.0,
-    "equity": 9975.253047879021,
-    "positions": {
-      "ETH/USD": {
-        "qty": 1.4751093213250377,
-        "entry_price": 1553.96,
-        "value": 2264.543576818558
-      }
-    }
+    "equity": 9971.704902843772,
+    "positions": {}
   },
   "indicators": {
     "sma_short": null,
@@ -45,8 +39,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 47912.4,
-      "closed_candle_at": "2026-12-28 07:00:00",
+      "price": 47939.4,
+      "closed_candle_at": "2026-12-28 07:45:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -57,8 +51,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1535.17,
-      "closed_candle_at": "2026-12-28 07:00:00",
+      "price": 1529.29,
+      "closed_candle_at": "2026-12-28 07:45:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -81,9 +75,9 @@
     },
     "ETH/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "holding",
-        "reason": "Still collecting funding (z-score 2.70)."
+        "signal": "close",
+        "action": "closed",
+        "reason": "Funding z-score -0.12 reverted (or flipped sign) -- closing the carry position."
       },
       "council": {
         "evaluated": false,
@@ -1204,6 +1198,10 @@
     {
       "at": "2026-12-28T07:16:31.267611Z",
       "equity": 9975.253047879021
+    },
+    {
+      "at": "2026-12-28T08:06:43.504465Z",
+      "equity": 9971.704902843772
     }
   ]
 }
