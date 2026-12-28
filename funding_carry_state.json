@@ -1,5 +1,5 @@
 {
-  "cash": 7681.772547956726,
+  "cash": 7680.752842839149,
   "position_qty": 0.0,
   "entry_price": 0.0,
   "positions": {
@@ -214,9 +214,9 @@
   "carry": {
     "ETH/USD": {
       "perp_entry": 1554.24381950658,
-      "last_perp_pnl": 0.0,
-      "funding_collected": 0.0,
-      "last_checked_at": 1798434979.2637389,
+      "last_perp_pnl": -1.093596858058826,
+      "funding_collected": 0.0738917404816364,
+      "last_checked_at": 1798438587.965494,
       "entry_zscore": 2.876441608260058
     }
   }
