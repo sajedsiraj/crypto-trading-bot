@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T09:16:19.728388Z",
+  "updated_at": "2026-12-28T10:16:19.698863Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 48161.5,
-    "closed_candle_at": "2026-12-28 09:00:00",
+    "price": 48251.7,
+    "closed_candle_at": "2026-12-28 10:00:00",
     "indicators": {
-      "sma_short": 48104.15,
-      "sma_long": 48024.479999999996,
-      "rsi": 42.15764863059458
+      "sma_short": 48289.774999999994,
+      "sma_long": 48149.69,
+      "rsi": 52.423593537083974
     }
   },
   "portfolio": {
@@ -20,9 +20,9 @@
     "positions": {}
   },
   "indicators": {
-    "sma_short": 48104.15,
-    "sma_long": 48024.479999999996,
-    "rsi": 42.15764863059458
+    "sma_short": 48289.774999999994,
+    "sma_long": 48149.69,
+    "rsi": 52.423593537083974
   },
   "decision": {
     "signal": "hold",
@@ -39,48 +39,48 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 48161.5,
-      "closed_candle_at": "2026-12-28 09:00:00",
+      "price": 48251.7,
+      "closed_candle_at": "2026-12-28 10:00:00",
       "indicators": {
-        "sma_short": 48104.15,
-        "sma_long": 48024.479999999996,
-        "rsi": 42.15764863059458
+        "sma_short": 48289.774999999994,
+        "sma_long": 48149.69,
+        "rsi": 52.423593537083974
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1532.84,
-      "closed_candle_at": "2026-12-28 09:00:00",
+      "price": 1533.99,
+      "closed_candle_at": "2026-12-28 10:00:00",
       "indicators": {
-        "sma_short": 1532.3375,
-        "sma_long": 1532.507,
-        "rsi": 29.524603836530346
+        "sma_short": 1535.0049999999999,
+        "sma_long": 1532.828,
+        "rsi": 39.04147465437765
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.0919,
-      "closed_candle_at": "2026-12-28 09:00:00",
+      "price": 2.0963,
+      "closed_candle_at": "2026-12-28 10:00:00",
       "indicators": {
-        "sma_short": 2.086525,
-        "sma_long": 2.0914599999999997,
-        "rsi": 27.324749642346262
+        "sma_short": 2.105825,
+        "sma_long": 2.09476,
+        "rsi": 42.736248236953514
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 175.5504,
-      "closed_candle_at": "2026-12-28 09:00:00",
+      "price": 175.5636,
+      "closed_candle_at": "2026-12-28 10:00:00",
       "indicators": {
-        "sma_short": 175.805325,
-        "sma_long": 175.77006999999998,
-        "rsi": 35.263122340066346
+        "sma_short": 176.076725,
+        "sma_long": 175.92565000000002,
+        "rsi": 41.02761272282422
       }
     }
   },
@@ -123,35 +123,14 @@
     },
     "TAO/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
       },
       "council": {
-        "evaluated": true,
-        "approved": false,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 0.4x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] Risk headline in last 6h: \"No \u2018Merry Christmas\u2019 for crypto as holiday hacks hit record high\""
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 13 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"No \u2018Merry Christmas\u2019 for crypto as holiday hacks hit record high\"). Blocked."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order blocked."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     }
   },
@@ -1606,6 +1585,10 @@
     },
     {
       "at": "2026-12-28T09:16:19.728388Z",
+      "equity": 10305.988922363202
+    },
+    {
+      "at": "2026-12-28T10:16:19.698863Z",
       "equity": 10305.988922363202
     }
   ]
