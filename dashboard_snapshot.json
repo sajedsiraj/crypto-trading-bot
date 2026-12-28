@@ -1,148 +1,106 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T20:16:19.052536Z",
+  "updated_at": "2026-12-28T21:16:31.033262Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 48643.7,
-    "closed_candle_at": "2026-12-28 20:00:00",
+    "price": 48735.7,
+    "closed_candle_at": "2026-12-28 21:00:00",
     "indicators": {
-      "sma_short": 48538.674999999996,
-      "sma_long": 48511.07,
-      "rsi": 68.38629797771361
+      "sma_short": 48620.225000000006,
+      "sma_long": 48548.08,
+      "rsi": 52.536176694592235
     }
   },
   "portfolio": {
     "cash": 6110.420832069141,
     "position_qty": 0.03748687703175718,
-    "equity": 10312.737764161055,
+    "equity": 10328.636598252568,
     "positions": {
       "ETH/USD": {
         "qty": 1.5332563306147853,
         "entry_price": 1544.43,
-        "value": 2378.8165318222273
+        "value": 2391.2665732268188
       }
     }
   },
   "indicators": {
-    "sma_short": 48538.674999999996,
-    "sma_long": 48511.07,
-    "rsi": 68.38629797771361
+    "sma_short": 48620.225000000006,
+    "sma_long": 48548.08,
+    "rsi": 52.536176694592235
   },
   "decision": {
-    "signal": "buy",
-    "action": "bought",
-    "reason": "The moving averages crossed up and RSI was below the buy threshold."
+    "signal": "hold",
+    "action": "hold",
+    "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
   },
   "council": {
-    "evaluated": true,
-    "approved": true,
-    "transcript": [
-      {
-        "bot": "Scout",
-        "text": "Volume 1.6x average \u2014 nothing unusual."
-      },
-      {
-        "bot": "News",
-        "text": "[rule-based] No risk headlines in the last 6h."
-      },
-      {
-        "bot": "Sentiment",
-        "text": "Fear & Greed = 13 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-      },
-      {
-        "bot": "Skeptic",
-        "text": "[rule-based] Approved. Risk:reward 0.17:1, no blockers."
-      },
-      {
-        "bot": "Chief",
-        "text": "Order approved."
-      }
-    ]
+    "evaluated": false,
+    "approved": null,
+    "transcript": []
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 48643.7,
-      "closed_candle_at": "2026-12-28 20:00:00",
+      "price": 48735.7,
+      "closed_candle_at": "2026-12-28 21:00:00",
       "indicators": {
-        "sma_short": 48538.674999999996,
-        "sma_long": 48511.07,
-        "rsi": 68.38629797771361
+        "sma_short": 48620.225000000006,
+        "sma_long": 48548.08,
+        "rsi": 52.536176694592235
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1551.48,
-      "closed_candle_at": "2026-12-28 20:00:00",
+      "price": 1559.6,
+      "closed_candle_at": "2026-12-28 21:00:00",
       "indicators": {
-        "sma_short": 1547.62,
-        "sma_long": 1543.825,
-        "rsi": 70.67114093959778
+        "sma_short": 1553.8925,
+        "sma_long": 1548.6299999999999,
+        "rsi": 73.14425770308151
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.1322,
-      "closed_candle_at": "2026-12-28 20:00:00",
+      "price": 2.1543,
+      "closed_candle_at": "2026-12-28 21:00:00",
       "indicators": {
-        "sma_short": 2.129575,
-        "sma_long": 2.1262700000000003,
-        "rsi": 58.986928104575085
+        "sma_short": 2.1462250000000003,
+        "sma_long": 2.1366,
+        "rsi": 72.80108254397823
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 174.7419,
-      "closed_candle_at": "2026-12-28 20:00:00",
+      "price": 176.0835,
+      "closed_candle_at": "2026-12-28 21:00:00",
       "indicators": {
-        "sma_short": 174.243125,
-        "sma_long": 174.36248,
-        "rsi": 46.534634808170516
+        "sma_short": 175.457375,
+        "sma_long": 174.64734,
+        "rsi": 55.884433962264104
       }
     }
   },
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "buy",
-        "action": "bought",
-        "reason": "The moving averages crossed up and RSI was below the buy threshold."
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
       },
       "council": {
-        "evaluated": true,
-        "approved": true,
-        "transcript": [
-          {
-            "bot": "Scout",
-            "text": "Volume 1.6x average \u2014 nothing unusual."
-          },
-          {
-            "bot": "News",
-            "text": "[rule-based] No risk headlines in the last 6h."
-          },
-          {
-            "bot": "Sentiment",
-            "text": "Fear & Greed = 13 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
-          },
-          {
-            "bot": "Skeptic",
-            "text": "[rule-based] Approved. Risk:reward 0.17:1, no blockers."
-          },
-          {
-            "bot": "Chief",
-            "text": "Order approved."
-          }
-        ]
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     },
     "ETH/USD": {
@@ -1682,6 +1640,10 @@
     {
       "at": "2026-12-28T20:16:19.052536Z",
       "equity": 10312.737764161055
+    },
+    {
+      "at": "2026-12-28T21:16:31.033262Z",
+      "equity": 10328.636598252568
     }
   ]
 }
