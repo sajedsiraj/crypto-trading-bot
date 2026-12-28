@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:16:20.883052Z",
+  "updated_at": "2026-12-28T12:16:20.459965Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 48305.3,
-    "closed_candle_at": "2026-12-28 11:00:00",
+    "price": 48127.2,
+    "closed_candle_at": "2026-12-28 12:00:00",
     "indicators": {
-      "sma_short": 48204.875,
-      "sma_long": 48229.62,
-      "rsi": 76.01833891729797
+      "sma_short": 48204.525,
+      "sma_long": 48220.87,
+      "rsi": 50.459744337295184
     }
   },
   "portfolio": {
@@ -20,120 +20,105 @@
     "positions": {}
   },
   "indicators": {
-    "sma_short": 48204.875,
-    "sma_long": 48229.62,
-    "rsi": 76.01833891729797
+    "sma_short": 48204.525,
+    "sma_long": 48220.87,
+    "rsi": 50.459744337295184
   },
   "decision": {
-    "signal": "hold",
-    "action": "hold",
-    "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+    "signal": "sell",
+    "action": "no_position",
+    "reason": "The bot received a sell signal with nothing to sell."
   },
   "council": {
-    "evaluated": false,
-    "approved": null,
-    "transcript": []
+    "evaluated": true,
+    "approved": true,
+    "transcript": [
+      {
+        "bot": "Scout",
+        "text": "Volume 0.3x average \u2014 nothing unusual."
+      },
+      {
+        "bot": "News",
+        "text": "[rule-based] Risk headline in last 6h: \"GOPAX partially resumes crypto deposits and withdrawals after 52-day halt\""
+      },
+      {
+        "bot": "Sentiment",
+        "text": "Fear & Greed = 13 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+      },
+      {
+        "bot": "Skeptic",
+        "text": "Sell/exit signal \u2014 no veto needed."
+      },
+      {
+        "bot": "Chief",
+        "text": "Order approved."
+      }
+    ]
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 48305.3,
-      "closed_candle_at": "2026-12-28 11:00:00",
+      "price": 48127.2,
+      "closed_candle_at": "2026-12-28 12:00:00",
       "indicators": {
-        "sma_short": 48204.875,
-        "sma_long": 48229.62,
-        "rsi": 76.01833891729797
+        "sma_short": 48204.525,
+        "sma_long": 48220.87,
+        "rsi": 50.459744337295184
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1537.89,
-      "closed_candle_at": "2026-12-28 11:00:00",
+      "price": 1531.09,
+      "closed_candle_at": "2026-12-28 12:00:00",
       "indicators": {
-        "sma_short": 1534.52,
-        "sma_long": 1534.279,
-        "rsi": 74.51632406287847
+        "sma_short": 1532.6225,
+        "sma_long": 1533.7720000000002,
+        "rsi": 45.736434108527185
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.1121,
-      "closed_candle_at": "2026-12-28 11:00:00",
+      "price": 2.1229,
+      "closed_candle_at": "2026-12-28 12:00:00",
       "indicators": {
-        "sma_short": 2.09595,
-        "sma_long": 2.0991799999999996,
-        "rsi": 61.56178923426838
+        "sma_short": 2.11705,
+        "sma_long": 2.10518,
+        "rsi": 66.75849403122123
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 177.1857,
-      "closed_candle_at": "2026-12-28 11:00:00",
+      "price": 175.7577,
+      "closed_candle_at": "2026-12-28 12:00:00",
       "indicators": {
-        "sma_short": 176.166925,
-        "sma_long": 176.0745,
-        "rsi": 65.67453866540549
+        "sma_short": 176.21215,
+        "sma_long": 176.09056,
+        "rsi": 47.02224501570623
       }
     }
   },
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
-      },
-      "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
-      }
-    },
-    "ETH/USD": {
-      "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
-      },
-      "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
-      }
-    },
-    "NEAR/USD": {
-      "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
-      },
-      "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
-      }
-    },
-    "TAO/USD": {
-      "decision": {
-        "signal": "buy",
-        "action": "blocked",
-        "reason": "The trade review blocked this buy. See Strategy for details."
+        "signal": "sell",
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
       },
       "council": {
         "evaluated": true,
-        "approved": false,
+        "approved": true,
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 1.3x average \u2014 nothing unusual."
+            "text": "Volume 0.3x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -145,13 +130,49 @@
           },
           {
             "bot": "Skeptic",
-            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"GOPAX partially resumes crypto deposits and withdrawals after 52-day halt\"). Blocked."
+            "text": "Sell/exit signal \u2014 no veto needed."
           },
           {
             "bot": "Chief",
-            "text": "Order blocked."
+            "text": "Order approved."
           }
         ]
+      }
+    },
+    "ETH/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    },
+    "NEAR/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    },
+    "TAO/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
       }
     }
   },
@@ -1614,6 +1635,10 @@
     },
     {
       "at": "2026-12-28T11:16:20.883052Z",
+      "equity": 10305.988922363202
+    },
+    {
+      "at": "2026-12-28T12:16:20.459965Z",
       "equity": 10305.988922363202
     }
   ]
