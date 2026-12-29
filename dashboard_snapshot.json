@@ -1,137 +1,116 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T01:16:21.984615Z",
+  "updated_at": "2026-12-29T02:16:26.127094Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 49134.1,
-    "closed_candle_at": "2026-12-29 01:00:00",
+    "price": 48711.8,
+    "closed_candle_at": "2026-12-29 02:00:00",
     "indicators": {
-      "sma_short": 48966.274999999994,
-      "sma_long": 48895.89,
-      "rsi": 66.1954187544736
+      "sma_short": 48891.4,
+      "sma_long": 48937.2,
+      "rsi": 51.253931134585834
     }
   },
   "portfolio": {
-    "cash": 6110.420832069141,
-    "position_qty": 0.03748687703175718,
-    "equity": 10373.224547496111,
-    "positions": {
-      "ETH/USD": {
-        "qty": 1.5332563306147853,
-        "entry_price": 1544.43,
-        "value": 2420.9197506609094
-      }
-    }
+    "cash": 10329.80624763323,
+    "position_qty": 0.0,
+    "equity": 10329.80624763323,
+    "positions": {}
   },
   "indicators": {
-    "sma_short": 48966.274999999994,
-    "sma_long": 48895.89,
-    "rsi": 66.1954187544736
+    "sma_short": 48891.4,
+    "sma_long": 48937.2,
+    "rsi": 51.253931134585834
   },
   "decision": {
-    "signal": "hold",
-    "action": "hold",
-    "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+    "signal": "sell",
+    "action": "sold",
+    "reason": "The moving averages crossed down and RSI was above the sell threshold."
   },
   "council": {
-    "evaluated": false,
-    "approved": null,
-    "transcript": []
+    "evaluated": true,
+    "approved": true,
+    "transcript": [
+      {
+        "bot": "Scout",
+        "text": "Volume 1.1x average \u2014 nothing unusual."
+      },
+      {
+        "bot": "News",
+        "text": "[rule-based] Risk headline in last 6h: \"Aave approves up to $63M to settle Kelp exploit debt on Ethereum\""
+      },
+      {
+        "bot": "Sentiment",
+        "text": "Fear & Greed = 12 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+      },
+      {
+        "bot": "Skeptic",
+        "text": "Sell/exit signal \u2014 no veto needed."
+      },
+      {
+        "bot": "Chief",
+        "text": "Order approved."
+      }
+    ]
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 49134.1,
-      "closed_candle_at": "2026-12-29 01:00:00",
+      "price": 48711.8,
+      "closed_candle_at": "2026-12-29 02:00:00",
       "indicators": {
-        "sma_short": 48966.274999999994,
-        "sma_long": 48895.89,
-        "rsi": 66.1954187544736
+        "sma_short": 48891.4,
+        "sma_long": 48937.2,
+        "rsi": 51.253931134585834
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1578.94,
-      "closed_candle_at": "2026-12-29 01:00:00",
+      "price": 1566.14,
+      "closed_candle_at": "2026-12-29 02:00:00",
       "indicators": {
-        "sma_short": 1571.6175,
-        "sma_long": 1568.867,
-        "rsi": 68.48800834202288
+        "sma_short": 1570.66,
+        "sma_long": 1571.54,
+        "rsi": 57.797375779737614
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2037,
-      "closed_candle_at": "2026-12-29 01:00:00",
+      "price": 2.1997,
+      "closed_candle_at": "2026-12-29 02:00:00",
       "indicators": {
-        "sma_short": 2.193525,
-        "sma_long": 2.1825799999999997,
-        "rsi": 62.40369799691826
+        "sma_short": 2.205175,
+        "sma_long": 2.19953,
+        "rsi": 68.88217522658607
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 176.5579,
-      "closed_candle_at": "2026-12-29 01:00:00",
+      "price": 176.4954,
+      "closed_candle_at": "2026-12-29 02:00:00",
       "indicators": {
-        "sma_short": 176.4539,
-        "sma_long": 176.52941,
-        "rsi": 45.63358854364766
+        "sma_short": 176.798775,
+        "sma_long": 176.71547,
+        "rsi": 49.579977830308295
       }
     }
   },
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
-      },
-      "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
-      }
-    },
-    "ETH/USD": {
-      "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
-      },
-      "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
-      }
-    },
-    "NEAR/USD": {
-      "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
-      },
-      "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
-      }
-    },
-    "TAO/USD": {
-      "decision": {
         "signal": "sell",
-        "action": "no_position",
-        "reason": "The bot received a sell signal with nothing to sell."
+        "action": "sold",
+        "reason": "The moving averages crossed down and RSI was above the sell threshold."
       },
       "council": {
         "evaluated": true,
@@ -139,7 +118,7 @@
         "transcript": [
           {
             "bot": "Scout",
-            "text": "Volume 1.7x average \u2014 nothing unusual."
+            "text": "Volume 1.1x average \u2014 nothing unusual."
           },
           {
             "bot": "News",
@@ -156,6 +135,84 @@
           {
             "bot": "Chief",
             "text": "Order approved."
+          }
+        ]
+      }
+    },
+    "ETH/USD": {
+      "decision": {
+        "signal": "sell",
+        "action": "sold",
+        "reason": "The moving averages crossed down and RSI was above the sell threshold."
+      },
+      "council": {
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.7x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] Risk headline in last 6h: \"Aave approves up to $63M to settle Kelp exploit debt on Ethereum\""
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 12 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Sell/exit signal \u2014 no veto needed."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
+      }
+    },
+    "NEAR/USD": {
+      "decision": {
+        "signal": "hold",
+        "action": "hold",
+        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+      },
+      "council": {
+        "evaluated": false,
+        "approved": null,
+        "transcript": []
+      }
+    },
+    "TAO/USD": {
+      "decision": {
+        "signal": "buy",
+        "action": "blocked",
+        "reason": "The trade review blocked this buy. See Strategy for details."
+      },
+      "council": {
+        "evaluated": true,
+        "approved": false,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.5x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] Risk headline in last 6h: \"Aave approves up to $63M to settle Kelp exploit debt on Ethereum\""
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 12 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"Aave approves up to $63M to settle Kelp exploit debt on Ethereum\"). Blocked."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order blocked."
           }
         ]
       }
@@ -1681,6 +1738,10 @@
     {
       "at": "2026-12-29T01:16:21.984615Z",
       "equity": 10373.224547496111
+    },
+    {
+      "at": "2026-12-29T02:16:26.127094Z",
+      "equity": 10329.80624763323
     }
   ]
 }
