@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T02:16:26.127094Z",
+  "updated_at": "2026-12-29T02:18:47.058619Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 48711.8,
+    "price": 48749.3,
     "closed_candle_at": "2026-12-29 02:00:00",
     "indicators": {
       "sma_short": 48891.4,
@@ -26,8 +26,8 @@
   },
   "decision": {
     "signal": "sell",
-    "action": "sold",
-    "reason": "The moving averages crossed down and RSI was above the sell threshold."
+    "action": "no_position",
+    "reason": "The bot received a sell signal with nothing to sell."
   },
   "council": {
     "evaluated": true,
@@ -60,7 +60,7 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 48711.8,
+      "price": 48749.3,
       "closed_candle_at": "2026-12-29 02:00:00",
       "indicators": {
         "sma_short": 48891.4,
@@ -72,7 +72,7 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1566.14,
+      "price": 1566.89,
       "closed_candle_at": "2026-12-29 02:00:00",
       "indicators": {
         "sma_short": 1570.66,
@@ -84,7 +84,7 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.1997,
+      "price": 2.2039,
       "closed_candle_at": "2026-12-29 02:00:00",
       "indicators": {
         "sma_short": 2.205175,
@@ -96,7 +96,7 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 176.4954,
+      "price": 176.5302,
       "closed_candle_at": "2026-12-29 02:00:00",
       "indicators": {
         "sma_short": 176.798775,
@@ -109,8 +109,8 @@
     "BTC/USD": {
       "decision": {
         "signal": "sell",
-        "action": "sold",
-        "reason": "The moving averages crossed down and RSI was above the sell threshold."
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
       },
       "council": {
         "evaluated": true,
@@ -142,8 +142,8 @@
     "ETH/USD": {
       "decision": {
         "signal": "sell",
-        "action": "sold",
-        "reason": "The moving averages crossed down and RSI was above the sell threshold."
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
       },
       "council": {
         "evaluated": true,
@@ -1740,7 +1740,7 @@
       "equity": 10373.224547496111
     },
     {
-      "at": "2026-12-29T02:16:26.127094Z",
+      "at": "2026-12-29T02:18:47.058619Z",
       "equity": 10329.80624763323
     }
   ]
