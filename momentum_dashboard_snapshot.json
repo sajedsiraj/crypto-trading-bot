@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T00:16:32.362164Z",
+  "updated_at": "2026-12-29T01:16:23.380515Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 48947.2,
+    "price": 49134.1,
     "closed_candle_at": "2026-12-28 00:00:00",
     "indicators": {
       "sma_short": null,
@@ -16,22 +16,22 @@
   "portfolio": {
     "cash": 9445.376776865878,
     "position_qty": 0.0035830939325968945,
-    "equity": 10170.345680648094,
+    "equity": 10171.936220780519,
     "positions": {
       "ETH/USD": {
         "qty": 0.13212756548426782,
         "entry_price": 1557.46,
-        "value": 207.71246059519805
+        "value": 208.62149824572984
       },
       "TAO/USD": {
         "qty": 1.0222906531280302,
         "entry_price": 167.9815,
-        "value": 180.85517733899013
+        "value": 180.49349090591343
       },
       "NEAR/USD": {
         "qty": 73.23699195416222,
         "entry_price": 2.2276,
-        "value": 161.01885051042106
+        "value": 161.39235916938728
       }
     }
   },
@@ -43,7 +43,7 @@
   "decision": {
     "signal": "hold",
     "action": "hold",
-    "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.7% target weight."
+    "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.7%)."
   },
   "council": {
     "evaluated": false,
@@ -55,7 +55,7 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 48947.2,
+      "price": 49134.1,
       "closed_candle_at": "2026-12-28 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -67,7 +67,7 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1572.06,
+      "price": 1578.94,
       "closed_candle_at": "2026-12-28 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -79,7 +79,7 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.1986,
+      "price": 2.2037,
       "closed_candle_at": "2026-12-28 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -91,7 +91,7 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 176.9117,
+      "price": 176.5579,
       "closed_candle_at": "2026-12-28 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -105,7 +105,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.7% target weight."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.7%)."
       },
       "council": {
         "evaluated": false,
@@ -117,7 +117,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 2.0% target weight."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 2.0%)."
       },
       "council": {
         "evaluated": false,
@@ -129,7 +129,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.6% target weight."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.6%)."
       },
       "council": {
         "evaluated": false,
@@ -141,7 +141,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.6% target weight."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.6%)."
       },
       "council": {
         "evaluated": false,
@@ -1322,6 +1322,10 @@
     {
       "at": "2026-12-29T00:16:32.362164Z",
       "equity": 10170.345680648094
+    },
+    {
+      "at": "2026-12-29T01:16:23.380515Z",
+      "equity": 10171.936220780519
     }
   ]
 }
