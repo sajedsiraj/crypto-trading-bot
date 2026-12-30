@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T23:25:57.302870Z",
+  "updated_at": "2026-12-30T03:42:05.385086Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 48052.1,
-    "closed_candle_at": "2026-12-29 23:00:00",
+    "price": 48086.9,
+    "closed_candle_at": "2026-12-30 03:15:00",
     "indicators": {
-      "sma_short": 48109.975,
-      "sma_long": 48051.240000000005,
-      "rsi": 79.64026602176494
+      "sma_short": 48179.45,
+      "sma_long": 48180.86,
+      "rsi": 55.351125488610464
     }
   },
   "portfolio": {
@@ -20,81 +20,123 @@
     "positions": {}
   },
   "indicators": {
-    "sma_short": 48109.975,
-    "sma_long": 48051.240000000005,
-    "rsi": 79.64026602176494
+    "sma_short": 48179.45,
+    "sma_long": 48180.86,
+    "rsi": 55.351125488610464
   },
   "decision": {
-    "signal": "hold",
-    "action": "hold",
-    "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+    "signal": "sell",
+    "action": "no_position",
+    "reason": "The bot received a sell signal with nothing to sell."
   },
   "council": {
-    "evaluated": false,
-    "approved": null,
-    "transcript": []
+    "evaluated": true,
+    "approved": true,
+    "transcript": [
+      {
+        "bot": "Scout",
+        "text": "Volume 0.6x average \u2014 nothing unusual."
+      },
+      {
+        "bot": "News",
+        "text": "[rule-based] Risk headline in last 6h: \"Microsoft AI CEO calls for \u2018outright ban\u2019 on self-sustaining AI agents\""
+      },
+      {
+        "bot": "Sentiment",
+        "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+      },
+      {
+        "bot": "Skeptic",
+        "text": "Sell/exit signal \u2014 no veto needed."
+      },
+      {
+        "bot": "Chief",
+        "text": "Order approved."
+      }
+    ]
   },
   "markets": {
     "BTC/USD": {
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 48052.1,
-      "closed_candle_at": "2026-12-29 23:00:00",
+      "price": 48086.9,
+      "closed_candle_at": "2026-12-30 03:15:00",
       "indicators": {
-        "sma_short": 48109.975,
-        "sma_long": 48051.240000000005,
-        "rsi": 79.64026602176494
+        "sma_short": 48179.45,
+        "sma_long": 48180.86,
+        "rsi": 55.351125488610464
       }
     },
     "ETH/USD": {
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1535.4,
-      "closed_candle_at": "2026-12-29 23:00:00",
+      "price": 1543.04,
+      "closed_candle_at": "2026-12-30 03:15:00",
       "indicators": {
-        "sma_short": 1537.92,
-        "sma_long": 1537.106,
-        "rsi": 75.573649148779
+        "sma_short": 1544.1175,
+        "sma_long": 1542.115,
+        "rsi": 59.72486772486787
       }
     },
     "NEAR/USD": {
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.2832,
-      "closed_candle_at": "2026-12-29 23:00:00",
+      "price": 2.2507,
+      "closed_candle_at": "2026-12-30 03:15:00",
       "indicators": {
-        "sma_short": 2.285825,
-        "sma_long": 2.27136,
-        "rsi": 67.62904636920379
+        "sma_short": 2.282825,
+        "sma_long": 2.30386,
+        "rsi": 44.85544217687073
       }
     },
     "TAO/USD": {
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 178.1474,
-      "closed_candle_at": "2026-12-29 23:00:00",
+      "price": 179.7373,
+      "closed_candle_at": "2026-12-30 03:15:00",
       "indicators": {
-        "sma_short": 177.54407500000002,
-        "sma_long": 176.06074,
-        "rsi": 76.50734807361319
+        "sma_short": 180.363875,
+        "sma_long": 180.21074000000002,
+        "rsi": 58.999658546349444
       }
     }
   },
   "decisions": {
     "BTC/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+        "signal": "sell",
+        "action": "no_position",
+        "reason": "The bot received a sell signal with nothing to sell."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": true,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.6x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] Risk headline in last 6h: \"Microsoft AI CEO calls for \u2018outright ban\u2019 on self-sustaining AI agents\""
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Sell/exit signal \u2014 no veto needed."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order approved."
+          }
+        ]
       }
     },
     "ETH/USD": {
@@ -123,14 +165,35 @@
     },
     "TAO/USD": {
       "decision": {
-        "signal": "hold",
-        "action": "hold",
-        "reason": "The last candle didn\u2019t meet the SMA and RSI conditions."
+        "signal": "buy",
+        "action": "blocked",
+        "reason": "The trade review blocked this buy. See Strategy for details."
       },
       "council": {
-        "evaluated": false,
-        "approved": null,
-        "transcript": []
+        "evaluated": true,
+        "approved": false,
+        "transcript": [
+          {
+            "bot": "Scout",
+            "text": "Volume 0.3x average \u2014 nothing unusual."
+          },
+          {
+            "bot": "News",
+            "text": "[rule-based] Risk headline in last 6h: \"Microsoft AI CEO calls for \u2018outright ban\u2019 on self-sustaining AI agents\""
+          },
+          {
+            "bot": "Sentiment",
+            "text": "Fear & Greed = 10 (Extreme Fear) \u2014 extreme fear, be cautious buying dips."
+          },
+          {
+            "bot": "Skeptic",
+            "text": "Against. News bot flagged a risk headline ([rule-based] Risk headline in last 6h: \"Microsoft AI CEO calls for \u2018outright ban\u2019 on self-sustaining AI agents\"). Blocked."
+          },
+          {
+            "bot": "Chief",
+            "text": "Order blocked."
+          }
+        ]
       }
     }
   },
@@ -1701,6 +1764,10 @@
     },
     {
       "at": "2026-12-29T23:25:57.302870Z",
+      "equity": 10299.865966750052
+    },
+    {
+      "at": "2026-12-30T03:42:05.385086Z",
       "equity": 10299.865966750052
     }
   ]
