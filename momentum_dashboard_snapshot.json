@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:53:32.814032Z",
+  "updated_at": "2027-01-01T10:21:37.072730Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 49282.7,
+    "price": 49479.2,
     "closed_candle_at": "2026-12-31 00:00:00",
     "indicators": {
       "sma_short": null,
@@ -16,22 +16,22 @@
   "portfolio": {
     "cash": 9443.451492904629,
     "position_qty": 0.0034244120706796366,
-    "equity": 10162.079748685761,
+    "equity": 10176.357659403007,
     "positions": {
       "ETH/USD": {
         "qty": 0.13212756548426782,
         "entry_price": 1557.46,
-        "value": 210.25063112815084
+        "value": 213.05437806772701
       },
       "TAO/USD": {
         "qty": 1.0222906531280302,
         "entry_price": 167.9815,
-        "value": 157.5168951024691
+        "value": 157.1568443344374
       },
       "NEAR/USD": {
         "qty": 73.23699195416222,
         "entry_price": 2.2276,
-        "value": 182.09645679482895
+        "value": 193.25777436864325
       }
     }
   },
@@ -43,7 +43,7 @@
   "decision": {
     "signal": "hold",
     "action": "hold",
-    "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.7% target weight."
+    "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.7%)."
   },
   "council": {
     "evaluated": false,
@@ -55,7 +55,7 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 49282.7,
+      "price": 49479.2,
       "closed_candle_at": "2026-12-31 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -67,7 +67,7 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1591.27,
+      "price": 1612.49,
       "closed_candle_at": "2026-12-31 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -79,7 +79,7 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.4864,
+      "price": 2.6388,
       "closed_candle_at": "2026-12-31 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -91,7 +91,7 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 154.0823,
+      "price": 153.7301,
       "closed_candle_at": "2026-12-31 00:00:00",
       "indicators": {
         "sma_short": null,
@@ -105,7 +105,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.7% target weight."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.7%)."
       },
       "council": {
         "evaluated": false,
@@ -117,7 +117,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 2.0% target weight."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 2.0%)."
       },
       "council": {
         "evaluated": false,
@@ -129,7 +129,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.5% target weight."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.5%)."
       },
       "council": {
         "evaluated": false,
@@ -141,7 +141,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.5% target weight."
+        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.5%)."
       },
       "council": {
         "evaluated": false,
@@ -1410,6 +1410,10 @@
     {
       "at": "2027-01-01T02:53:32.814032Z",
       "equity": 10162.079748685761
+    },
+    {
+      "at": "2027-01-01T10:21:37.072730Z",
+      "equity": 10176.357659403007
     }
   ]
 }
