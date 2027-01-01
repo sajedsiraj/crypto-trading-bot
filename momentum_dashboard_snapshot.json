@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:20:39.256504Z",
+  "updated_at": "2027-01-01T02:53:32.814032Z",
   "market": {
     "exchange": "kraken",
     "symbol": "BTC/USD",
     "timeframe": "15m",
-    "price": 49629.4,
-    "closed_candle_at": "2026-12-30 00:00:00",
+    "price": 49282.7,
+    "closed_candle_at": "2026-12-31 00:00:00",
     "indicators": {
       "sma_short": null,
       "sma_long": null,
@@ -16,22 +16,22 @@
   "portfolio": {
     "cash": 9443.451492904629,
     "position_qty": 0.0034244120706796366,
-    "equity": 10167.057075770736,
+    "equity": 10162.079748685761,
     "positions": {
       "ETH/USD": {
         "qty": 0.13212756548426782,
         "entry_price": 1557.46,
-        "value": 212.3474955923862
+        "value": 210.25063112815084
       },
       "TAO/USD": {
         "qty": 1.0222906531280302,
         "entry_price": 167.9815,
-        "value": 156.72738003105832
+        "value": 157.5168951024691
       },
       "NEAR/USD": {
         "qty": 73.23699195416222,
         "entry_price": 2.2276,
-        "value": 184.57919082207505
+        "value": 182.09645679482895
       }
     }
   },
@@ -43,7 +43,7 @@
   "decision": {
     "signal": "hold",
     "action": "hold",
-    "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.7%)."
+    "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.7% target weight."
   },
   "council": {
     "evaluated": false,
@@ -55,8 +55,8 @@
       "exchange": "kraken",
       "symbol": "BTC/USD",
       "timeframe": "15m",
-      "price": 49629.4,
-      "closed_candle_at": "2026-12-30 00:00:00",
+      "price": 49282.7,
+      "closed_candle_at": "2026-12-31 00:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -67,8 +67,8 @@
       "exchange": "kraken",
       "symbol": "ETH/USD",
       "timeframe": "15m",
-      "price": 1607.14,
-      "closed_candle_at": "2026-12-30 00:00:00",
+      "price": 1591.27,
+      "closed_candle_at": "2026-12-31 00:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -79,8 +79,8 @@
       "exchange": "kraken",
       "symbol": "NEAR/USD",
       "timeframe": "15m",
-      "price": 2.5203,
-      "closed_candle_at": "2026-12-30 00:00:00",
+      "price": 2.4864,
+      "closed_candle_at": "2026-12-31 00:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -91,8 +91,8 @@
       "exchange": "kraken",
       "symbol": "TAO/USD",
       "timeframe": "15m",
-      "price": 153.31,
-      "closed_candle_at": "2026-12-30 00:00:00",
+      "price": 154.0823,
+      "closed_candle_at": "2026-12-31 00:00:00",
       "indicators": {
         "sma_short": null,
         "sma_long": null,
@@ -105,7 +105,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.7%)."
+        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.7% target weight."
       },
       "council": {
         "evaluated": false,
@@ -117,7 +117,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 2.0%)."
+        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 2.0% target weight."
       },
       "council": {
         "evaluated": false,
@@ -129,7 +129,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.5%)."
+        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.5% target weight."
       },
       "council": {
         "evaluated": false,
@@ -141,7 +141,7 @@
       "decision": {
         "signal": "hold",
         "action": "hold",
-        "reason": "Waiting for the next daily rebalance after 00:00 UTC (target weight 1.5%)."
+        "reason": "Trend is up on 25% of the 20/50/100/200-day lookbacks; already near its 1.5% target weight."
       },
       "council": {
         "evaluated": false,
@@ -1406,6 +1406,10 @@
     {
       "at": "2026-12-31T22:20:39.256504Z",
       "equity": 10167.057075770736
+    },
+    {
+      "at": "2027-01-01T02:53:32.814032Z",
+      "equity": 10162.079748685761
     }
   ]
 }
