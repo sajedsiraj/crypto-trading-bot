@@ -1,19 +1,19 @@
 {
-  "cash": 9443.451492904629,
-  "position_qty": 0.0034244120706796366,
-  "entry_price": 50734.9,
+  "cash": 9637.12753909901,
+  "position_qty": 0.0,
+  "entry_price": 0.0,
   "positions": {
     "ETH/USD": {
       "qty": 0.13212756548426782,
       "entry_price": 1557.46
     },
     "TAO/USD": {
-      "qty": 1.0222906531280302,
-      "entry_price": 167.9815
+      "qty": 0.0,
+      "entry_price": 0.0
     },
     "NEAR/USD": {
-      "qty": 73.23699195416222,
-      "entry_price": 2.2276
+      "qty": 119.74950743072841,
+      "entry_price": 2.3571364318755803
     }
   },
   "trades": [
@@ -176,10 +176,34 @@
       "qty": 0.0034244120706796366,
       "reason": "momentum_rebalance",
       "symbol": "BTC/USD"
+    },
+    {
+      "timestamp": "2027-01-02 03:45:22",
+      "side": "sell",
+      "price": 47293.8,
+      "qty": 0.0034244120706796366,
+      "reason": "momentum_rebalance",
+      "symbol": "BTC/USD"
+    },
+    {
+      "timestamp": "2027-01-02 03:45:22",
+      "side": "sell",
+      "price": 147.9797,
+      "qty": 1.0222906531280302,
+      "reason": "momentum_rebalance",
+      "symbol": "TAO/USD"
+    },
+    {
+      "timestamp": "2027-01-02 03:45:22",
+      "side": "buy",
+      "price": 2.5611,
+      "qty": 46.5125154765662,
+      "reason": "momentum_rebalance",
+      "symbol": "NEAR/USD"
     }
   ],
-  "day_date": "2027-01-01",
-  "day_start_equity": 10162.079748685761,
+  "day_date": "2027-01-02",
+  "day_start_equity": 10148.236939997976,
   "daily_history": [
     {
       "date": "2026-12-18",
@@ -278,6 +302,13 @@
       "end_equity": 10162.079748685761,
       "pnl": -22.19174085378836,
       "pnl_pct": -0.2179020941908501
+    },
+    {
+      "date": "2027-01-01",
+      "start_equity": 10162.079748685761,
+      "end_equity": 10148.236939997976,
+      "pnl": -13.842808687784782,
+      "pnl_pct": -0.13622023276854367
     }
   ],
   "meta": {
@@ -287,12 +318,12 @@
       "start_price": 44786.6
     },
     "stopped_today": {},
-    "last_rebalance_date": "2027-01-01",
+    "last_rebalance_date": "2027-01-02",
     "target_weights": {
-      "BTC/USD": 0.017079099519658286,
-      "ETH/USD": 0.019853101572529334,
-      "NEAR/USD": 0.01526391828483241,
-      "TAO/USD": 0.014934711785553653
+      "BTC/USD": 0.0,
+      "ETH/USD": 0.019692677709237248,
+      "NEAR/USD": 0.03023280868792295,
+      "TAO/USD": 0.0
     }
   }
 }
